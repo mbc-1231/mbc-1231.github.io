@@ -1,0 +1,33 @@
+@font-face{font-family:Myeongjo;font-weight:700;src:url(fonts/NanumMyeongjo-Bold.woff2) format("woff2");font-display:swap}
+/* 차분한 공통 디자인: 제목 명조, 본문 맑은 고딕, 강조색 하나 */
+:root{--bg:#f6f7f8;--ink:#1c2733;--sub:#56616b;--line:#dde2e6;--main:#234b63;--soft:#eaf0f2;--fs:16px;--r:10px}
+:root.big{--fs:18px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,ul{margin:0;padding:0}a{color:inherit}
+h1,h2{font-family:Myeongjo,"Nanum Myeongjo","Apple Myungjo",Batang,serif;font-weight:700}h1{font-size:clamp(28px,3.4vw,40px);line-height:1.3;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.wrap{max-width:1160px;margin:auto;padding-inline:20px}
+.ic{display:grid;place-items:center;width:52px;height:52px;border-radius:8px;background:var(--b);color:var(--c);flex:none}.ic svg{width:27px;height:27px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:8px;border:1.5px solid var(--main);background:#fff;color:var(--main);font-weight:700;text-decoration:none;cursor:pointer}
+.btn.p{background:var(--main);color:#fff}.btn:hover{filter:brightness(.95)}.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}.chips button:hover{border-color:var(--main)}.chips button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px;position:relative}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;text-decoration:none;white-space:nowrap}.logo svg{width:36px;height:36px}
+.top nav{display:flex;gap:2px;margin:0 auto 0 10px}.top nav a{padding:9px 13px;border-radius:8px;text-decoration:none;color:var(--sub);font-size:.94em;white-space:nowrap}.top nav a:hover{background:var(--bg)}.top nav a[aria-current]{color:var(--main);font-weight:700;background:var(--soft)}
+.top input{width:220px;height:46px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 16px;font-size:16px}
+.top .s{height:46px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:16px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}.top .pdf{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
+#hits{position:absolute;right:20px;top:calc(100% + 6px);width:min(420px,calc(100% - 40px));background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 32px rgba(40,50,90,.16);max-height:60vh;overflow:auto;padding:8px}
+#hits a,#hits p{display:block;padding:12px 14px;border-radius:8px;text-decoration:none}#hits a:hover,#hits a:focus{background:var(--soft)}
+.hero{padding:44px 0 6px;margin-bottom:26px}
+.hero p{margin-top:12px;color:var(--sub);font-size:1.08em}.hero .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+footer{color:var(--sub);text-align:center;font-size:.85em;padding:44px 20px}
+@media (max-width:940px){.top nav{display:none}.logo{margin-right:auto}}
+@media (max-width:640px){html{scroll-padding-top:140px}.top .wrap{flex-wrap:wrap}.top input{order:5;flex:1 0 100%}.hero{padding-top:26px}.hero .btn{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{:root,:root.big{--fs:18px}.top{display:none}}

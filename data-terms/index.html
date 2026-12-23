@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>데이터 용어 사전</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../soft.css">
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#234b63"/><path d="M10 25V17M18 25V11M26 25v-5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span>수업 자료</span></a><nav aria-label="수업"><a href="../ot/">오리엔테이션</a><a href="../tools/">도구 실습</a><a href="../units/">수업 조각</a><a href="../data/">데이터 기초</a><a href="../data-terms/" aria-current=page>용어 사전</a></nav><input id="q" type="search" placeholder="용어 검색" aria-label="용어 검색" autocomplete="off"><button id="big" class="s" aria-pressed="false">큰 글씨</button><a class="s pdf" href="terms.pdf" download="03_데이터_용어_사전.pdf">PDF 받기</a><div id="hits" hidden></div></div></header>
+<main id="main" class="wrap">
+<style>
+.tool{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.tray{position:sticky;bottom:16px;z-index:4;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;margin-top:20px;border:2px solid var(--main)}
+.g{margin-top:34px}.g h2{font-size:1.3em;margin-bottom:14px}.g ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.t{display:flex;gap:16px;align-items:flex-start;padding:20px;text-decoration:none;height:100%;position:relative;transition:border-color .15s,transform .15s}.t:hover{border-color:var(--c);}
+.t b{font-size:1.18em;line-height:1.35}.t p{color:var(--sub);font-size:.93em;line-height:1.5;margin-top:3px}.t em{font-style:normal;font-size:14px;color:var(--c);background:var(--b);border-radius:10px;padding:2px 9px;margin-left:8px;white-space:nowrap}
+.t.on{border:2px solid var(--main);padding:19px}.t.on::after{content:attr(data-n);position:absolute;right:-9px;top:-11px;width:34px;height:34px;border-radius:17px;background:var(--main);color:#fff;font-weight:700;text-align:center;line-height:34px;font-size:17px}
+@media (max-width:980px){.g ul{grid-template-columns:1fr 1fr}}@media (max-width:640px){.g ul{grid-template-columns:1fr;gap:10px}.t{padding:16px}}
+</style>
+<section class="hero"><div><h1>데이터 용어 사전</h1><p>용어 하나에 그림 하나. 필요한 용어만 골라서 이어 보기</p>
+<div class="row"><button class="btn p" id="start">처음부터 보기</button><button class="btn" id="pickb" aria-pressed="false">골라서 수업하기</button></div></div></section>
+<div class="tool"><div class="chips" id="gf"></div><div class="chips"><button id="mu" aria-pressed="false"></button></div></div>
+<div id="list"></div>
+<div class="tray card" id="tray" hidden><b id="cnt"></b><span class="chips"><button class="btn" id="gp">고른 용어 PDF</button><button class="btn p" id="go">수업 시작</button></span></div>
+</main>
+<footer>AI 데이터 저널리스트 과정 수업 자료. 기사, 이름, 숫자는 연습용 가상 데이터</footer>
+<style>
+#sheet{display:none}
+#one{position:fixed;inset:0;z-index:20;background:var(--b);display:grid;grid-template-rows:auto 1fr auto;overflow:auto;padding:0 24px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;color:var(--c);font-weight:700}.bar .r{display:flex;gap:8px}
+#one button{min-height:50px;padding:0 20px;border-radius:14px;border:0;background:#fff;color:var(--c);font-weight:700;cursor:pointer}#one button:hover{filter:brightness(.96)}#one .nx{background:var(--c);color:#fff}
+.bd{background:#fff;border-radius:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:52px;align-items:center;max-width:1340px;width:100%;margin:auto;padding:46px 52px;min-height:min(560px,70vh)}
+.bd .ic{width:76px;height:76px;border-radius:22px;margin-bottom:18px}.bd .ic svg{width:40px;height:40px}
+.bd h2{font-size:clamp(36px,4.8vw,64px);line-height:1.2;letter-spacing:-.03em}.bd .en{color:var(--sub)}.bd .df{font-size:clamp(21px,2vw,28px);line-height:1.5;font-weight:700;margin-top:18px}.bd .ex{margin-top:14px;color:#414859;font-size:1.06em}
+.ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:14px 0;color:var(--c);font-weight:700}.ft button:last-child{justify-self:end}.ft button:first-child{justify-self:start}
+/* 그림 조각 */
+.v{font-size:clamp(17px,1.4vw,21px);line-height:1.5}.v p{margin:0}
+.v table{border-collapse:separate;border-spacing:0;width:100%;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}.v td,.v th{padding:12px 15px;text-align:left;border-top:1.5px solid var(--line)}.v th{background:var(--bg);border-top:0;color:var(--sub)}
+.v .h{background:var(--b);color:var(--c);font-weight:700}.v .x{background:#f3e7e5;color:#b3242a;font-weight:700}
+.v .f{display:flex;align-items:center;gap:8px}.v .f>*{flex:1}.v .a{flex:0 0 32px;height:3px;border-radius:2px;background:#9aa1b2;position:relative}.v .a::after{content:"";position:absolute;right:0;top:-4.5px;width:9px;height:9px;border:solid #9aa1b2;border-width:3px 3px 0 0;transform:rotate(45deg)}
+.v .b{border-radius:16px;padding:15px 12px;text-align:center;background:var(--bg)}.v .b.h{background:var(--b)}.v .b.x{background:#f3e7e5}.v small{display:block;font-weight:400;font-size:.82em}
+.v .big{border-radius:20px;padding:20px;border:2px dashed #c5cad8}.v .big>p{font-weight:700;margin-bottom:12px}
+.v .grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}.v .grid.t{display:grid;padding:0;height:auto;grid-template-columns:repeat(3,1fr)}.v .grid.t:hover{transform:none}
+.v .code{background:#2b3040;color:#fff;border-radius:16px;padding:16px 20px;font-family:Consolas,"D2Coding","Noto Sans Mono CJK KR",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.v .s>*+*{margin-top:14px}.v .m{display:grid;grid-template-columns:minmax(0,7.4em) 1fr 3.4em;gap:12px;align-items:center;margin-top:12px}.v .m i{height:28px;border-radius:9px;background:var(--c);width:var(--w)}
+@media screen and (max-width:820px){#one{padding:0 12px}.bd{grid-template-columns:1fr;gap:22px;padding:24px 20px;margin:0;align-content:start;min-height:0}.bd .ic{width:56px;height:56px;border-radius:16px;margin-bottom:10px}.bd .ic svg{width:30px;height:30px}#one button{padding:0 14px;font-size:16px}.v td,.v th{padding:9px 10px}.v .b{padding:11px 6px}.v .a{flex-basis:22px}
+.v .f.col{flex-direction:column;align-items:stretch}.v .f.col .a{flex:0 0 18px;width:3px;height:18px;align-self:center}.v .f.col .a::after{right:-3px;top:auto;bottom:0;transform:rotate(135deg)}}
+@media print{@page{size:A4 landscape;margin:0}body{background:#fff;overflow:visible!important}.top,#main,#one,footer{display:none!important}#sheet{display:block}
+#sheet article{height:209mm;display:grid;grid-template-rows:auto 1fr;break-after:page;overflow:hidden;background:var(--b);padding:0 28px 28px}#sheet article:last-child{break-after:auto}
+#sheet .bd{padding:30px 40px;gap:40px;margin:0;max-width:none;height:100%}#sheet h2{font-size:50px}#sheet .df{font-size:22px}#sheet .v{font-size:17px}}
+</style>
+<div id="sheet"></div>
+<div id="one" hidden role="dialog" aria-modal="true" aria-labelledby="ot"></div>
+<script>
+/* 아이콘: Lucide (ISC 라이선스) */
+const ICON={"row": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M21 9H3\" /> <path d=\"M21 15H3\" />", "column": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M9 3v18\" /> <path d=\"M15 3v18\" />", "pk": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "fk": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /> <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /> <path d=\"m9 15 6-6\" />", "null": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "structured": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" /> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" />", "dataset": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />", "type": "<path d=\"M12 4v16\" /> <path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\" /> <path d=\"M9 20h6\" />", "cleaning": "<path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\" /> <path d=\"m14 7 3 3\" /> <path d=\"M5 6v4\" /> <path d=\"M19 14v4\" /> <path d=\"M10 2v2\" /> <path d=\"M7 8H3\" /> <path d=\"M21 16h-4\" /> <path d=\"M11 3H9\" />", "outlier": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "metadata": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "encoding": "<path d=\"m5 8 6 6\" /> <path d=\"m4 14 6-6 2-3\" /> <path d=\"M2 5h12\" /> <path d=\"M7 2h1\" /> <path d=\"m22 22-5-10-5 10\" /> <path d=\"M14 18h6\" />", "api": "<path d=\"M12 22v-5\" /> <path d=\"M15 8V2\" /> <path d=\"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z\" /> <path d=\"M9 8V2\" />", "apikey": "<circle cx=\"12\" cy=\"16\" r=\"1\" /> <rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\" /> <path d=\"M7 10V7a5 5 0 0 1 10 0v3\" />", "crawling": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" />", "pipeline": "<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M7 11v4a2 2 0 0 0 2 2h4\" /> <rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\" />", "dbms": "<rect width=\"20\" height=\"8\" x=\"2\" y=\"2\" rx=\"2\" ry=\"2\" /> <rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" ry=\"2\" /> <line x1=\"6\" x2=\"6.01\" y1=\"6\" y2=\"6\" /> <line x1=\"6\" x2=\"6.01\" y1=\"18\" y2=\"18\" />", "table": "<path d=\"M12 3v18\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M3 15h18\" />", "schema": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "erd": "<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" /> <rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" /> <rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\" /> <path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\" /> <path d=\"M12 12V8\" />", "query": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "crud": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "join": "<path d=\"M14 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1\" /> <path d=\"M19 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1\" /> <path d=\"m7 15 3 3\" /> <path d=\"m7 21 3-3H5a2 2 0 0 1-2-2v-2\" /> <rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /> <rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\" />", "index": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "transaction": "<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />", "collection": "<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\" /> <path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\" /> <path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\" />", "embedding": "<rect x=\"14\" y=\"14\" width=\"4\" height=\"6\" rx=\"2\" /> <rect x=\"6\" y=\"4\" width=\"4\" height=\"6\" rx=\"2\" /> <path d=\"M6 20h4\" /> <path d=\"M14 10h4\" /> <path d=\"M6 14h2v6\" /> <path d=\"M14 4h2v6\" />", "vector": "<path d=\"M5 21v-6\" /> <path d=\"M12 21V3\" /> <path d=\"M19 21V9\" />", "chunk": "<circle cx=\"6\" cy=\"6\" r=\"3\" /> <path d=\"M8.12 8.12 12 12\" /> <path d=\"M20 4 8.12 15.88\" /> <circle cx=\"6\" cy=\"18\" r=\"3\" /> <path d=\"M14.8 14.8 20 20\" />", "similarity": "<path d=\"m12 15 4 4\" /> <path d=\"M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z\" /> <path d=\"m5 8 4 4\" />", "rag": "<path d=\"M12 8V4H8\" /> <rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\" /> <path d=\"M2 14h2\" /> <path d=\"M20 14h2\" /> <path d=\"M15 13v2\" /> <path d=\"M9 13v2\" />"};
+const icon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[id]||ICON.table}</svg>`;
+/* 용어 추가 방법: 아래 묶음 안에 [주소이름, 용어, 영어, 필수(1/0), 뜻, 예시, 그림, 검색어] 한 줄 추가 */
+const AR='<div class="a"></div>';
+const box=(t,c='',s='')=>`<div class="b ${c}">${t}${s?`<small>${s}</small>`:''}</div>`;
+const flow=(...x)=>`<div class="f col">${x.join(AR)}</div>`;
+const tab=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>x.startsWith('*')?`<td class="h">${x.slice(1)}</td>`:x.startsWith('!')?`<td class="x">${x.slice(1)}</td>`:`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+const bars=a=>a.map(([n,w,t])=>`<div class="m"><span>${n}</span><i style="--w:${w}%"></i><b>${t}</b></div>`).join('');
+const GROUPS=[
+['표의 구조','#234b63','#eaf0f2',[
+['row','행','row',1,'표의 가로 한 줄','기사 표에서 행 하나는 기사 한 건',tab(['번호','제목','분야'],[['1','배춧값 상승','경제'],['*2','*버스 노선 개편','*사회'],['3','알뜰 시장 인기','경제']]),'로우 레코드 record 가로 줄'],
+['column','열','column',1,'표의 세로 한 줄. 같은 종류의 값','분야 열에는 경제, 사회 같은 분야만 저장',tab(['번호','제목','분야'],[['1','배춧값 상승','*경제'],['2','버스 노선 개편','*사회'],['3','알뜰 시장 인기','*경제']]),'컬럼 필드 field 세로 칸'],
+['pk','기본키','primary key, PK',1,'행마다 겹치지 않는 고유 번호','제목이 같은 기사도 번호로 구별',tab(['기사번호','제목'],[['*1','오늘의 날씨'],['*2','오늘의 날씨'],['*3','버스 노선 개편']])+'<p style="margin-top:12px">제목은 같아도 번호는 다름</p>','프라이머리 키 고유 id 식별'],
+['fk','외래키','foreign key, FK',1,'다른 표의 행을 가리키는 번호','기사 표의 기자번호로 기자 표를 찾아 연결',`<div class="s">${tab(['제목','기자번호'],[['배춧값 상승','*7']])}${tab(['기자번호','이름','부서'],[['*7','김하늘','경제부'],['8','이바다','사회부']])}</div>`,'포린 키 연결 참조'],
+['null','결측치','null',1,'비어 있는 값. 0과는 다름','기온이 0도인 것과 기록이 없는 것은 전혀 다른 뜻',tab(['날짜','기온'],[['2월 1일','0도'],['2월 2일','!빈칸 (모름)'],['2월 3일','4도']]),'널 빈칸 누락 missing nan'],
+['structured','정형과 비정형','structured, unstructured',1,'칸이 정해진 자료와 정해지지 않은 자료','엑셀 표는 정형, 기사 글과 영상은 비정형',`<div class="grid t">${box('정형','h','칸이 정해진 표<br>CSV, RDB')}${box('반정형','','이름표는 있음<br>JSON, XML')}${box('비정형','','정해진 칸 없음<br>글, 사진, 영상')}</div>`,'반정형 semi 종류']]],
+['자료 다루기','#234b63','#eaf0f2',[
+['dataset','데이터셋','dataset',1,'한 주제로 모아 놓은 데이터 묶음','서울시 물가 조사표 1년치',`<div class="big"><p>서울시 물가 조사</p><div class="grid t">${box('1월.csv','h')}${box('2월.csv','h')}${box('3월.csv','h')}</div></div>`,'자료 묶음'],
+['type','자료형','data type',1,'숫자, 글자, 날짜 같은 값의 종류','같은 100도 숫자와 글자는 계산 결과가 다름',`<div class="s">${flow(box('숫자<br>100 + 20'),box('120','h'))}${flow(box('글자<br>"100" + "20"'),box('"10020"','x'))}</div>`,'타입 숫자 문자 정수 문자열'],
+['cleaning','전처리','preprocessing',1,'분석 전에 빈칸, 중복, 오타를 고치는 일','서울, 서울시, 서 울을 하나로 통일',flow(tab(['고치기 전'],[['!서울시'],['!서 울'],['!(빈칸)'],['서울']]),tab(['고친 후'],[['*서울'],['*서울'],['*확인 필요'],['*서울']])),'정제 클리닝 cleaning 중복 제거'],
+['outlier','이상치','outlier',0,'다른 값과 지나치게 동떨어진 값','입력 실수일 수도, 특종일 수도 있어 반드시 확인',`<p><b>배추 한 포기 가격</b></p>`+bars([['가 시장',9,'4천'],['나 시장',10,'5천'],['다 시장',9,'4천']])+`<div class="m"><span>라 시장</span><i style="--w:100%;background:#9b4a45"></i><b>50만</b></div>`,'아웃라이어 특이값'],
+['metadata','메타데이터','metadata',0,'데이터를 설명하는 데이터','사진 파일에 숨어 있는 촬영 날짜와 장소로 진위 확인',`<div class="f col">${box('현장 사진.jpg','','사진 자체는 데이터')}${AR}<div>${tab(['항목','내용'],[['촬영일','*2027-02-05'],['장소','*서울 마포구'],['기기','*휴대폰']])}</div></div>`,'사진 정보 exif 출처'],
+['encoding','인코딩','encoding, UTF-8',0,'글자를 컴퓨터에 저장하는 방식','저장 방식과 여는 방식이 다르면 한글이 깨짐. 표준은 UTF-8',`<div class="s">${flow(box('물가','','UTF-8로 저장'),box('물가','h','UTF-8로 열기'))}${flow(box('물가','','UTF-8로 저장'),box('ë¬¼ê°€','x','다른 방식으로 열기'))}</div>`,'한글 깨짐 utf8 cp949']]],
+['가져오기','#234b63','#eaf0f2',[
+['api','API','에이피아이',1,'프로그램끼리 데이터를 주고받는 창구','식당에서 주방 대신 주문을 받는 종업원 역할',`<div class="s">${flow(box('내 프로그램','','오늘 기온 알려 줘'),box('API','h','주문 창구'),box('기상 자료','','원본 데이터'))}${box('돌아온 답: { "기온": 4 }','')}</div>`,'오픈 api open 창구 연결'],
+['apikey','API 키','API key',1,'창구 이용자를 확인하는 비밀 출입증','GitHub나 단체방에 공개 금지. 유출되면 즉시 새로 발급',`<div class="s">${flow(box('키 있음'),box('API 창구'),box('자료 받기','h'))}${flow(box('키 없음'),box('API 창구'),box('거절','x'))}</div>`,'비밀번호 env 인증 토큰 열쇠'],
+['crawling','크롤링','crawling',1,'웹페이지의 내용을 자동으로 모으는 일','시작 전 사이트의 이용 조건과 저작권 확인',flow(box('웹페이지 여러 개'),box('수집 프로그램','h'),tab(['제목','날짜'],[['기사 가','2/1'],['기사 나','2/2']])),'스크래핑 scraping 수집 웹'],
+['pipeline','파이프라인','data pipeline',0,'수집부터 사용까지 자동으로 이어지는 과정','매일 아침 물가 자료를 받아 그래프 자동 갱신',flow(box('수집'),box('전처리'),box('저장'),box('그래프','h')),'자동화 흐름 etl n8n']]],
+['데이터베이스','#234b63','#eaf0f2',[
+['dbms','DBMS','디비엠에스',0,'데이터베이스를 관리하는 프로그램','MySQL, PostgreSQL. 도서관의 사서 역할',flow(box('사용자 여러 명'),box('DBMS','h','찾기, 저장, 권한 관리'),box('데이터베이스')),'mysql postgresql 관리 사서'],
+['table','테이블','table',1,'RDB에서 자료를 담는 표','기사 테이블, 기자 테이블처럼 주제별로 분리',`<div class="s"><p><b>기사 테이블</b></p>${tab(['번호','제목','기자번호'],[['1','배춧값 상승','7']])}<p><b>기자 테이블</b></p>${tab(['기자번호','이름'],[['7','김하늘']])}</div>`,'표 관계형 rdb'],
+['schema','스키마','schema',1,'어떤 표에 어떤 칸을 둘지 정한 설계도','자료를 넣기 전에 칸 이름과 종류를 먼저 약속',tab(['칸 이름','종류','규칙'],[['번호','숫자','*겹치면 안 됨'],['제목','글자','*빈칸 금지'],['날짜','날짜','2027-02-05 모양']]),'설계 구조'],
+['erd','ERD','entity relationship diagram',1,'표와 표의 관계를 그린 그림','개표 시스템을 만들기 전 팀이 함께 그리는 지도',`<div class="f">${box('후보','','후보번호<br>이름')}${AR}${box('득표','h','후보번호<br>지역번호<br>표수')}<div class="a" style="transform:scaleX(-1)"></div>${box('지역','','지역번호<br>이름')}</div>`,'관계도 설계 그림'],
+['query','쿼리','query',1,'데이터베이스에 보내는 질문이나 요청','"경제 기사만 보여 줘"를 컴퓨터가 알아듣게 쓴 문장',`<div class="s">${box('경제 기사만 보여 줘')}<div class="code">SELECT 제목 FROM 기사\nWHERE 분야 = '경제';</div>${box('배춧값 상승, 알뜰 시장 인기','h')}</div>`,'sql 질의 질문 select'],
+['crud','CRUD','크루드',1,'만들기, 읽기, 고치기, 지우기. 네 가지 기본 작업','게시판의 글쓰기, 보기, 수정, 삭제',`<div class="grid">${box('만들기','h','Create<br>INSERT')}${box('읽기','h','Read<br>SELECT')}${box('고치기','h','Update<br>UPDATE')}${box('지우기','h','Delete<br>DELETE')}</div>`,'insert update delete 추가 수정 삭제'],
+['join','조인','JOIN',1,'번호가 같은 줄끼리 두 표를 합쳐 보기','기사 제목 옆에 기자 이름 붙이기',`<div class="s"><div class="f">${tab(['제목','기자번호'],[['배춧값','*7']])}${tab(['기자번호','이름'],[['*7','김하늘']])}</div>${tab(['제목','이름'],[['배춧값','김하늘']])}</div>`,'join 합치기 연결'],
+['index','인덱스','index',0,'빨리 찾기 위한 색인','두꺼운 책 맨 뒤의 찾아보기',tab(['단어','위치'],[['물가','*12쪽'],['버스','*48쪽'],['선거','*103쪽']])+'<p style="margin-top:12px">첫 장부터 넘기지 않고 바로 이동</p>','색인 속도 빠르게'],
+['transaction','트랜잭션','transaction',0,'모두 성공하거나 모두 취소되는 작업 묶음','송금 중 오류가 나면 빠져나간 돈도 원래대로',`<div class="s"><div class="big"><p>송금 한 묶음</p>${flow(box('내 통장 출금'),box('상대 입금 실패','x'))}</div>${box('전부 취소, 처음 상태로','h')}</div>`,'취소 롤백 rollback 송금'],
+['collection','컬렉션과 문서','collection, document',0,'NoSQL의 서류함과 그 안의 서류 한 장','기사 컬렉션 안에 기사 문서 여러 개. 문서마다 항목이 달라도 됨',`<div class="big"><p>기사 컬렉션</p><div class="grid">${box('문서 1','h','제목, 분야, 사진')}${box('문서 2','h','제목, 지도, 댓글수')}</div></div>`,'nosql firebase 파이어베이스 도큐먼트']]],
+['AI와 데이터','#234b63','#eaf0f2',[
+['embedding','임베딩','embedding',1,'글의 뜻을 숫자 목록으로 바꾸는 일','뜻이 비슷한 문장은 숫자도 비슷하게 변환',`<div class="s">${flow(box('배춧값 상승'),box('0.82, 0.11, 0.64','h'))}${flow(box('장보기 부담'),box('0.79, 0.15, 0.61','h'))}${flow(box('버스 노선 개편'),box('0.09, 0.77, 0.20'))}</div>`,'의미 숫자 변환 bge'],
+['vector','벡터','vector',1,'임베딩으로 나온 숫자 목록','실제로는 문장 하나에 숫자 수백 개 이상',`<p><b>"배춧값 상승"의 벡터</b></p>`+bars([['첫째 숫자',82,'0.82'],['둘째 숫자',11,'0.11'],['셋째 숫자',64,'0.64']])+'<p style="margin-top:12px">… 계속 이어짐</p>','숫자 목록 vector db'],
+['chunk','청크','chunk',1,'긴 글을 검색하기 좋게 자른 조각','100쪽 보고서에서 필요한 문단만 찾기 위한 준비',flow(box('긴 보고서','','100쪽'),`<div class="s">${box('조각 1','h','물가 현황')}${box('조각 2','h','원인 분석')}${box('조각 3','h','정부 대책')}</div>`),'조각 청킹 나누기 분할'],
+['similarity','유사도','similarity',0,'두 글의 뜻이 가까운 정도','점수가 높아도 사실이라는 뜻은 아님',`<p><b>"물가"와 가까운 정도</b></p>`+bars([['배춧값 상승',91,'0.91'],['장보기 부담',86,'0.86'],['버스 노선',14,'0.14']]),'비슷 코사인 점수'],
+['rag','RAG','래그',1,'자료를 먼저 찾고, 그 근거로 답하는 AI 방식','AI가 지어내는 답을 줄이고 출처를 함께 제시',flow(box('질문'),box('자료 찾기','','Vector DB'),box('근거로 답 쓰기','','AI'),box('답변과 출처','h')),'래그 검색 증강 생성 챗봇 langchain 환각']]]];
+{
+const $=i=>document.getElementById(i),ALL=GROUPS.flatMap(([g,c,b,L])=>L.map(a=>({id:a[0],w:a[1],en:a[2],m:a[3],d:a[4],x:a[5],v:a[6],g,c,b}))),by=id=>ALL.find(o=>o.id===id),col=o=>`--c:${o.c};--b:${o.b}`;
+$('list').innerHTML=GROUPS.map(([g,c,b,L])=>`<section class="g" data-g="${g}" style="--c:${c};--b:${b}"><h2>${g}</h2><ul>${L.map(a=>`<li data-m="${a[3]}"><a class="t card" id="t-${a[0]}" href="#${a[0]}" data-s="${a[1]}" data-k="${a[2]} ${a[7]} 용어 뜻"><span class="ic">${icon(a[0])}</span><span><b>${a[1]}</b>${a[3]?'<em>필수</em>':''}<p>${a[4]}</p></span></a></li>`).join('')}</ul></section>`).join('');
+$('gf').innerHTML=['전체',...GROUPS.map(g=>g[0])].map(g=>`<button data-g="${g}">${g}</button>`).join('');$('mu').textContent=`필수 ${ALL.filter(o=>o.m).length}개만`;
+let grp='전체',must=false,picking=false,picked=[],run=null,back=null;
+const cur=()=>ALL.filter(o=>(grp==='전체'||o.g===grp)&&(!must||o.m)).map(o=>o.id);
+const draw=()=>{$('gf').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===grp));$('mu').setAttribute('aria-pressed',must);
+document.querySelectorAll('.g').forEach(s=>s.hidden=grp!=='전체'&&s.dataset.g!==grp);document.querySelectorAll('#list li').forEach(l=>l.hidden=must&&l.dataset.m==='0');
+$('pickb').setAttribute('aria-pressed',picking);$('pickb').textContent=picking?'고르기 끝내기':'골라서 수업하기';$('tray').hidden=!picking;$('go').disabled=$('gp').disabled=!picked.length;
+$('cnt').textContent=picked.length?`${picked.length}개 선택: ${picked.map(x=>by(x).w).join(', ')}`:'수업할 순서대로 용어 선택';
+document.querySelectorAll('#list a').forEach(a=>{const i=picked.indexOf(a.id.slice(2));a.classList.toggle('on',picking&&i>=0);a.dataset.n=i+1;picking?a.setAttribute('aria-pressed',i>=0):a.removeAttribute('aria-pressed')})};
+$('gf').onclick=e=>{const b=e.target.closest('button');if(b){grp=b.dataset.g;draw()}};$('mu').onclick=()=>{must=!must;draw()};
+$('pickb').onclick=()=>{picking=!picking;picked=[];run=null;draw();if(picking)$('gf').scrollIntoView({block:'center'})};
+$('start').onclick=()=>{run=null;location.hash=cur()[0]};$('go').onclick=()=>{run=[...picked];location.hash=run[0]};
+$('list').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(!picking){run=null;return}e.preventDefault();const id=a.id.slice(2);picked=picked.includes(id)?picked.filter(x=>x!==id):[...picked,id];draw()};
+const body=(o,i='')=>`<div class="bd"><div><span class="ic">${icon(o.id)}</span><h2 ${i}>${o.w}</h2><p class="en">${o.en}</p><p class="df">${o.d}</p><p class="ex">${o.x}</p></div><div class="v">${o.v}</div></div>`;
+const sheet=ids=>{$('sheet').innerHTML=ids.map(by).map(o=>`<article style="${col(o)}"><div class="bar"><span>${o.g}</span><span>데이터 용어 사전</span></div>${body(o)}</article>`).join('')};
+window.printAll=()=>sheet(ALL.map(o=>o.id));const pdf=ids=>{sheet(ids);print()};$('gp').onclick=()=>pdf(picked);
+const close=()=>{history.replaceState(null,'',location.pathname+location.search);show()};
+const show=()=>{const o=by(location.hash.slice(1).replace(/^t-/,'')),one=$('one');
+if(!o){if(!one.hidden){one.hidden=true;document.body.style.overflow='';$('t-'+back)?.focus()}return}
+let s=run||cur();if(!s.includes(o.id)){run=null;s=ALL.map(x=>x.id)}
+const i=s.indexOf(o.id),p=by(s[i-1]),n=by(s[i+1]);back=o.id;one.hidden=false;document.body.style.overflow='hidden';one.style.cssText=col(o);
+one.innerHTML=`<div class="bar"><span>${o.g}</span><span class="r"><button data-p>이 용어 PDF</button><button data-x>목록으로</button></span></div>${body(o,'id="ot" tabindex="-1" style="outline:0"')}<div class="ft"><button data-to="${p?p.id:''}" ${p?'':'style="visibility:hidden"'}>이전${p?': '+p.w:''}</button><span>${i+1} / ${s.length}</span><button class="nx" data-to="${n?n.id:''}">${n?'다음: '+n.w:'끝, 목록으로'}</button></div>`;one.scrollTop=0;$('ot').focus({preventScroll:true})};
+$('one').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('p'in b.dataset)return pdf([back]);b.dataset.to?location.hash=b.dataset.to:close()};
+addEventListener('keydown',e=>{if($('one').hidden)return;const b=$('one').querySelectorAll('.ft button');
+if(e.key==='Escape')close();if(e.key==='ArrowRight'&&b[1].dataset.to)location.hash=b[1].dataset.to;if(e.key==='ArrowLeft'&&b[0].dataset.to)location.hash=b[0].dataset.to;
+if(e.key==='Tab'){const f=[...$('one').querySelectorAll('button')].filter(x=>x.style.visibility!=='hidden'),k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+addEventListener('hashchange',show);draw();show();
+}
+</script>
+<script src="../lesson.js"></script>
+</body></html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>데이터와 데이터베이스</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<strong><a href="../" style="color:inherit">전체 수업</a></strong>
+<input id="q" type="search" placeholder="검색: 결측치, API, 챗봇" aria-label="페이지 안 검색" autocomplete="off">
+<button id="big" aria-pressed="false">큰 글씨</button>
+<a class="pdf" href="data.pdf" download="02_데이터와_데이터베이스.pdf">PDF 받기</a>
+<div id="hits" hidden></div>
+</div></header>
+<main>
+<style>
+.hero{padding-block:44px 28px}.hero p{margin-top:14px;font-size:1.1em;color:var(--sub)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs button{border:0;min-height:88px;padding:10px 6px;background:var(--c);color:var(--t);font-weight:700;font-size:1.15em;cursor:pointer;line-height:1.3}
+.tabs small{display:block;color:inherit;font-weight:400;font-size:15px}
+.tabs button[aria-pressed=true]{box-shadow:inset 0 -6px 0 #b98a3c}
+.stage{background:var(--ink);color:#fff;padding-block:30px 34px}
+.stage .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:36px;align-items:start}
+#view{min-height:310px}
+#view pre{margin:0;overflow-x:auto;font:17px/1.75 Consolas,"D2Coding","Nanum Gothic Coding","Noto Sans Mono CJK KR",monospace;white-space:pre}
+#say h2{margin:0 0 8px}#say p+p{margin-top:12px}#say small{color:#c9ccd1}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}.stage th{background:#2b2f36}.stage td,.stage th{border-color:#4a4f58}
+.stage h4{margin:0 0 6px;font-size:1em}.stage table{margin-bottom:18px}.stage u{text-decoration:none;background:#a9c3cf;color:#1c2733;padding:1px 8px;font-weight:700}
+@media (max-width:800px){.stage .wrap{grid-template-columns:1fr;gap:20px}.stage .wrap>#say{order:-1}#view{min-height:0}#view pre{font-size:15px}
+.tabs button{font-size:16px;min-height:72px;padding:8px 2px}.tabs small{display:none}}
+</style>
+<div class="wrap hero" id="shape" data-s="같은 기사, 다섯 가지 저장 모양" data-k="csv json rdb nosql vectordb 벡터 db 제이슨 씨에스브이 종류 형태 데이터베이스 디비">
+<h1>데이터와 데이터베이스</h1>
+<p>같은 기사 목록도 담는 그릇에 따라 달라지는 모양. 아래 버튼으로 비교</p></div>
+<div class="tabs" id="tabs">
+<button data-v="csv" aria-pressed="true" style="--c:#d3dce0;--t:#1c2733">CSV<small>쉼표로 나눈 표</small></button>
+<button data-v="json" aria-pressed="false" style="--c:#a3b6bf;--t:#1c2733">JSON<small>이름표 붙은 상자</small></button>
+<button data-v="rdb" aria-pressed="false" style="--c:#859da9;--t:#1c2733">RDB<small>서로 연결된 표</small></button>
+<button data-v="nosql" aria-pressed="false" style="--c:#557381;--t:#fff">NoSQL<small>자유로운 서류함</small></button>
+<button data-v="vec" aria-pressed="false" style="--c:#234b63;--t:#fff">Vector DB<small>뜻으로 찾는 지도</small></button>
+</div>
+<div class="stage"><div class="wrap"><div id="view"></div><div id="say" aria-live="polite"></div></div></div>
+<div class="wrap note" style="padding-block:14px 40px">기사 제목, 기자 이름, 숫자는 모두 연습용 가상 데이터</div>
+
+<style>
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.flow li{background:var(--soft);padding:20px;position:relative}
+.flow li+li::before{content:"";position:absolute;left:-20px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:13px solid var(--ink)}
+.flow p{color:var(--sub);font-size:.92em;margin-top:6px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:32px}.vs div{padding:24px;background:#edf1f3}.vs div+div{background:#d3dfe4;color:#1c2733}
+.vs ul{padding-left:1.1em;margin-top:8px}
+@media (max-width:800px){.flow{grid-template-columns:1fr}.flow li+li::before{left:50%;top:-20px;margin:0 0 0 -9px;border:9px solid transparent;border-top:13px solid var(--ink)}.vs{grid-template-columns:1fr}}
+</style>
+<section id="flow" data-s="데이터의 흐름, 파일과 데이터베이스의 차이" data-k="수집 저장 엑셀 xlsx 차이 왜 필요 도서관"><div class="wrap">
+<h2>뉴스가 되기까지, 데이터의 이동</h2>
+<ol class="flow">
+<li><h3>모으기</h3><p>공공데이터, 웹 수집, 설문</p></li>
+<li><h3>파일로 받기</h3><p>CSV, JSON, 엑셀</p></li>
+<li><h3>데이터베이스에 담기</h3><p>RDB, NoSQL, Vector DB</p></li>
+<li><h3>쓰기</h3><p>그래프, 기사, 챗봇, 실시간 화면</p></li>
+</ol>
+<div class="vs"><div><h3>파일은 책 한 권</h3><ul><li>CSV, JSON, 엑셀</li><li>주고받기 쉬움</li><li>혼자 보고 분석할 때 충분</li></ul></div>
+<div><h3>데이터베이스는 도서관</h3><ul><li>RDB, NoSQL, Vector DB</li><li>많은 자료에서 필요한 것만 빠르게 찾기</li><li>여러 명이 동시에 사용</li></ul></div></div>
+</div></section>
+
+<style>
+.ana{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}
+.ana table{border:2px solid var(--ink)}.ana th{background:var(--soft)}.ana td,.ana th{border:1px solid var(--line);padding:12px}
+.ana .r{background:#f1e7c8}.ana .c{background:#d3e0e6}.ana .pk{box-shadow:inset 0 0 0 3px #4f7a68}.ana .fk{box-shadow:inset 0 0 0 3px #234b63}.ana .nul{background:var(--red);color:#fff;font-weight:700}
+.ana ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.ana li{display:grid;grid-template-columns:26px 1fr;gap:12px}.ana li i{height:26px;border:4px solid var(--c);background:var(--b,transparent)}
+.kind{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:36px}.kind div{background:var(--soft);padding:20px}.kind p{font-size:.95em;color:var(--sub)}
+@media (max-width:800px){.ana{grid-template-columns:1fr;gap:22px}.ana table{font-size:15px}.ana td,.ana th{padding:9px 6px}.kind{grid-template-columns:1fr}}
+</style>
+<section id="table" data-s="표 읽는 법: 행, 열, 기본키, 결측치" data-k="row column 로우 컬럼 레코드 필드 primary key foreign key pk fk 외래키 null 널 빈칸 정형 비정형 반정형"><div class="wrap">
+<h2>표 하나에 숨어 있는 용어</h2>
+<div class="ana"><table><thead><tr><th>번호</th><th>제목</th><th class="c">분야</th><th>기자번호</th></tr></thead><tbody>
+<tr><td class="pk">1</td><td>배춧값 한 달 새 20% 상승</td><td class="c">경제</td><td class="fk">1</td></tr>
+<tr><td class="pk r">2</td><td class="r">시내버스 노선 개편</td><td class="r">사회</td><td class="fk r">2</td></tr>
+<tr><td class="pk">3</td><td>장보기 부담에 알뜰 시장 인기</td><td class="nul">빈칸</td><td class="fk">1</td></tr></tbody></table>
+<ul>
+<li><i style="--c:#e0d2a4;--b:#f1e7c8"></i><span><b>행(row):</b> 가로 한 줄. 기사 한 건</span></li>
+<li><i style="--c:#b4c8d1;--b:#d3e0e6"></i><span><b>열(column):</b> 세로 한 줄. 같은 종류의 값</span></li>
+<li><i style="--c:#4f7a68"></i><span><b>기본키(PK):</b> 겹치지 않는 고유 번호. 주민번호 같은 역할</span></li>
+<li><i style="--c:#234b63"></i><span><b>외래키(FK):</b> 다른 표를 가리키는 번호. 기자 표와 연결</span></li>
+<li><i style="--c:#b5473f;--b:#b5473f"></i><span><b>결측치(null):</b> 비어 있는 값. 0과는 다름</span></li>
+</ul></div>
+<p style="margin-top:22px"><a href="../data-terms/">데이터 용어 사전 전체 보기</a></p>
+<div class="kind"><div><h3>정형 데이터</h3><p>칸이 딱 정해진 표</p>CSV, 엑셀, RDB</div><div><h3>반정형 데이터</h3><p>이름표는 있지만 모양은 자유</p>JSON, XML</div><div><h3>비정형 데이터</h3><p>정해진 칸이 없는 자료</p>기사 글, 사진, 음성, 영상</div></div>
+</div></section>
+
+<section id="portal" data-s="실제 데이터 파일 찾기: 공공데이터포털" data-k="다운로드 xml api 오픈api 물가 공공데이터 내려받기 어디서"><div class="wrap">
+<h2>실제로 만나는 CSV와 JSON</h2>
+<style>.shot{position:relative;border:1px solid var(--line);max-width:1063px}.shot img{display:block;width:100%;height:auto}.shot i{position:absolute;border:4px solid var(--red)}figcaption{font-size:.9em;color:var(--sub);margin-top:8px}
+.big4{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px}@media (max-width:800px){.big4{grid-template-columns:1fr;gap:14px}.shot{overflow-x:auto}.shot div{width:800px;position:relative}}.shot div{position:relative}</style>
+<figure><div class="shot"><div><img src="images/data-portal.jpg" width="1063" height="217" alt="공공데이터포털의 용인시 물가 조사 정보. 제목 옆에 CSV, JSON + XML 표시"><i style="left:1.9%;top:25%;width:14.2%;height:19%"></i><i style="left:87%;top:29%;width:11.2%;height:25%"></i></div></div>
+<figcaption>공공데이터포털에서 "물가"를 검색한 화면. 빨간 네모: 파일 종류, 다운로드 버튼. 주소: <a href="https://www.data.go.kr" target="_blank" rel="noopener">data.go.kr</a></figcaption></figure>
+<div class="big4"><p><b>CSV:</b> 엑셀로 바로 열어 보기 좋음</p><p><b>JSON:</b> 프로그램과 웹페이지에 넣기 좋음</p><p><b>XML:</b> JSON과 같은 역할의 오래된 형식</p></div>
+</div></section>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start}
+.ask{display:grid;gap:8px}.ask button{min-height:56px;text-align:left;padding:10px 16px;border:1px solid #aeb8bf;border-radius:8px;background:#fff;cursor:pointer}
+.ask button[aria-pressed=true]{background:#234b63;color:#fff;font-weight:700}
+#sql{background:var(--ink);color:#fff;padding:16px 18px;margin:0 0 14px;white-space:pre-wrap;font:17px/1.7 Consolas,"D2Coding","Noto Sans Mono CJK KR",monospace}
+#sql b{color:#a9c3cf}
+@media (max-width:800px){.demo{grid-template-columns:1fr}}
+</style>
+<section id="sql-s" data-s="RDB와 SQL 연습" data-k="sql mysql 에스큐엘 표 테이블 조인 join select 질문 관계형 supabase postgresql erd"><div class="wrap">
+<h2>RDB에 질문하는 말, SQL</h2>
+<div class="demo"><div class="ask" id="ask">
+<button data-n="0" aria-pressed="true">경제 기사만 보기</button>
+<button data-n="1" aria-pressed="false">분야별 기사 수 세기</button>
+<button data-n="2" aria-pressed="false">기사와 기자 부서 함께 보기</button>
+<p class="note" style="margin-top:8px">질문을 누르면 SQL과 결과가 함께 변화. SQL은 외우기보다 읽는 연습부터</p></div>
+<div><p id="sql"></p><div class="scroll" id="res" aria-live="polite"></div><p class="note" id="tip" style="margin-top:12px"></p></div></div>
+</div></section>
+
+<style>
+.map{position:relative;height:380px;background:#f2f5f6;border:1px solid var(--line)}
+.map span{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #234b63;border-radius:6px;padding:6px 10px;font-size:15px;line-height:1.35;max-width:46%;text-align:center}
+.map .me{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:18px;z-index:1}
+.map .near{background:#234b63;color:#fff;font-weight:700}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+#vs2 button[aria-pressed=true]{background:#234b63;color:#fff}
+#vsay{margin-top:16px;font-weight:700}
+</style>
+<section id="vec-s" data-s="Vector DB, 뜻으로 찾기" data-k="벡터 임베딩 embedding rag 래그 챗봇 chroma faiss 크로마 의미 검색 유사도"><div class="wrap">
+<h2>Vector DB는 단어가 달라도 찾아냄</h2>
+<div class="demo"><div><p style="margin-bottom:16px">기사 네 개에서 <b>"물가"</b> 찾기. 제목에 "물가"라는 글자가 있는 기사는 없음</p>
+<div class="ask" id="vs2"><button data-m="word" aria-pressed="true">글자로 찾기</button><button data-m="mean" aria-pressed="false">뜻으로 찾기</button></div>
+<p id="vsay" aria-live="polite"></p>
+<p class="note" style="margin-top:12px">AI가 문장의 뜻을 숫자로 바꾸는 일이 임베딩. 뜻이 비슷하면 숫자도 비슷해서 지도에서 가까운 위치. 근거를 찾아 답하는 챗봇(RAG)의 핵심 재료</p></div>
+<div><div class="map" id="map"></div><p class="note" style="margin-top:8px">이해를 돕는 그림. 실제로는 문장 하나를 수백 개 이상의 숫자로 표현</p></div></div>
+</div></section>
+
+<style>
+.cmp td:first-child{font-weight:700;white-space:nowrap}.cmp th{border-bottom:2px solid var(--ink)}
+@media (max-width:760px){.cmp thead{display:none}.cmp tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.cmp td{display:block;border:0;padding:2px 0}.cmp td:first-child{font-size:1.2em}.cmp td::before{content:attr(data-l);color:var(--sub);font-size:.85em;margin-right:8px}}
+</style>
+<section id="pick" data-s="무엇을 고를까, 다섯 가지 비교표" data-k="선택 추천 장점 단점 비교 sqlite firebase mongodb 몽고 파이어베이스 엑셀"><div class="wrap">
+<h2>상황별 고르는 법</h2>
+<table class="cmp"><thead><tr><th>종류</th><th>이럴 때 선택</th><th>주의할 점</th><th>수업에서 쓰는 도구</th></tr></thead><tbody>
+<tr><td>CSV</td><td data-l="선택">표 하나를 주고받거나 분석할 때</td><td data-l="주의">표 여러 개나 복잡한 구조는 담기 어려움</td><td data-l="도구">엑셀, 구글 시트, Pandas</td></tr>
+<tr><td>JSON</td><td data-l="선택">프로그램끼리 데이터를 주고받을 때</td><td data-l="주의">괄호나 쉼표 하나만 틀려도 오류</td><td data-l="도구">Open API, OpenAI API</td></tr>
+<tr><td>RDB</td><td data-l="선택">개표 결과처럼 정확한 숫자와 규칙이 중요할 때</td><td data-l="주의">시작 전에 표 설계 필요</td><td data-l="도구">MySQL, Supabase</td></tr>
+<tr><td>NoSQL</td><td data-l="선택">자료마다 항목이 다르거나 자주 바뀔 때</td><td data-l="주의">여러 자료를 엮어 계산하기 불편</td><td data-l="도구">Firebase</td></tr>
+<tr><td>Vector DB</td><td data-l="선택">뜻이 비슷한 문서를 찾는 챗봇을 만들 때</td><td data-l="주의">비슷한 것을 찾을 뿐, 사실인지는 판단하지 못함</td><td data-l="도구">Chroma, FAISS</td></tr>
+</tbody></table>
+<p style="margin-top:20px"><b>하나만 고르는 문제가 아님.</b> 선거 보도 프로젝트 예: 득표수는 RDB, 과거 기사 검색은 Vector DB, 화면 전달은 JSON</p>
+</div></section>
+
+<style>
+.when{list-style:none;border-top:1px solid #8f9ba3}.when li{display:grid;grid-template-columns:110px 150px 1fr;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.when b{font-size:1.05em}.when span{justify-self:start;padding:1px 12px;background:var(--c);color:var(--t,#1c2733);font-weight:700}
+@media (max-width:600px){.when li{grid-template-columns:70px 1fr}.when li>:last-child{grid-column:2}}
+</style>
+<section id="when" data-s="수업에서 만나는 날" data-k="일정 언제 날짜 순서"><div class="wrap">
+<h2>수업에서 만나는 순서</h2>
+<ol class="when">
+<li><b>1/29</b><span style="--c:#d3dce0">CSV</span><p>웹에서 내 주제 데이터 모아 저장</p></li>
+<li><b>2/5</b><span style="--c:#a3b6bf">JSON</span><p>공공데이터를 Open API로 받기</p></li>
+<li><b>2/10</b><span style="--c:#a3b6bf">JSON</span><p>AI 답변을 정해진 모양으로 받아 기사 자동 생성</p></li>
+<li><b>2/23</b><span style="--c:#d3dce0">CSV</span><p>Pandas로 표 불러오기, 고르기, 정렬</p></li>
+<li><b>3/5</b><span style="--c:#234b63;--t:#fff">Vector DB</span><p>기사 자료로 지식 창고 만들기</p></li>
+<li><b>3/19</b><span style="--c:#859da9;--t:#1c2733">RDB</span><p>개표 데이터 설계, MySQL과 SQL</p></li>
+<li><b>3/25</b><span style="--c:#859da9;--t:#1c2733">RDB</span><p>Supabase로 인터넷에 데이터베이스 올리기</p></li>
+<li><b>4/5</b><span style="--c:#557381;--t:#fff">NoSQL</span><p>Firebase로 서비스 배포</p></li>
+</ol></div></section>
+
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}details{border-bottom:1px solid var(--line)}summary{padding:16px 0;font-weight:700;cursor:pointer}details p{padding-bottom:18px}
+.warn{background:#edf1f3;border:0}.warn dl{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.warn dl div{padding:16px 0;border-top:1px solid #8f9ba3}.warn dt{font-weight:700;font-size:1.15em}
+@media (max-width:800px){.warn dl{grid-template-columns:1fr}}footer{background:var(--ink);color:#dfe2e6;padding:28px 0;font-size:.85em}</style>
+<section class="warn" id="warn" data-s="자주 생기는 문제" data-k="한글 깨짐 인코딩 utf-8 0 사라짐 우편번호 전화번호 개인정보 비밀번호 api 키 출처"><div class="wrap">
+<h2>자주 생기는 문제 네 가지</h2><dl>
+<div><dt>CSV의 한글이 깨짐</dt><dd>글자 저장 방식 차이가 원인. 엑셀의 데이터 메뉴에서 텍스트/CSV로 가져오며 UTF-8 선택</dd></div>
+<div><dt>앞자리 0이 사라짐</dt><dd>우편번호 04001이 4001로 변경. 숫자가 아닌 글자(텍스트)로 불러오기</dd></div>
+<div><dt>어디서 받은 자료인지 모름</dt><dd>받은 날짜, 출처 주소를 파일과 함께 기록. 기사 근거로 필수</dd></div>
+<div><dt>비밀번호나 개인정보 공개</dt><dd>API 키, 이름, 연락처가 든 파일은 GitHub에 올리기 금지</dd></div></dl></div></section>
+
+<section id="quiz" data-s="확인 문제" data-k="퀴즈 복습 시험"><div class="wrap">
+<h2>누르면 답이 보이는 확인 문제</h2>
+<details><summary>동네별 물가 표 하나를 동료에게 보내기 좋은 형식은?</summary><p>CSV. 엑셀로 바로 열 수 있는 단순한 표</p></details>
+<details><summary>후보별 득표수를 정확히 더하고 지역별로 나눠 봐야 한다면?</summary><p>RDB. SQL로 합계와 분류를 정확하게 계산</p></details>
+<details><summary>"장바구니 부담"으로 검색해도 "배춧값 상승" 기사를 찾고 싶다면?</summary><p>Vector DB. 글자가 달라도 뜻이 가까운 문서 검색</p></details>
+<details><summary>기온 자료의 빈칸을 0으로 채우면 안 되는 이유는?</summary><p>빈칸은 "모름", 0은 "0도". 평균이 틀려져 잘못된 기사로 이어짐</p></details>
+<details><summary>Vector DB가 찾아 준 기사는 모두 사실일까?</summary><p>아님. 비슷한 글을 찾을 뿐이므로 사실 확인은 사람의 몫</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">AI 데이터 저널리스트 과정 수업 자료. 일정과 도구 화면은 바뀔 수 있음. 화면 출처: 공공데이터포털</div></footer>
+<script src="../lesson.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const R=[{no:1,name:'김하늘',dept:'경제부'},{no:2,name:'이바다',dept:'사회부'}];
+const A=[{id:1,title:'배춧값 한 달 새 20% 상승',cat:'경제',r:1},{id:2,title:'시내버스 노선 개편',cat:'사회',r:2},{id:3,title:'장보기 부담에 알뜰 시장 인기',cat:'경제',r:1},{id:4,title:'주말 강추위, 빙판길 주의',cat:'사회',r:2}];
+const rep=n=>R.find(x=>x.no===n);
+const tbl=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const V={
+csv:['쉼표로 칸을 나눈 표','첫 줄은 제목, 다음 줄부터 내용. 메모장으로도 열리는 가장 단순한 형식','비유: 쉼표로 적은 출석부',()=>`<pre>번호,제목,분야,기자\n${A.map(a=>[a.id,a.title.includes(',')?`"${a.title}"`:a.title,a.cat,rep(a.r).name].join(',')).join('\n')}</pre>`],
+json:['이름표가 붙은 상자','값마다 "제목", "분야" 같은 이름표가 있어 뜻을 알기 쉬움. 상자 안에 상자도 가능','비유: 칸마다 라벨을 붙인 서랍',()=>`<pre>${JSON.stringify(A.slice(0,2).map(a=>({번호:a.id,제목:a.title,분야:a.cat,기자:{이름:rep(a.r).name,부서:rep(a.r).dept}})),null,2)}</pre>`],
+rdb:['번호로 연결된 여러 개의 표','기자 정보는 한 번만 저장하고 번호로 연결. 부서가 바뀌면 한 곳만 수정','비유: 서로 참조하는 장부',()=>`<h4>기사 표</h4><div class="scroll">${tbl(['번호','제목','분야','기자번호'],A.map(a=>[a.id,a.title,a.cat,`<u>${a.r}</u>`]))}</div><h4>기자 표</h4><div class="scroll">${tbl(['기자번호','이름','부서'],R.map(r=>[`<u>${r.no}</u>`,r.name,r.dept]))}</div>`],
+nosql:['서류마다 항목이 달라도 되는 보관함','첫 기사에는 사진, 둘째 기사에는 지도 주소. 항목이 달라도 그대로 저장. 대표 방식인 문서형의 예','비유: 양식이 자유로운 서류함',()=>`<pre>${[{제목:A[0].title,분야:'경제',사진:['시장.jpg','배추.jpg']},{제목:A[1].title,분야:'사회',지도:'노선도 주소',댓글수:12}].map((d,i)=>`서류 ${i+1}\n`+JSON.stringify(d,null,2)).join('\n\n')}</pre>`],
+vec:['문장의 뜻을 숫자로 바꾼 지도','뜻이 비슷한 1번과 3번 기사의 숫자도 서로 비슷. 가까운 숫자끼리 찾는 방식','비유: 비슷한 책끼리 모아 둔 서가',()=>`<pre>${[[.82,.11,.64],[.09,.77,.20],[.79,.15,.61],[.12,.31,.05]].map((v,i)=>`${A[i].title}\n  → [ ${v.map(x=>x.toFixed(2)).join(', ')}, … ]`).join('\n\n')}</pre>`]};
+const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const tab=b=>{press($('tabs'),b);const[h,p,s,f]=V[b.dataset.v];$('view').innerHTML=f();$('say').innerHTML=`<h2>${h}</h2><p>${p}</p><p><small>${s}</small></p>`};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b)};tab($('tabs').firstElementChild);
+const cats=[...new Set(A.map(a=>a.cat))];
+const Q=[
+['<b>SELECT</b> 제목, 분야\n<b>FROM</b> 기사\n<b>WHERE</b> 분야 = \'경제\';',()=>tbl(['제목','분야'],A.filter(a=>a.cat==='경제').map(a=>[a.title,a.cat])),'읽는 법: 기사 표에서(FROM), 분야가 경제인 것만(WHERE), 제목과 분야를 골라 보기(SELECT)'],
+['<b>SELECT</b> 분야, <b>COUNT</b>(*) <b>AS</b> 기사수\n<b>FROM</b> 기사\n<b>GROUP BY</b> 분야;',()=>tbl(['분야','기사수'],cats.map(c=>[c,A.filter(a=>a.cat===c).length])),'읽는 법: 분야별로 묶어서(GROUP BY), 개수 세기(COUNT)'],
+['<b>SELECT</b> 기사.제목, 기자.이름, 기자.부서\n<b>FROM</b> 기사\n<b>JOIN</b> 기자 <b>ON</b> 기사.기자번호 = 기자.기자번호;',()=>tbl(['제목','이름','부서'],A.map(a=>[a.title,rep(a.r).name,rep(a.r).dept])),'읽는 법: 기자번호가 같은 줄끼리 두 표를 연결(JOIN)']];
+const ask=b=>{press($('ask'),b);const[s,f,t]=Q[b.dataset.n];$('sql').innerHTML=s;$('res').innerHTML=f();$('tip').textContent=t};
+$('ask').onclick=e=>{const b=e.target.closest('button');if(b)ask(b)};ask($('ask').querySelector('button'));
+const P=[[30,20],[78,45],[31,74],[72,86]],me=[24,47];
+const vec=b=>{press($('vs2'),b);const m=b.dataset.m==='mean',near=A.map((a,i)=>m&&[0,2].includes(i));
+$('map').innerHTML=(m?`<svg aria-hidden="true">${P.map((p,i)=>near[i]?`<line x1="${me[0]}%" y1="${me[1]}%" x2="${p[0]}%" y2="${p[1]}%" stroke="#234b63" stroke-width="4"/>`:'').join('')}</svg>`:'')+`<span class="me" style="left:${me[0]}%;top:${me[1]}%">물가</span>`+A.map((a,i)=>`<span class="${near[i]?'near':''}" style="left:${P[i][0]}%;top:${P[i][1]}%">${a.title}</span>`).join('');
+const w=A.filter(a=>a.title.includes('물가')).length;$('vsay').textContent=m?'결과 2개. 배춧값과 장보기는 물가와 뜻이 가까움':`결과 ${w}개. "물가"라는 글자가 없어서 찾지 못함`};
+window.printAll=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);
+const st=document.querySelector('.stage'),out=[...$('tabs').children].map(b=>{tab(b);const c=st.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.classList.add('p-'+e.id));return c});st.replaceWith(...out);
+const qs=[...$('ask').querySelectorAll('button')],d=$('ask').parentNode,all=qs.map(b=>{ask(b);const c=$('sql').parentNode.cloneNode(true);const h=document.createElement('h3');h.textContent=b.textContent;c.prepend(h);return c});d.replaceChildren(...all);d.classList.add('p-sql');
+vec($('vs2').lastElementChild)};
+$('vs2').onclick=e=>{const b=e.target.closest('button');if(b)vec(b)};vec($('vs2').querySelector('button'));
+}
+</script></body></html>
