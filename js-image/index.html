@@ -40,6 +40,7 @@ legB.rotation.z = -swing;
 armA.rotation.z = -swing;</pre></div></div>
 <p class="lk">이어서 보기: <a href="../moon-3d/">3D로 걷는 우주인과 토끼</a> <a href="../sea-3d/">3D 달밤 바다</a> <a href="../moon-click/">찍은 곳으로 걸어가기</a></p></section></main>
 <footer>AI 데이터 저널리스트 과정 수업 자료. 예제 코드와 그림은 Claude로 작성. 3D 라이브러리: Three.js (MIT 라이선스)</footer>
+<script src="friends.js"></script>
 <script>
 const CIRCLE = `function circle(x, y, size, color) {
   ctx.fillStyle = color;
@@ -134,9 +135,69 @@ function draw() {
   requestAnimationFrame(draw);   // 다음 장면 그리기
 }
 draw();` },
-{ id:'walk', keys:'자바스크립트 js 심화 관절 라이브러리 걷기', name:'달 위를 걷는 우주인과 토끼', extra:true, slider:true, what:'<b>기본 다섯 가지를 모두 모은 추가 기능.</b> 우주인과 토끼도 동그라미와 선의 조합. 외부 라이브러리 없이 기본 JavaScript로 작성',
-  tries:['\'걷는 속도\' 막대를 움직여 천천히, 빨리 걷기. 0이면 멈춤','우주인의 <code>0.5</code>를 <code>0.8</code>로 바꿔 보폭 넓히기','<code>onMoon(rabbit, 1.6);</code> 한 줄을 추가해 토끼 한 마리 더'],
+{ id:'walk', keys:'자바스크립트 js 심화 관절 라이브러리 걷기', name:'달 위를 걷는 우주인과 토끼', extra:true, slider:true, what:'<b>달밤 배경은 그대로, 우주인과 토끼만 3D 모습으로.</b> 3D로 만든 걷는 장면을 종이 넘기기 만화처럼 차례로 보여 주기',
+  tries:['\'걷는 속도\' 막대를 움직여 천천히, 빨리 걷기. 0이면 멈춤','<code>-26, -62, 52, 65</code>를 <code>-16, -38, 32, 40</code>으로 바꿔 꼬마로 만들기','<code>onMoon(rabbit, 1.6);</code> 한 줄을 추가해 토끼 한 마리 더'],
   code:`let time = 0;       // 물결 시간
+let walkTime = 0;   // 걷기 시간
+
+${CIRCLE}
+// friends: 3D로 만든 걷는 장면을 이어 붙인 그림
+// row는 몇째 줄, speed는 1초에 넘기는 장면 수
+const astronaut = { row: 0, speed: 21 };
+const rabbit = { row: 1, speed: 31 };
+
+// 달 위에 세우고 걷게 하기
+function onMoon(who, place) {
+  const size = Number(slider.value);
+
+  // 장면 32장 중 지금 보여 줄 번호
+  const page = Math.floor(walkTime * who.speed) % 32;
+
+  ctx.save();
+  ctx.translate(440, 130);                   // 달 가운데로
+  ctx.rotate(walkTime * 20 / size + place);  // 둘레를 따라
+  ctx.translate(0, -size);                   // 달 표면으로
+
+  // 장면 하나를 잘라 달 위에 놓기
+  ctx.drawImage(friends,
+    page * 120, who.row * 150, 120, 150,     // 자를 곳
+    -26, -62, 52, 65);                       // 놓을 곳, 크기
+  ctx.restore();
+}
+
+const stars = [];
+for (let i = 0; i < 40; i++) {
+  stars.push([Math.random() * 600, Math.random() * 170]);
+}
+
+function draw() {
+  ctx.fillStyle = 'midnightblue';
+  ctx.fillRect(0, 0, 600, 300);
+  for (const [x, y] of stars) circle(x, y, 2, 'white');
+
+  circle(440, 130, Number(slider.value), 'khaki');
+  onMoon(astronaut, -0.5);
+  onMoon(rabbit, 0.4);
+
+  // 물결 4줄
+  ctx.fillStyle = 'rgba(79, 143, 214, 0.4)';
+  for (let i = 0; i < 4; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, 300);
+    for (let x = 0; x <= 600; x += 10) {
+      const wave = Math.sin(x / 50 + i + time) * 8;
+      ctx.lineTo(x, 200 + i * 25 + wave);
+    }
+    ctx.lineTo(600, 300);
+    ctx.fill();
+  }
+
+  time += 0.016;
+  walkTime += 0.016 * Number(walkSlider.value);   // 막대로 걷는 속도 조절
+  requestAnimationFrame(draw);   // 다음 장면 그리기
+}
+draw();`,
+  flat:`let time = 0;       // 물결 시간
 let walkTime = 0;   // 걷기 시간
 
 ${CIRCLE}
@@ -251,6 +312,8 @@ function draw() {
 }
 draw();` }];
 
+const friends = new Image(); friends.src = FRIENDS;
+
 const boxes = STEPS.map((s, n) => {
   const el = document.createElement('section');
   el.className = 'sec card';
@@ -259,14 +322,14 @@ const boxes = STEPS.map((s, n) => {
   el.dataset.k = s.keys;
   el.innerHTML = `<h2>${s.extra ? '심화.' : n + 1 + '.'} ${s.name}</h2><p class="ld">${s.what}</p><div class="grid"><div>
     <textarea spellcheck="false" autocapitalize="off" aria-label="${s.name} 코드"></textarea><pre class="paper"></pre>
-    <div class="row"><button class="btn p" type="button">실행</button><button class="btn" type="button">처음 코드로</button></div><p class="err" role="alert"></p></div>
-    <div><canvas width="600" height="300" role="img" aria-label="${s.name} 코드로 그린 그림"></canvas>
-    ${s.slider ? '<label class="slide">달 크기<input type="range" min="20" max="90" value="50"></label>' : ''}
+    <div class="row"><button class="btn p" type="button">실행</button><button class="btn" type="button">처음 코드로</button>${s.flat ? '<button class="btn" type="button">2D로 그린 친구들 코드 보기</button>' : ''}</div><p class="err" role="alert"></p></div>
+    <div><canvas width="${s.extra ? 1200 : 600}" height="${s.extra ? 600 : 300}" role="img" aria-label="${s.name} 코드로 그린 그림"></canvas>
+    ${s.slider ? '<label class="slide">달 크기<input type="range" min="20" max="' + (s.extra ? 65 : 90) + '" value="50"></label>' : ''}
     ${s.extra ? '<label class="slide">걷는 속도<input type="range" min="0" max="4" step="0.5" value="1"></label>' : ''}
     <div class="try"><b>바꿔 보기</b><ul>${s.tries.map(t => `<li>${t}</li>`).join('')}</ul></div>${s.extra ? '<p class="lk"><a href="../moon-3d/">3D 버전으로 보기</a></p>' : ''}</div></div>`;
   if (s.extra) el.classList.add('extra');
   document.getElementById('steps').append(el);
-  const area = el.querySelector('textarea'), err = el.querySelector('.err'), [go, reset] = el.querySelectorAll('button');
+  const area = el.querySelector('textarea'), err = el.querySelector('.err'), [go, reset, swap] = el.querySelectorAll('button');
   area.value = s.code; area.rows = s.code.split('\n').length + 1;
   let turn = 0;
   const run = () => {
@@ -274,16 +337,18 @@ const boxes = STEPS.map((s, n) => {
     err.textContent = '';
     el.querySelector('.paper').textContent = area.value;   // 인쇄용 코드
     const ctx = el.querySelector('canvas').getContext('2d');
+    if (s.extra) ctx.setTransform(2, 0, 0, 2, 0, 0);   // 3D 친구들이 또렷하게 보이도록 두 배로 촘촘하게
     ctx.clearRect(0, 0, 600, 300);
     const [slider, walkSlider] = [...el.querySelectorAll('input')].map(old => {
       const c = old.cloneNode(); c.value = old.value; old.replaceWith(c); return c;
     });
     const fail = e => { err.textContent = '코드 확인 필요: ' + e.message; };
     const frame = f => window.requestAnimationFrame(t => { if (mine === turn) try { f(t); } catch (e) { fail(e); } });
-    try { new Function('ctx', 'slider', 'walkSlider', 'requestAnimationFrame', area.value)(ctx, slider, walkSlider, frame); } catch (e) { fail(e); }
+    try { new Function('ctx', 'slider', 'walkSlider', 'friends', 'requestAnimationFrame', area.value)(ctx, slider, walkSlider, friends, frame); } catch (e) { fail(e); }
   };
   go.onclick = run;
   reset.onclick = () => { area.value = s.code; run(); };
+  if (swap) swap.onclick = () => { [s.code, s.flat] = [s.flat, s.code]; area.value = s.code; area.rows = s.code.split('\n').length + 1; swap.textContent = s.code.includes('friends') ? '2D로 그린 친구들 코드 보기' : '3D 친구들 코드로 돌아가기'; run(); };
   run();
   return area;
 });
@@ -298,12 +363,12 @@ const save = (step, name) => {
 <title>나의 달밤 바다</title>
 </head>
 <body style="margin:0;padding:20px;text-align:center;font-family:'Malgun Gothic',sans-serif">
-<canvas id="canvas" width="600" height="300" style="width:100%;max-width:900px"></canvas>
+<canvas id="canvas" width="${STEPS[step].extra ? 1200 : 600}" height="${STEPS[step].extra ? 600 : 300}" style="width:100%;max-width:900px"></canvas>
 <p><label>달 크기 <input id="slider" type="range" min="20" max="90" value="50"></label></p>
 ${STEPS[step].extra ? '<p><label>걷는 속도 <input id="walkSlider" type="range" min="0" max="4" step="0.5" value="1"></label></p>\n' : ''}<script>
 const ctx = document.getElementById('canvas').getContext('2d');
 const slider = document.getElementById('slider');
-${STEPS[step].extra ? "const walkSlider = document.getElementById('walkSlider');\n" : ''}
+${STEPS[step].extra ? "const walkSlider = document.getElementById('walkSlider');\nctx.scale(2, 2);\n" + (boxes[step].value.includes('friends') ? "const friends = new Image();\nfriends.src = '" + FRIENDS + "';\n" : '') : ''}
 ${boxes[step].value}
 <\/script>
 </body>
