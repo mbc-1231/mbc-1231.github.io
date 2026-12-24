@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>3D로 걷는 우주인과 토끼</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="../soft.css"><style>
+.hero{padding-bottom:0;margin-bottom:28px}h2{font-size:1.55em;line-height:1.35}.ld{color:var(--sub);margin:6px 0 18px}.ld b{color:var(--ink)}.sec{padding:32px;margin-bottom:22px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+input[type=range]{display:block;width:100%;height:30px;margin:2px 0 0;accent-color:var(--main);cursor:pointer}
+.lk{margin-top:18px}.lk a{color:var(--main);font-weight:700;text-underline-offset:4px}
+#view{position:relative;border-radius:8px;overflow:hidden;background:#070b18;min-height:200px}#view canvas{display:block;width:100%!important;height:auto!important;cursor:grab;touch-action:pan-y}#view canvas:active{cursor:grabbing}
+#load,#nogl{position:absolute;inset:0;display:grid;place-items:center;color:#dfe7f2;padding:20px;text-align:center}
+.row{align-items:center}.row .btn{min-height:46px;padding:0 18px}.btn[aria-pressed=true]{background:var(--main);color:#fff}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 28px;margin-top:20px}.ctl label{font-weight:700}output{float:right;color:var(--main)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;margin-left:6px}.chk input{width:22px;height:22px;accent-color:var(--main)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{color:var(--sub);font-weight:400}td:first-child{font-weight:700;white-space:nowrap}
+.pr{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border:1px solid #aeb8bf;border-radius:8px;padding:16px 18px}.pr p{white-space:pre-line}.pr .btn{min-height:44px;padding:0 18px;flex:none}
+@media (max-width:760px){.sec{padding:20px 14px}.ctl{grid-template-columns:1fr}th,td{padding:10px 8px}.pr{flex-direction:column}}
+@media print{.sec{break-inside:avoid;padding:24px}.row,.copy{display:none!important}}
+.cb{margin-top:28px}.cb h3{margin:0 0 2px;font-size:1.15em}.cb>p{color:var(--sub);margin-bottom:10px}.cb pre{margin:0 0 10px;padding:16px 18px;background:#1c2536;color:#e4ebf5;font:.93em/1.65 Consolas,"D2Coding",monospace;overflow:auto;border-radius:8px;tab-size:2}.cb code,.try code{font-family:Consolas,"D2Coding",monospace;background:var(--soft);border-radius:4px;padding:1px 5px}.cb .btn{min-height:42px;padding:0 16px}.cb .try{margin-top:10px;color:var(--ink)}a.btn{text-decoration:none}
+@media print{.cb pre{white-space:pre-wrap;font-size:12px}.cb{break-inside:avoid}#code{break-inside:auto!important}}
+body{background:#fff}html{overflow:hidden}.wrapv{padding:0 1px 4px}</style></head><body><div class="wrapv">
+<div id="view"><p id="load">달을 만드는 중</p><p id="nogl" hidden>이 기기에서는 3D 화면을 열 수 없음</p></div>
+<div class="row"><button class="btn" type="button" data-view="side">옆모습</button><button class="btn" type="button" data-view="front">앞모습</button><button class="btn" type="button" data-view="back">뒷모습</button><button class="btn" type="button" data-view="close">가까이</button><label class="chk"><input id="spin" type="checkbox">천천히 돌려 보기</label></div>
+<div class="ctl"><label>걷는 속도 <output id="walkOut"></output><input id="walk" type="range" min="0" max="10" step="0.5" value="3"></label><label>달 크기 (%) <output id="sizeOut"></output><input id="size" type="range" min="50" max="160" step="5" value="100"></label><label>햇빛 방향 (도) <output id="sunOut"></output><input id="sun" type="range" min="0" max="360" step="5" value="50"></label></div>
+<button id="png" type="button" hidden></button></div><script src="moon.js"></script></body></html>

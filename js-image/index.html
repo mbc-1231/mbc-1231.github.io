@@ -14,14 +14,32 @@ textarea{display:block;width:100%;border:0;border-radius:8px;padding:16px;backgr
 canvas{display:block;width:100%;height:auto;border-radius:8px;background:var(--soft)}.slide{display:block;margin-top:14px;font-weight:700}
 .err{margin-top:12px;color:#a32424;font-weight:700}.err:empty{display:none}.try{margin-top:16px;padding:14px 18px;border-radius:8px;background:var(--soft)}.try ul{margin-top:4px;padding-left:1.2em}
 code{font-family:Consolas,"D2Coding",monospace;background:#fff;border-radius:4px;padding:1px 5px}.sec.extra{margin-top:48px;border:2px solid var(--main)}
+.three{margin-top:28px}.three iframe{display:block;width:100%;height:640px;border:0}.three .shot{display:none;width:100%;border-radius:8px}.three h3{font-size:1.15em;margin:26px 0 4px}.three pre{margin:8px 0 0;padding:16px 18px;background:#1c2536;color:#e4ebf5;font:.9em/1.65 Consolas,"D2Coding",monospace;overflow:auto;border-radius:8px}.three code{background:var(--soft)}.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}.three .lk a{margin-right:14px;display:inline-block}
+@media (max-width:820px){.vs{grid-template-columns:1fr}.three iframe{height:720px}}
+@media print{.three{break-before:page;margin-top:0}.three iframe{display:none}.three .shot{display:block}.three pre{white-space:pre-wrap;font-size:12px}}
 pre.paper{display:none}
 @media (max-width:820px){.sec{padding:22px 18px}.grid{grid-template-columns:1fr}.grid>div:last-child{position:static}}
 @media print{.row,.lk{display:none!important}.sec{padding:20px;break-inside:avoid}.sec.extra{margin-top:0;break-before:page}.grid{grid-template-columns:1.45fr 1fr;gap:16px}.grid>div:last-child{position:static}textarea{display:none}pre.paper{display:block;margin:0;border-radius:8px;padding:12px;background:#1c2536;color:#e4ebf5;font:11px/1.42 Consolas,"D2Coding",monospace;white-space:pre-wrap}.try{font-size:14px;padding:10px 14px}.extra .grid{display:flow-root}.extra pre.paper{columns:2;column-gap:18px;font-size:9.8px}.extra canvas{width:46%;float:left;margin:14px 18px 0 0}.extra .slide{display:none}.extra .try{margin-top:14px;overflow:hidden}}
 </style>
-<section class="hero"><h1>그림으로 배우는 JavaScript</h1><p>달밤 바다를 그리며 익히는 다섯 가지 기본, 마지막은 선택용 심화. 코드를 고치고 '실행'을 누르면 그림 변화</p>
+<section class="hero"><h1>그림으로 배우는 JavaScript</h1><p>달밤 바다를 그리며 익히는 다섯 가지 기본, 그다음 선택용 심화와 3D. 코드를 고치고 '실행'을 누르면 그림 변화</p>
 <div class="row"><button class="btn p" id="save" type="button">기본 완성 파일 받기</button><button class="btn" id="save2" type="button">심화 완성 파일 받기</button></div><p class="lk"><a href="../code-image/">코드로 만든 이미지란?</a></p></section>
-<div id="steps"></div></main>
-<footer>AI 데이터 저널리스트 과정 수업 자료. 예제 코드와 그림은 Claude로 작성</footer>
+<div id="steps"></div>
+<section class="sec card three" id="three" data-s="3D 우주인과 토끼" data-k="쓰리디 three.js 입체 라이브러리 비교 자바스크립트"><h2>3D. 입체로 걷는 우주인과 토끼</h2><p class="ld"><b>같은 걷기 원리에 라이브러리 Three.js를 더한 작품.</b> 화면을 끌면 회전</p>
+<iframe id="moon3d" src="../moon-3d/view.html" title="3D로 걷는 우주인과 토끼" loading="lazy"></iframe><img class="shot" src="moon-3d.jpg" alt="달 위를 걷는 3D 우주인과 토끼">
+<h3>2D 코드와 3D 코드 비교</h3><p class="ld">그리는 도구는 달라도 걷는 계산은 같은 <code>Math.sin</code></p>
+<div class="vs"><div><b>2D: 다리 선을 새로 그리기</b><pre>const swing = Math.sin(p) * 0.5;
+
+// 엉덩이에서 무릎까지 선 긋기
+const kneeX = x + Math.sin(swing) * size;
+const kneeY = y + Math.cos(swing) * size;
+line(x, y, kneeX, kneeY, color);</pre></div><div><b>3D: 만들어 둔 다리를 돌리기</b><pre>const swing = Math.sin(time * 5) * 0.5;
+
+// 다리와 팔을 관절에서 돌리기
+legA.rotation.z = swing;
+legB.rotation.z = -swing;
+armA.rotation.z = -swing;</pre></div></div>
+<p class="lk">이어서 보기: <a href="../moon-3d/">3D로 걷는 우주인과 토끼</a> <a href="../sea-3d/">3D 달밤 바다</a> <a href="../moon-click/">찍은 곳으로 걸어가기</a></p></section></main>
+<footer>AI 데이터 저널리스트 과정 수업 자료. 예제 코드와 그림은 Claude로 작성. 3D 라이브러리: Three.js (MIT 라이선스)</footer>
 <script>
 const CIRCLE = `function circle(x, y, size, color) {
   ctx.fillStyle = color;
@@ -298,5 +316,12 @@ ${boxes[step].value}
 };
 document.getElementById('save').onclick = () => save(4, 'my-moon-sea.html');
 document.getElementById('save2').onclick = () => save(5, 'my-moon-sea-plus.html');
+</script>
+<script>
+{ // 3D 화면 높이를 내용에 맞추기
+const f = document.getElementById('moon3d');
+const fit = () => { try { f.style.height = f.contentDocument.body.scrollHeight + 'px'; } catch {} };
+f.addEventListener('load', () => { fit(); try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch {} });
+}
 </script>
 <script src="../lesson.js"></script></body></html>
