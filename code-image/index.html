@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>코드로 만든 이미지란?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../soft.css">
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#234b63"/><path d="M10 25V17M18 25V11M26 25v-5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span>수업 자료</span></a><nav aria-label="수업"><a href="../ot/">오리엔테이션</a><a href="../tools/">도구 실습</a><a href="../units/">수업 조각</a><a href="../data/">데이터 기초</a><a href="../data-terms/">용어 사전</a></nav><input id="q" type="search" placeholder="페이지 안 검색" aria-label="페이지 안 검색" autocomplete="off"><button id="big" class="s" aria-pressed="false">큰 글씨</button><a class="s pdf" href="code-image.pdf" download="08_코드로_만든_이미지란.pdf">PDF 받기</a><div id="hits" hidden></div></div></header>
+<main id="main" class="wrap"><style>
+.hero{padding-bottom:0;margin-bottom:28px}h2{font-size:1.55em;line-height:1.35}.ld{color:var(--sub);margin:6px 0 18px}.ld b{color:var(--ink)}.sec{padding:32px;margin-bottom:22px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+input[type=range]{display:block;width:100%;height:30px;margin:2px 0 0;accent-color:var(--main);cursor:pointer}
+.lk{margin-top:18px}.lk a{color:var(--main);font-weight:700;text-underline-offset:4px}
+#art{display:block;width:100%;height:auto;border-radius:8px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 28px;margin-top:20px}.controls label{font-weight:700}.controls label[hidden]{display:none}.controls output{float:right;color:var(--main)}.controls .extra{grid-column:1/-1;display:flex;align-items:center;gap:10px;cursor:pointer}.extra input{width:22px;height:22px;margin:0;accent-color:var(--main)}
+pre{margin:0;padding:18px 20px;background:#1c2536;color:#e4ebf5;font:1em/1.8 Consolas,"D2Coding",monospace;white-space:pre-wrap;border-radius:8px}pre b{color:#ffd97a}.sec ul{padding-left:1.3em}.sec li{padding:4px 0}
+.pr{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border:1px solid #aeb8bf;border-radius:8px;padding:16px 18px}.pr p{white-space:pre-line}.pr .btn{min-height:44px;padding:0 18px;flex:none}
+@media (max-width:760px){.sec{padding:22px 18px}.controls{grid-template-columns:1fr}.pr{flex-direction:column}}
+@media print{.sec{break-inside:avoid;padding:24px}.row,.copy{display:none}}
+</style>
+<section class="hero"><h1>코드로 만든 이미지란?</h1><p>그림 파일 대신, 숫자와 명령으로 그린 화면</p></section>
+<section class="sec card" id="play" data-s="막대로 바꾸는 그림" data-k="달밤 바다 물결 우주인 토끼 심화 svg 조작"><h2>막대로 바꾸는 그림</h2><p class="ld">막대를 움직이면 숫자가 바뀌고, 그림도 함께 변화</p>
+<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="코드로 그린 달밤 바다"></svg>
+<div class="controls">
+      <label>달 크기 <output id="moonOut"></output><input id="moon" type="range" min="20" max="66" value="46"></label>
+      <label>물결 수 <output id="wavesOut"></output><input id="waves" type="range" min="1" max="9" value="5"></label>
+      <label>물결 속도 <output id="speedOut"></output><input id="speed" type="range" min="0" max="10" value="3"></label>
+      <label class="extra"><input id="extra" type="checkbox"> 심화: 달 위를 걷는 우주인과 토끼</label>
+      <label id="walkBox" hidden>걷는 속도 <output id="walkOut"></output><input id="walk" type="range" min="0" max="10" value="3"></label>
+    </div>
+<div class="row"><button class="btn p" id="png" type="button">지금 그림 저장</button></div></section>
+<section class="sec card" id="number" data-s="그림을 만드는 숫자" data-k="코드 변수"><h2>그림을 만드는 숫자</h2><p class="ld">위 막대와 연결된 값</p><pre id="code"></pre></section>
+<section class="sec card" id="point" data-s="코드 이미지 핵심 정리" data-k="뜻 장점 만드는 법 포트폴리오"><h2>핵심 정리</h2><ul>
+<li><b>뜻</b>: "여기에 원, 저기에 물결" 같은 코드로 그린 그림</li><li><b>장점</b>: 숫자 하나로 원하는 부분만 수정, 움직임과 조작 추가</li><li><b>만드는 법</b>: AI에게 말로 요청해 코드 받기</li></ul></section>
+<section class="sec card" id="ask" data-s="코드 이미지 요청문" data-k="프롬프트 제미나이 html"><h2>AI에게 보낼 요청문</h2><p class="ld">그대로 복사해서 사용</p><div class="pr"><p>밤하늘에 달과 별, 아래에는 물결이 있는 그림을 HTML 파일 하나로 만들어 줘.
+물결은 천천히 움직이게 해 줘.
+달 크기와 물결 수를 막대로 조절할 수 있게 해 줘.</p><button class="btn copy" type="button">복사</button></div></section>
+<section class="sec card" id="more" data-s="코드 이미지 심화 요청문" data-k="우주인 토끼 라이브러리 걷기"><h2>심화 요청문</h2><p class="ld">기본 그림을 완성한 다음, 이어서 요청</p><div class="pr"><p>방금 만든 그림의 달 위에 작은 우주인과 토끼가 걸어 다니게 해 줘.
+걸을 때 무릎과 팔꿈치가 접히고, 팔과 다리는 서로 반대로 움직이게 해 줘.
+걷는 속도를 막대로 조절할 수 있게 해 줘.
+외부 라이브러리 없이 만들어 줘.</p><button class="btn copy" type="button">복사</button></div><p class="lk"><a href="../js-image/">그림으로 배우는 JavaScript로 이어 가기</a></p></section></main>
+<footer>AI 데이터 저널리스트 과정 수업 자료. 예제 코드와 그림은 Claude로 작성</footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const art = $('art');
+  let time = 0, run = 0, last = 0;
+
+  // 별 42개의 위치
+  const stars = Array.from({ length: 42 }, (_, i) =>
+    `<circle cx="${(i * i * 97 + i * 31) % 750 + 5}" cy="${14 + (i * i * 41 + i * 17) % 160}" r="${1 + (i % 3) * 0.7}" fill="#ffe9a8" fill-opacity="0.8"/>`).join('');
+
+  // 물결 한 줄
+  function wave(i, count) {
+    const y0 = 205 + i * (115 / count);
+    let d = 'M0,340';
+    for (let k = 0; k <= 76; k++) {
+      const y = y0 + Math.sin(k / 5 + i * 1.3 + time) * 9 + Math.sin(k / 11 + i + time * 0.6) * 7;
+      d += `L${k * 10},${y.toFixed(1)}`;
+    }
+    return `<path d="${d}L760,340Z" fill="#4f8fd6" fill-opacity="0.32"/>`;
+  }
+
+  // 달 위에 세우기: 달 가장자리의 angle 위치
+  const onMoon = (moon, angle, body) =>
+    `<g transform="translate(570 105) rotate(${angle}) translate(0 ${-moon}) scale(1.15)" fill="none" stroke-linecap="round" stroke-linejoin="round">${body}</g>`;
+
+  // 관절이 있는 다리: 엉덩이 → 무릎 → 발목 → 발끝
+  function leg(x, y, swing, bend, size, color) {
+    const kx = x + Math.sin(swing) * size, ky = y + Math.cos(swing) * size;
+    const fx = kx + Math.sin(swing - bend) * size, fy = ky + Math.cos(swing - bend) * size;
+    return `<polyline points="${x},${y} ${kx},${ky} ${fx},${fy} ${fx + 3},${fy - bend}" stroke="${color}" stroke-width="2.6"/>`;
+  }
+
+  // 우주인: 두 다리를 번갈아 내딛는 걷기 (p는 걷기 박자)
+  function astronaut(p) {
+    const swing = Math.sin(p) * 0.5;
+    const bend1 = Math.max(0, Math.cos(p)) * 0.9, bend2 = Math.max(0, -Math.cos(p)) * 0.9;
+    // 관절이 있는 팔: 어깨 → 팔꿈치 → 손
+    const arm = (a, color) => {
+      const ex = Math.sin(a) * 5, ey = -20 + Math.cos(a) * 5;
+      return `<polyline points="0,-20 ${ex},${ey} ${ex + Math.sin(a + 0.6) * 4},${ey + Math.cos(a + 0.6) * 4}" stroke="${color}" stroke-width="2.4"/>`;
+    };
+    return `<g transform="translate(0 ${12 - Math.cos(swing) * 12})">
+      ${arm(swing * 1.4, '#a9b7c6')}${leg(0, -12, -swing, bend2, 6, '#a9b7c6')}
+      <rect x="-8" y="-22" width="5" height="10" rx="2" fill="#8fa3b8"/>${leg(0, -12, swing, bend1, 6, '#fff')}
+      <rect x="-4.5" y="-22" width="9" height="12" rx="4" fill="#fff"/>
+      <circle cx="1" cy="-26" r="5.5" fill="#fff"/><ellipse cx="3" cy="-26" rx="3" ry="3.4" fill="#2f5f98"/>${arm(-swing * 1.4, '#c3cfdb')}</g>`;
+  }
+
+  // 토끼: 다리를 모았다 펴며 낮게 깡충
+  function rabbit(p) {
+    const stretch = Math.sin(p) * 0.7, fold = 0.2 + (1 - stretch) * 0.6;
+    return `<g transform="translate(0 ${-(stretch + 0.7) * 3}) rotate(${Math.cos(p) * -7})">
+      ${leg(-5, -7, -stretch, fold, 4, '#cdbfbc')}${leg(5, -7, stretch, fold, 3.5, '#cdbfbc')}
+      <circle cx="-9" cy="-9" r="2.4" fill="#fff"/><ellipse cx="0" cy="-8" rx="${7.5 + stretch}" ry="4.4" fill="#f3e9e6"/>
+      ${leg(-4, -7, -stretch + 0.3, fold, 4, '#f3e9e6')}${leg(6, -7, stretch - 0.3, fold, 3.5, '#f3e9e6')}
+      <g transform="rotate(${-stretch * 14} 8 -14)"><ellipse cx="6" cy="-19" rx="1.7" ry="5" fill="#f3e9e6" transform="rotate(-20 6 -19)"/>
+      <ellipse cx="9" cy="-19" rx="1.7" ry="5" fill="#f2b8b5" transform="rotate(-6 9 -19)"/></g>
+      <circle cx="9" cy="-13" r="4" fill="#f3e9e6"/><circle cx="10.6" cy="-13.8" r="0.9" fill="#1f2937"/></g>`;
+  }
+
+  // 그림 그리기
+  function draw() {
+    const moon = +$('moon').value, count = +$('waves').value;
+    const angle = run * 950 / moon - 40;   // 걷는 위치
+    let sea = '';
+    for (let i = 0; i < count; i++) sea += wave(i, count);
+    art.innerHTML = `<rect width="760" height="340" fill="#16213f"/>${stars}
+      <circle cx="570" cy="105" r="${moon * 1.35}" fill="#ffe9a8" fill-opacity="0.18"/>
+      <circle cx="570" cy="105" r="${moon}" fill="#ffe9a8"/>
+      ${$('extra').checked ? onMoon(moon, angle, astronaut(run * 4.5)) + onMoon(moon, angle + 2400 / moon, rabbit(run * 4.5)) : ''}${sea}`;
+  }
+
+  // 막대 옆 숫자와 코드 표시
+  function showNumbers() {
+    for (const id of ['moon', 'waves', 'speed', 'walk']) $(id + 'Out').textContent = $(id).value;
+    $('code').innerHTML = `달 크기 = <b>${$('moon').value}</b>\n물결 수 = <b>${$('waves').value}</b>\n물결 속도 = <b>${$('speed').value}</b>` +
+      ($('extra').checked ? `\n걷는 속도 = <b>${$('walk').value}</b>` : '');
+    draw();
+  }
+  for (const id of ['moon', 'waves', 'speed', 'walk']) $(id).addEventListener('input', showNumbers);
+  $('extra').addEventListener('change', () => { $('walkBox').hidden = !$('extra').checked; showNumbers(); });
+  $('walkBox').hidden = !$('extra').checked;
+
+  // 물결 움직임
+  function tick(now) {
+    const gap = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    time += gap * $('speed').value * 0.25;
+    run += gap * $('walk').value / 3;
+    draw();
+    requestAnimationFrame(tick);
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 지금 보이는 그림을 PNG로 저장
+  $('png').addEventListener('click', () => {
+    const copy = art.cloneNode(true);
+    copy.setAttribute('width', 1520); copy.setAttribute('height', 680);
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = 1520; c.height = 680;
+      c.getContext('2d').drawImage(img, 0, 0);
+      const a = document.createElement('a');
+      a.download = 'moon-sea.png'; a.href = c.toDataURL('image/png'); a.click();
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copy));
+  });
+
+  showNumbers();
+  if (!still) requestAnimationFrame(tick);
+}
+</script>
+<script src="../lesson.js"></script><script>
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const p=b.previousElementSibling;let ok=true;
+try{await navigator.clipboard.writeText(p.textContent)}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}
+b.textContent=ok?'복사 완료':'Ctrl+C 누르기';setTimeout(()=>b.textContent='복사',1800)});
+</script></body></html>
