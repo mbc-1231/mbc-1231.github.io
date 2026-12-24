@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>찍은 곳으로 걸어가기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../soft.css">
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#234b63"/><path d="M10 25V17M18 25V11M26 25v-5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span>수업 자료</span></a><nav aria-label="수업"><a href="../ot/">오리엔테이션</a><a href="../tools/">도구 실습</a><a href="../units/">수업 조각</a><a href="../data/">데이터 기초</a><a href="../data-terms/">용어 사전</a></nav><input id="q" type="search" placeholder="페이지 안 검색" aria-label="페이지 안 검색" autocomplete="off"><button id="big" class="s" aria-pressed="false">큰 글씨</button><a class="s pdf" href="moon-click.pdf" download="12_찍은_곳으로_걸어가기.pdf">PDF 받기</a><div id="hits" hidden></div></div></header>
+<main id="main" class="wrap"><style>
+.hero{padding-bottom:0;margin-bottom:28px}h2{font-size:1.55em;line-height:1.35}.ld{color:var(--sub);margin:6px 0 18px}.ld b{color:var(--ink)}.sec{padding:32px;margin-bottom:22px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+input[type=range]{display:block;width:100%;height:30px;margin:2px 0 0;accent-color:var(--main);cursor:pointer}
+.lk{margin-top:18px}.lk a{color:var(--main);font-weight:700;text-underline-offset:4px}
+#view{position:relative;border-radius:8px;overflow:hidden;background:#070b18;min-height:200px}#view canvas{display:block;width:100%!important;height:auto!important;cursor:grab;touch-action:pan-y}#view canvas:active{cursor:grabbing}
+#load,#nogl{position:absolute;inset:0;display:grid;place-items:center;color:#dfe7f2;padding:20px;text-align:center}
+.row{align-items:center}.row .btn{min-height:46px;padding:0 18px}.btn[aria-pressed=true]{background:var(--main);color:#fff}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 28px;margin-top:20px}.ctl label{font-weight:700}output{float:right;color:var(--main)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;margin-left:6px}.chk input{width:22px;height:22px;accent-color:var(--main)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{color:var(--sub);font-weight:400}td:first-child{font-weight:700;white-space:nowrap}
+.pr{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border:1px solid #aeb8bf;border-radius:8px;padding:16px 18px}.pr p{white-space:pre-line}.pr .btn{min-height:44px;padding:0 18px;flex:none}
+@media (max-width:760px){.sec{padding:20px 14px}.ctl{grid-template-columns:1fr}th,td{padding:10px 8px}.pr{flex-direction:column}}
+@media print{.sec{break-inside:avoid;padding:24px}.row,.copy{display:none!important}}
+.ctl.four{grid-template-columns:repeat(4,1fr)}.say{margin-top:14px;padding:10px 16px;border-radius:8px;background:var(--soft);font-weight:700}h3{font-size:1.08em;margin:24px 0 10px}td a{color:var(--main);font-weight:700;text-underline-offset:4px}code{font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:anywhere}
+.how{list-style:none;counter-reset:n;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.how li{counter-increment:n;background:var(--soft);border-radius:8px;padding:18px}.how li::before{content:counter(n);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--main);color:#fff;font-weight:700}.how b{display:block;font-size:1.12em;margin:10px 0 4px}.how span{color:var(--sub);font-size:.95em}
+@media (max-width:760px){.ctl.four{grid-template-columns:1fr}.how{grid-template-columns:1fr 1fr}}
+</style><section class="hero"><h1>찍은 곳으로 걸어가기</h1><p>마지막 도전 과제. 달 위를 찍으면 그곳으로 걸어가는 우주인과 토끼</p></section>
+<section class="sec card" id="stage" data-s="찍은 곳으로 걸어가기" data-k="클릭 마우스 터치 게임 조종 이벤트 three.js"><div id="view"><p id="load">달을 만드는 중</p><p id="nogl" hidden>이 기기에서는 3D 화면을 열 수 없음. 다른 브라우저나 컴퓨터에서 다시 시도</p></div><p id="say" class="say" role="status"></p><div class="row"><b>앞장서기</b><button class="btn" type="button" data-lead="astronaut">우주인</button><button class="btn" type="button" data-lead="rabbit">토끼</button><button class="btn p" id="random" type="button">아무 곳이나 가기</button></div><div class="row"><button class="btn" type="button" data-view="side">옆모습</button><button class="btn" type="button" data-view="front">앞모습</button><button class="btn" type="button" data-view="back">뒷모습</button><button class="btn" type="button" data-view="top">위에서</button></div><div class="ctl"><label>걷는 속도 <output id="walkOut"></output><input id="walk" type="range" min="1" max="10" step="0.5" value="5"></label><label>햇빛 방향 (도) <output id="sunOut"></output><input id="sun" type="range" min="0" max="360" step="5" value="50"></label></div><p class="ld">찍기: 이동, 끌기: 화면 회전, 휠: 확대</p><div class="row"><button class="btn" id="png" type="button">지금 장면 저장</button></div></section>
+<section class="sec card" id="how" data-s="클릭 한 번에 일어나는 네 가지 일" data-k="순서 원리 클릭 좌표 방향 도착"><h2>클릭 한 번에 일어나는 네 가지 일</h2><ol class="how"><li><b>찾기</b><span>화면에서 찍은 점이 달의 어디인지 계산</span></li><li><b>돌기</b><span>찍은 곳을 향해 몸 돌리기</span></li><li><b>걷기</b><span>조금씩 앞으로 가며 팔다리 움직이기</span></li><li><b>멈추기</b><span>가까워지면 두 발을 모으고 인사</span></li></ol></section>
+<section class="sec card" id="event" data-s="막대와 클릭 비교" data-k="이벤트 input click addEventListener 자바스크립트"><h2>배운 이벤트와 비교</h2><p class="ld">반응하는 대상만 바뀐 같은 원리</p><table><tr><th>구분</th><th>달밤 바다</th><th>이번 작품</th></tr><tr><td>사람의 행동</td><td>막대 움직이기</td><td>달 찍기</td></tr><tr><td>코드</td><td><code>addEventListener('input', draw)</code></td><td><code>addEventListener('click', goTo)</code></td></tr><tr><td>결과</td><td>달 크기 변화</td><td>찍은 곳으로 이동</td></tr></table><p class="lk"><a href="../js-image/#event">이벤트 단계 다시 보기</a></p></section>
+<section class="sec card" id="challenge" data-s="도전 과제 요청문" data-k="프롬프트 게임 별 모으기 포트폴리오"><h2>도전 과제</h2><p class="ld">쉬운 것부터 하나씩. 앞 단계가 잘 되면 다음 단계 요청</p><h3>1단계: 2D로 먼저</h3><div class="pr"><p>밤하늘 그림을 HTML 파일 하나로 만들어 줘.
+화면을 클릭하면 토끼가 그곳까지 천천히 걸어가고, 도착하면 멈추게 해 줘.</p><button class="btn copy" type="button">복사</button></div><h3>2단계: 3D로</h3><div class="pr"><p>Three.js로 둥근 달 위에 우주인을 만들어 줘.
+달을 클릭하면 그 방향으로 몸을 돌려 걸어가고, 도착하면 손을 흔들게 해 줘.
+화면을 끌면 돌려 볼 수 있게 하고, 끌었을 때는 이동하지 않게 해 줘.
+HTML 파일 하나로 만들어 줘.</p><button class="btn copy" type="button">복사</button></div><h3>3단계: 내 작품으로</h3><div class="pr"><p>방금 만든 작품에서 달 위에 별 다섯 개를 놓아 줘.
+캐릭터가 별에 닿으면 별이 사라지고, 모은 개수를 화면에 보여 줘.
+모두 모으면 축하 문구를 보여 줘.</p><button class="btn copy" type="button">복사</button></div></section>
+</main>
+<footer>AI 데이터 저널리스트 과정 수업 자료. 예제 코드와 그림은 Claude로 작성. 3D 라이브러리: Three.js (MIT 라이선스)</footer>
+<script src="click.js"></script>
+<script src="../lesson.js"></script><script>
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const p=b.previousElementSibling;let ok=true;
+try{await navigator.clipboard.writeText(p.textContent)}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}
+b.textContent=ok?'복사 완료':'Ctrl+C 누르기';setTimeout(()=>b.textContent='복사',1800)});
+</script></body></html>
