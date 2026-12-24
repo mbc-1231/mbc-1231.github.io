@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>보행속도로 건너는 건널목</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../soft.css">
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#234b63"/><path d="M10 25V17M18 25V11M26 25v-5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span>수업 자료</span></a><nav aria-label="수업"><a href="../ot/">오리엔테이션</a><a href="../tools/">도구 실습</a><a href="../units/">수업 조각</a><a href="../data/">데이터 기초</a><a href="../data-terms/">용어 사전</a></nav><input id="q" type="search" placeholder="페이지 안 검색" aria-label="페이지 안 검색" autocomplete="off"><button id="big" class="s" aria-pressed="false">큰 글씨</button><a class="s pdf" href="crosswalk.pdf" download="13_보행속도로_건너는_건널목.pdf">PDF 받기</a><div id="hits" hidden></div></div></header>
+<main id="main" class="wrap"><style>
+.hero{padding-bottom:0;margin-bottom:28px}h2{font-size:1.55em;line-height:1.35}.ld{color:var(--sub);margin:6px 0 18px}.ld b{color:var(--ink)}.sec{padding:32px;margin-bottom:22px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+input[type=range]{display:block;width:100%;height:30px;margin:2px 0 0;accent-color:var(--main);cursor:pointer}
+.lk{margin-top:18px}.lk a{color:var(--main);font-weight:700;text-underline-offset:4px}
+#view{position:relative;border-radius:8px;overflow:hidden;background:#070b18;min-height:200px}#view canvas{display:block;width:100%!important;height:auto!important;cursor:grab;touch-action:pan-y}#view canvas:active{cursor:grabbing}
+#load,#nogl{position:absolute;inset:0;display:grid;place-items:center;color:#dfe7f2;padding:20px;text-align:center}
+.row{align-items:center}.row .btn{min-height:46px;padding:0 18px}.btn[aria-pressed=true]{background:var(--main);color:#fff}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 28px;margin-top:20px}.ctl label{font-weight:700}output{float:right;color:var(--main)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;margin-left:6px}.chk input{width:22px;height:22px;accent-color:var(--main)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{color:var(--sub);font-weight:400}td:first-child{font-weight:700;white-space:nowrap}
+.pr{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border:1px solid #aeb8bf;border-radius:8px;padding:16px 18px}.pr p{white-space:pre-line}.pr .btn{min-height:44px;padding:0 18px;flex:none}
+@media (max-width:760px){.sec{padding:20px 14px}.ctl{grid-template-columns:1fr}th,td{padding:10px 8px}.pr{flex-direction:column}}
+@media print{.sec{break-inside:avoid;padding:24px}.row,.copy{display:none!important}}
+.cb{margin-top:28px}.cb h3{margin:0 0 2px;font-size:1.15em}.cb>p{color:var(--sub);margin-bottom:10px}.cb pre{margin:0 0 10px;padding:16px 18px;background:#1c2536;color:#e4ebf5;font:.93em/1.65 Consolas,"D2Coding",monospace;overflow:auto;border-radius:8px;tab-size:2}.cb code,.try code{font-family:Consolas,"D2Coding",monospace;background:var(--soft);border-radius:4px;padding:1px 5px}.cb .btn{min-height:42px;padding:0 16px}.cb .try{margin-top:10px;color:var(--ink)}a.btn{text-decoration:none}
+@media print{.cb pre{white-space:pre-wrap;font-size:12px}.cb{break-inside:avoid}#code{break-inside:auto!important}}
+.ctl.four{grid-template-columns:repeat(4,1fr)}.say{margin-top:14px;padding:10px 16px;border-radius:8px;background:var(--soft);font-weight:700}h3{font-size:1.08em;margin:24px 0 10px}td a{color:var(--main);font-weight:700;text-underline-offset:4px}code{font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:anywhere}
+.how{list-style:none;counter-reset:n;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.how li{counter-increment:n;background:var(--soft);border-radius:8px;padding:18px}.how li::before{content:counter(n);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--main);color:#fff;font-weight:700}.how b{display:block;font-size:1.12em;margin:10px 0 4px}.how span{color:var(--sub);font-size:.95em}
+@media (max-width:760px){.ctl.four{grid-template-columns:1fr}.how{grid-template-columns:1fr 1fr}}
+#view{container-type:inline-size;aspect-ratio:16/9;min-height:0!important;background:#6a605b!important}#view canvas{cursor:default!important;touch-action:auto!important}
+.badge{position:absolute;margin:0;background:#f7ecd2;color:#3a2d22;border-radius:.45em;padding:.16em .6em;box-shadow:0 .14em 0 #5a4a3a;font-weight:700;font-size:max(11px,1.75cqw);line-height:1.5;white-space:nowrap}.badge.title{left:50%;top:2.2cqw;transform:translateX(-50%);font-size:max(12px,2.15cqw)}.badge.name{left:1.2cqw}.badge.name.a,.badge.val[data-l=a]{top:9%}.badge.name.b{top:39.5%}.badge.name.a{top:2.4%!important}@media(max-width:560px){.badge.title{display:none}.badge.name,.badge.len{font-size:9.5px!important}.badge.name.a{top:1.5%!important}.badge.name.b{top:39%}}.badge.val[data-l=b]{top:50%}.badge.val{right:1.2cqw;font-size:max(12px,2.05cqw)}.badge.good{background:#dff0d8;color:#1f6b3a}.badge.bad{background:#fbdcd5;color:#a32424}.badge.warn{background:#ffe3a8}.badge.len{transform:translate(-50%,-50%);font-size:max(9px,1.25cqw)}
+.foot{position:absolute;left:0;right:0;bottom:0;margin:0;padding:.35em 1.2cqw;background:rgba(48,40,34,.88);color:#f3e9d8;font-size:max(9px,1.2cqw)}
+.gap{flex:1}.lanes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.lane{border:1px solid var(--line);border-radius:10px;margin:0;padding:14px 18px 18px;display:grid;gap:12px}.lane legend{font-weight:700;padding:0 8px}.lane label,.common label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+input[type=number],select{font:inherit;height:46px;border:1px solid #aeb8bf;border-radius:8px;background:#fff;padding:0 12px;color:var(--ink)}input[type=number]{width:104px;text-align:right}.lane .sp input{width:128px;height:56px;font-size:1.45em;font-weight:700;color:var(--main);border:2px solid var(--main)}
+.sum{background:var(--soft);border-radius:8px;padding:12px 16px;margin:0}.sum b,.sum span,.sum small{display:block}.sum .ok{color:#1f6b3a;font-weight:700}.sum .no{color:#a32424;font-weight:700}.sum small{color:var(--sub);margin-top:4px;font-size:.88em}.common{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:18px;align-items:center}.common .btn{margin-left:auto}
+.eq{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}.eq div{background:var(--soft);border-radius:10px;padding:14px 24px;text-align:center}.eq b{display:block;color:var(--sub);font-weight:400}.eq span{font-size:1.5em;font-weight:700}.eq i{font-style:normal;font-size:1.6em}
+@media (max-width:760px){.lanes{grid-template-columns:1fr}.gap{display:none}.common .btn{margin-left:0}td:first-child{white-space:normal!important}}
+</style><section class="hero"><h1>보행속도로 건너는 건널목</h1><p>보행속도를 숫자로 넣으면 그 속도의 걸음으로 건너는 사람들</p></section>
+<section class="sec card" id="stage" data-s="건널목 건너기" data-k="횡단보도 보행속도 신호시간 고령자 보행보조기 m/s"><div id="view"><p id="load">건널목을 만드는 중</p><p id="nogl" hidden>이 기기에서는 3D 화면을 열 수 없음. 다른 브라우저나 컴퓨터에서 다시 시도</p>
+<p id="title" class="badge title"></p><p id="namea" class="badge name a"></p><p id="nameb" class="badge name b"></p><p id="vala" class="badge val" data-l="a"></p><p id="valb" class="badge val" data-l="b"></p><span class="badge len"></span><span class="badge len"></span><p class="foot">모식도. 신호와 동시에 출발, 같은 속도로 걷는다고 가정</p></div>
+<div class="row"><button class="btn p" id="go" type="button">출발</button><button class="btn" id="reset" type="button">처음으로</button><span class="gap"></span><button class="btn" type="button" data-mode="cross" aria-pressed="true">끝까지 건너기</button><button class="btn" type="button" data-mode="one" aria-pressed="false">1초만 걷기</button></div>
+<div class="lanes"><fieldset class="lane"><legend>위쪽 건널목</legend><label class="sp">보행속도 <span><input id="va" type="number" inputmode="decimal" min="0.1" max="3" step="0.01" value="0.88"> m/s</span></label><label>보행자 <select id="ka"><option value="adult">일반 보행자</option><option value="elder" selected>고령 보행자</option><option value="walker">보행보조기 이용자</option></select></label><label>녹색 신호 <span><input id="ga" type="number" inputmode="decimal" min="1" max="180" step="1" value="33"> 초</span></label><p id="suma" class="sum" aria-live="polite"></p></fieldset><fieldset class="lane"><legend>아래쪽 건널목</legend><label class="sp">보행속도 <span><input id="vb" type="number" inputmode="decimal" min="0.1" max="3" step="0.01" value="0.78"> m/s</span></label><label>보행자 <select id="kb"><option value="adult">일반 보행자</option><option value="elder">고령 보행자</option><option value="walker" selected>보행보조기 이용자</option></select></label><label>녹색 신호 <span><input id="gb" type="number" inputmode="decimal" min="1" max="180" step="1" value="33"> 초</span></label><p id="sumb" class="sum" aria-live="polite"></p></fieldset></div>
+<div class="common"><label>건널목 길이 <span><input id="len" type="number" inputmode="decimal" min="5" max="60" step="1" value="27"> m</span></label><label>재생 속도 <select id="rate"><option value="1">실제 속도</option><option value="2" selected>2배속</option><option value="5">5배속</option></select></label><button class="btn" id="png" type="button">지금 장면 저장</button></div></section>
+<section class="sec card" id="calc" data-s="건너는 시간 계산" data-k="공식 거리 속력 시간 나누기"><h2>건너는 시간 계산</h2><p class="ld">숫자 두 개로 끝나는 계산</p><div class="eq"><div><b>거리</b><span>27m</span></div><i>÷</i><div><b>보행속도</b><span>0.88m/s</span></div><i>=</i><div><b>건너는 시간</b><span>30.7초</span></div></div>
+<table><tr><th>비교</th><th>결과</th></tr><tr><td>건너는 시간이 신호보다 짧을 때</td><td>횡단 완료</td></tr><tr><td>건너는 시간이 신호보다 길 때</td><td>신호가 끝난 순간의 남은 거리 표시</td></tr></table><p class="ld" style="margin:14px 0 0">처음 들어 있는 속도, 27m, 33초는 참고 영상의 예시 값. 기사에 쓸 때는 원자료 확인 필요. 걸음 수는 실제 보폭으로 어림한 값. 화면 속 인물은 점토 인형 느낌을 살려 보폭을 넓게 표현</p></section>
+<section class="sec card" id="code" data-s="건널목 중요 코드" data-k="자바스크립트 js 입력 숫자 속도"><h2>중요 코드</h2><p class="ld">입력한 숫자가 걸음이 되는 세 줄의 원리</p>
+<div class="cb"><h3>1. 입력한 숫자 읽기</h3><pre>const speed = Number(speedInput.value);   // 1초에 가는 거리 (m)</pre></div>
+<div class="cb"><h3>2. 지난 시간만큼 앞으로</h3><pre>distance = speed * time;                  // 거리 = 속도 × 시간
+
+if (distance >= roadLength) finish();     // 다 건너면 횡단 완료
+else if (time >= greenTime) stop();       // 신호가 끝나면 멈추고 남은 거리 표시</pre></div>
+<div class="cb"><h3>3. 간 거리만큼 다리 움직이기</h3><pre>const steps = distance / stepLength;      // 지금까지 걸은 걸음 수
+leg.rotation.z = Math.sin(steps * Math.PI) * 0.5;</pre><p class="try">시간이 아니라 <b>거리</b>에 맞춰 다리를 움직이는 것이 핵심. 속도를 바꿔도 발이 미끄러지지 않는 이유</p></div></section>
+<section class="sec card" id="ask" data-s="건널목 요청문" data-k="프롬프트 데이터 저널리즘"><h2>AI에게 보낼 요청문</h2><p class="ld">숫자로 설명하던 기사를 움직이는 장면으로</p><div class="pr"><p>위에서 비스듬히 내려다본 건널목 두 개를 HTML 파일 하나로 만들어 줘.
+보행속도(m/s)를 숫자로 입력하면, 사람이 그 속도로 건널목을 건너게 해 줘.
+걸음은 간 거리에 맞춰 움직여서 발이 미끄러져 보이지 않게 해 줘.
+건널목 길이와 녹색 신호 시간도 숫자로 바꿀 수 있게 하고, 신호가 끝나면 남은 거리를 보여 줘.</p><button class="btn copy" type="button">복사</button></div></section>
+</main>
+<footer>AI 데이터 저널리스트 과정 수업 자료. 예제 코드와 그림은 Claude로 작성. 3D 라이브러리: Three.js (MIT 라이선스)</footer>
+<script src="cross.js"></script>
+<script src="../lesson.js"></script><script>
+
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const p=b.previousElementSibling;let ok=true;
+try{await navigator.clipboard.writeText(p.textContent)}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}
+b.textContent=ok?'복사 완료':'Ctrl+C 누르기';setTimeout(()=>b.textContent='복사',1800)});
+</script></body></html>
