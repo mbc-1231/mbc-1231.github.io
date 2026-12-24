@@ -245,7 +245,7 @@ const boxes = STEPS.map((s, n) => {
     <div><canvas width="600" height="300" role="img" aria-label="${s.name} 코드로 그린 그림"></canvas>
     ${s.slider ? '<label class="slide">달 크기<input type="range" min="20" max="90" value="50"></label>' : ''}
     ${s.extra ? '<label class="slide">걷는 속도<input type="range" min="0" max="4" step="0.5" value="1"></label>' : ''}
-    <div class="try"><b>바꿔 보기</b><ul>${s.tries.map(t => `<li>${t}</li>`).join('')}</ul></div></div></div>`;
+    <div class="try"><b>바꿔 보기</b><ul>${s.tries.map(t => `<li>${t}</li>`).join('')}</ul></div>${s.extra ? '<p class="lk"><a href="../moon-3d/">3D 버전으로 보기</a></p>' : ''}</div></div>`;
   if (s.extra) el.classList.add('extra');
   document.getElementById('steps').append(el);
   const area = el.querySelector('textarea'), err = el.querySelector('.err'), [go, reset] = el.querySelectorAll('button');

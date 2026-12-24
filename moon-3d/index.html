@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>3D로 걷는 우주인과 토끼</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../soft.css">
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#234b63"/><path d="M10 25V17M18 25V11M26 25v-5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span>수업 자료</span></a><nav aria-label="수업"><a href="../ot/">오리엔테이션</a><a href="../tools/">도구 실습</a><a href="../units/">수업 조각</a><a href="../data/">데이터 기초</a><a href="../data-terms/">용어 사전</a></nav><input id="q" type="search" placeholder="페이지 안 검색" aria-label="페이지 안 검색" autocomplete="off"><button id="big" class="s" aria-pressed="false">큰 글씨</button><a class="s pdf" href="moon-3d.pdf" download="10_3D로_걷는_우주인과_토끼.pdf">PDF 받기</a><div id="hits" hidden></div></div></header>
+<main id="main" class="wrap"><style>
+.hero{padding-bottom:0;margin-bottom:28px}h2{font-size:1.55em;line-height:1.35}.ld{color:var(--sub);margin:6px 0 18px}.ld b{color:var(--ink)}.sec{padding:32px;margin-bottom:22px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+input[type=range]{display:block;width:100%;height:30px;margin:2px 0 0;accent-color:var(--main);cursor:pointer}
+.lk{margin-top:18px}.lk a{color:var(--main);font-weight:700;text-underline-offset:4px}
+#view{position:relative;border-radius:8px;overflow:hidden;background:#070b18;min-height:200px}#view canvas{display:block;width:100%!important;height:auto!important;cursor:grab;touch-action:pan-y}#view canvas:active{cursor:grabbing}
+#load,#nogl{position:absolute;inset:0;display:grid;place-items:center;color:#dfe7f2;padding:20px;text-align:center}
+.row{align-items:center}.row .btn{min-height:46px;padding:0 18px}.btn[aria-pressed=true]{background:var(--main);color:#fff}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 28px;margin-top:20px}.ctl label{font-weight:700}output{float:right;color:var(--main)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;margin-left:6px}.chk input{width:22px;height:22px;accent-color:var(--main)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{color:var(--sub);font-weight:400}td:first-child{font-weight:700;white-space:nowrap}
+.pr{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border:1px solid #aeb8bf;border-radius:8px;padding:16px 18px}.pr p{white-space:pre-line}.pr .btn{min-height:44px;padding:0 18px;flex:none}
+@media (max-width:760px){.sec{padding:20px 14px}.ctl{grid-template-columns:1fr}th,td{padding:10px 8px}.pr{flex-direction:column}}
+@media print{.sec{break-inside:avoid;padding:24px}.row,.copy{display:none!important}}
+</style>
+<section class="hero"><h1>3D로 걷는 우주인과 토끼</h1><p>라이브러리 Three.js로 만든 입체 버전. 화면을 끌면 회전, 마우스 휠로 확대</p></section>
+<section class="sec card" id="stage" data-s="3D로 걷는 우주인과 토끼" data-k="달 지구 쓰리디 three.js 입체 회전 걷기">
+<div id="view"><p id="load">달을 만드는 중</p><p id="nogl" hidden>이 기기에서는 3D 화면을 열 수 없음. 다른 브라우저나 컴퓨터에서 다시 시도</p></div>
+<div class="row"><button class="btn" type="button" data-view="side">옆모습</button><button class="btn" type="button" data-view="front">앞모습</button><button class="btn" type="button" data-view="back">뒷모습</button><button class="btn" type="button" data-view="close">가까이</button><label class="chk"><input id="spin" type="checkbox">천천히 돌려 보기</label></div>
+<div class="ctl"><label>걷는 속도 <output id="walkOut"></output><input id="walk" type="range" min="0" max="10" step="0.5" value="3"></label><label>달 크기 (%) <output id="sizeOut"></output><input id="size" type="range" min="50" max="160" step="5" value="100"></label><label>햇빛 방향 (도) <output id="sunOut"></output><input id="sun" type="range" min="0" max="360" step="5" value="50"></label></div>
+<div class="row"><button class="btn p" id="png" type="button">지금 장면 저장</button></div>
+</section>
+<section class="sec card" id="four" data-s="3D 장면의 네 가지 재료" data-k="물체 조명 카메라 움직임 three.js"><h2>3D 장면의 네 가지 재료</h2><p class="ld">사진 촬영장과 같은 구성</p>
+<table><tr><th>재료</th><th>쉬운 뜻</th><th>이 화면에서</th></tr><tr><td>물체</td><td>모양과 재질</td><td>우주인, 토끼, 달, 지구</td></tr><tr><td>조명</td><td>밝은 곳과 그림자</td><td>'햇빛 방향' 막대</td></tr><tr><td>카메라</td><td>보는 위치</td><td>끌어서 회전, 옆모습·앞모습 버튼</td></tr><tr><td>움직임</td><td>조금씩 바뀌는 장면</td><td>'걷는 속도' 막대</td></tr></table></section>
+<section class="sec card" id="lib" data-s="라이브러리를 쓴 이유" data-k="lib three.js 2D 3D 비교"><h2>라이브러리를 쓴 이유</h2><p class="ld">라이브러리: 남이 미리 만들어 둔 코드 도구 모음</p>
+<table><tr><th>구분</th><th>2D 버전</th><th>3D 버전</th></tr><tr><td>그리는 법</td><td>동그라미와 선</td><td>입체 모양, 빛, 그림자</td></tr><tr><td>도구</td><td>기본 JavaScript</td><td>JavaScript + Three.js</td></tr><tr><td>보는 방향</td><td>한 방향</td><td>모든 방향</td></tr></table></section>
+<section class="sec card" id="ask" data-s="3D 요청문" data-k="프롬프트 three.js"><h2>AI에게 보낼 요청문</h2><p class="ld">그대로 복사해서 사용</p><div class="pr"><p>Three.js로 둥근 달 위를 걷는 우주인과 토끼를 3D로 만들어 줘.
+걸을 때 무릎과 팔꿈치가 접히고, 팔과 다리는 서로 반대로 움직이게 해 줘.
+그림자와 햇빛을 넣고, 마우스로 돌려 볼 수 있게 해 줘.
+HTML 파일 하나로 만들어 줘.</p><button class="btn copy" type="button">복사</button></div><p class="lk"><a href="../js-image/#walk">2D 버전 코드 보기: 그림으로 배우는 JavaScript 심화</a></p></section>
+</main>
+<footer>AI 데이터 저널리스트 과정 수업 자료. 예제 코드와 그림은 Claude로 작성. 3D 라이브러리: Three.js (MIT 라이선스)</footer>
+<script src="moon.js"></script>
+<script src="../lesson.js"></script><script>
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const p=b.previousElementSibling;let ok=true;
+try{await navigator.clipboard.writeText(p.textContent)}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}
+b.textContent=ok?'복사 완료':'Ctrl+C 누르기';setTimeout(()=>b.textContent='복사',1800)});
+</script></body></html>

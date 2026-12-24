@@ -1392,41 +1392,69 @@ const PAGES=[
   "title": "JavaScript 변수",
   "url": "js-image/#var",
   "keys": "자바스크립트 js 이름표 const",
-  "text": "1. 변수 숫자에 붙이는 이름표. 이름표의 숫자를 바꾸면 그림도 변화 const moonSize = 50; // 달 크기 // 하늘 칠하기 (ctx는 그림 그리는 붓) ctx.fillStyle = 'midnightblue'; ctx.fillRect(0, 0, 600, 300); // 달 그리기 ctx.fillStyle = 'khaki'; ctx.beginPath(); ctx.arc(440, 100, moonSize, 0, Math.PI * 2); ctx.fill(); 바꿔 보기 50 을 90 으로 바꿔 더 큰 달 만들기 khaki 를 tomato 로 바꿔 붉은 달 만들기"
+  "text": "1. 변수 숫자에 붙이는 이름표. 이름표의 숫자를 바꾸면 그림도 변화 바꿔 보기 50 을 90 으로 바꿔 더 큰 달 만들기 khaki 를 tomato 로 바꿔 붉은 달 만들기"
  },
  {
   "lesson": "그림으로 배우는 JavaScript",
   "title": "JavaScript 함수",
   "url": "js-image/#func",
   "keys": "자바스크립트 js 단축 function circle",
-  "text": "2. 함수 자주 쓰는 일을 묶어 만든 단축 버튼. 이름을 부르면 묶어 둔 일을 한 번에 실행 // 동그라미 그리기 버튼 만들기 function circle(x, y, size, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill(); } ctx.fillStyle = 'midnightblue'; ctx.fillRect(0, 0, 600, 300); // 버튼 누르기 circle(440, 100, 50, 'khaki'); circle(100, 60, 3, 'white'); circle(200, 120, 3, 'white'); 바꿔 보기 맨 아래에 circle(300, 60, 4, 'white'); 한 줄 추가 괄호 안 숫자의 순서: 가로 위치, 세로 위치, 크기, 색"
+  "text": "2. 함수 자주 쓰는 일을 묶어 만든 단축 버튼. 이름을 부르면 묶어 둔 일을 한 번에 실행 바꿔 보기 맨 아래에 circle(300, 60, 4, 'white'); 한 줄 추가 괄호 안 숫자의 순서: 가로 위치, 세로 위치, 크기, 색"
  },
  {
   "lesson": "그림으로 배우는 JavaScript",
   "title": "JavaScript 반복문",
   "url": "js-image/#loop",
   "keys": "자바스크립트 js for 별",
-  "text": "3. 반복문 같은 일을 정한 횟수만큼 되풀이. 별 40개도 몇 줄로 완성 function circle(x, y, size, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill(); } ctx.fillStyle = 'midnightblue'; ctx.fillRect(0, 0, 600, 300); // 별 그리기를 40번 되풀이 for (let i = 0; i < 40; i++) { const x = Math.random() * 600; // 아무 가로 위치 const y = Math.random() * 200; // 아무 세로 위치 circle(x, y, 2, 'white'); } circle(440, 100, 50, 'khaki'); 바꿔 보기 40 을 200 으로 바꿔 별이 가득한 하늘 만들기 실행을 여러 번 눌러 별 위치 변화 보기"
+  "text": "3. 반복문 같은 일을 정한 횟수만큼 되풀이. 별 40개도 몇 줄로 완성 바꿔 보기 40 을 200 으로 바꿔 별이 가득한 하늘 만들기 실행을 여러 번 눌러 별 위치 변화 보기"
  },
  {
   "lesson": "그림으로 배우는 JavaScript",
   "title": "JavaScript 이벤트",
   "url": "js-image/#event",
   "keys": "자바스크립트 js 막대 slider",
-  "text": "4. 이벤트 사람의 행동에 반응하기. 막대를 움직이면 그림을 다시 그리는 약속 function circle(x, y, size, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill(); } function draw() { const size = Number(slider.value); // 막대의 숫자 ctx.fillStyle = 'midnightblue'; ctx.fillRect(0, 0, 600, 300); circle(440, 100, size, 'khaki'); } // 막대가 움직일 때마다 draw 실행 slider.addEventListener('input', draw); draw(); 달 크기 바꿔 보기 그림 아래 막대를 움직여 달 크기 바꾸기 440 을 size * 5 로 바꾸고 막대 다시 움직이기"
+  "text": "4. 이벤트 사람의 행동에 반응하기. 막대를 움직이면 그림을 다시 그리는 약속 달 크기 바꿔 보기 그림 아래 막대를 움직여 달 크기 바꾸기 440 을 size * 5 로 바꾸고 막대 다시 움직이기"
  },
  {
   "lesson": "그림으로 배우는 JavaScript",
   "title": "JavaScript 움직임",
   "url": "js-image/#move",
   "keys": "자바스크립트 js 애니메이션 물결",
-  "text": "5. 움직임 조금씩 다른 그림을 빠르게 이어 그리기. 종이 넘기기 만화와 같은 원리 function circle(x, y, size, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill(); } const stars = []; for (let i = 0; i < 40; i++) { stars.push([Math.random() * 600, Math.random() * 170]); } let time = 0; function draw() { ctx.fillStyle = 'midnightblue'; ctx.fillRect(0, 0, 600, 300); for (const [x, y] of stars) circle(x, y, 2, 'white'); circle(440, 100, Number(slider.value), 'khaki'); // 물결 4줄 ctx.fillStyle = 'rgba(79, 143, 214, 0.4)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(0, 300); for (let x = 0; x <= 600; x += 10) { const wave = Math.sin(x / 50 + i + time) * 8; ctx.lineTo(x, 190 + i * 25 + wave); } ctx.lineTo(600, 300); ctx.fill(); } time += 0.03; // 물결 속도 requestAnimationFrame(draw); // 다음 장면 그리기 } draw(); 달 크기 바꿔 보기 0.03 을 0.1 로 바꿔 거친 바다 만들기 i < 4 를 i < 8 로 바꿔 물결 늘리기"
+  "text": "5. 움직임 조금씩 다른 그림을 빠르게 이어 그리기. 종이 넘기기 만화와 같은 원리 달 크기 바꿔 보기 0.03 을 0.1 로 바꿔 거친 바다 만들기 i < 4 를 i < 8 로 바꿔 물결 늘리기"
  },
  {
   "lesson": "그림으로 배우는 JavaScript",
   "title": "심화: 달 위를 걷는 우주인과 토끼",
   "url": "js-image/#walk",
   "keys": "자바스크립트 js 심화 관절 라이브러리 걷기",
-  "text": "심화. 달 위를 걷는 우주인과 토끼 기본 다섯 가지를 모두 모은 추가 기능. 우주인과 토끼도 동그라미와 선의 조합. 외부 라이브러리 없이 기본 JavaScript로 작성 let time = 0; // 물결 시간 let walkTime = 0; // 걷기 시간 function circle(x, y, size, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill(); } function line(x1, y1, x2, y2, color) { ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); } // 관절이 있는 다리: 엉덩이 → 무릎 → 발목 → 발끝 // swing: 앞뒤로 흔든 각도, bend: 무릎을 접은 각도 function leg(x, y, swing, bend, size, color) { const kneeX = x + Math.sin(swing) * size; const kneeY = y + Math.cos(swing) * size; const footX = kneeX + Math.sin(swing - bend) * size; const footY = kneeY + Math.cos(swing - bend) * size; line(x, y, kneeX, kneeY, color); line(kneeX, kneeY, footX, footY, color); line(footX, footY, footX + 3, footY - bend, color); } // 관절이 있는 팔: 어깨 → 팔꿈치 → 손 function arm(x, y, swing, color) { const elbowX = x + Math.sin(swing) * 5; const elbowY = y + Math.cos(swing) * 5; line(x, y, elbowX, elbowY, color); line(elbowX, elbowY, elbowX + Math.sin(swing + 0.6) * 4, elbowY + Math.cos(swing + 0.6) * 4, color); } // 우주인: 두 다리를 번갈아 내딛는 걷기 (p는 걷기 박자) function astronaut(p) { const swing = Math.sin(p) * 0.5; // 앞뒤로 흔든 각도 const bend1 = Math.max(0, Math.cos(p)) * 0.9; // 앞으로 옮기는 다리만 무릎 접기 const bend2 = Math.max(0, -Math.cos(p)) * 0.9; ctx.translate(0, 12 - Math.cos(swing) * 12); // 발이 땅에 닿게 몸 높이 맞추기 arm(1, -20, swing * 1.4, 'darkgray'); // 뒤쪽 팔: 뒤쪽 다리와 반대로 leg(0, -12, -swing, bend2, 6, 'darkgray'); // 뒤쪽 다리 circle(-5, -18, 4, 'slategray'); // 산소통 leg(0, -12, swing, bend1, 6, 'white'); // 앞쪽 다리 circle(0, -16, 5, 'white'); // 몸 circle(1, -25, 6, 'white'); // 헬멧 circle(3, -25, 3, 'steelblue'); // 유리창 arm(0, -20, -swing * 1.4, 'silver'); // 앞쪽 팔: 앞쪽 다리와 반대로 } // 토끼: 다리를 모았다 펴며 낮게 깡충 function rabbit(p) { const stretch = Math.sin(p) * 0.7; // 모으기와 펴기 const fold = 0.2 + (1 - stretch) * 0.6; // 모을 때 무릎 접기 ctx.translate(0, -(stretch + 0.7) * 3); // 펼 때 살짝 뜨기 ctx.rotate(Math.cos(p) * -0.12); // 뛰어오를 때 고개 들기 leg(-5, -7, -stretch, fold, 4, 'lightgray'); // 뒷다리 leg(-4, -7, -stretch + 0.3, fold, 4, 'white'); leg(5, -7, stretch, fold, 3.5, 'lightgray'); // 앞다리 leg(6, -7, stretch - 0.3, fold, 3.5, 'white'); line(8, -14, 5 - stretch * 2, -22, 'white'); // 귀 line(9, -14, 8 - stretch * 2, -23, 'pink'); circle(-9, -9, 2, 'white'); // 꼬리 circle(-3, -8, 5, 'white'); // 몸 circle(3, -8, 4, 'white'); circle(9, -13, 4, 'white'); // 머리 circle(11, -14, 1, 'black'); // 눈 } // 달 위에 세우고 걷게 하기 function onMoon(who, place) { const size = Number(slider.value); ctx.save(); ctx.translate(440, 130); // 달 가운데로 이동 ctx.rotate(walkTime * 15 / size + place); // 달 둘레를 따라 회전 ctx.translate(0, -size); // 달 표면으로 이동 who(walkTime * 4.5); ctx.restore(); } const stars = []; for (let i = 0; i < 40; i++) { stars.push([Math.random() * 600, Math.random() * 170]); } function draw() { ctx.fillStyle = 'midnightblue'; ctx.fillRect(0, 0, 600, 300); for (const [x, y] of stars) circle(x, y, 2, 'white'); circle(440, 130, Number(slider.value), 'khaki'); onMoon(astronaut, -0.5); onMoon(rabbit, 0.4); // 물결 4줄 ctx.fillStyle = 'rgba(79, 143, 214, 0.4)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(0, 300); for (let x = 0; x <= 600; x += 10) { const wave = Math.sin(x / 50 + i + time) * 8; ctx.lineTo(x, 200 + i * 25 + wave); } ctx.lineTo(600, 300); ctx.fill(); } time += 0.016; walkTime += 0.016 * Number(walkSlider.value); // 막대로 걷는 속도 조절 requestAnimationFrame(draw); // 다음 장면 그리기 } draw(); 달 크기 걷는 속도 바꿔 보기 '걷는 속도' 막대를 움직여 천천히, 빨리 걷기. 0이면 멈춤 우주인의 0.5 를 0.8 로 바꿔 보폭 넓히기 onMoon(rabbit, 1.6); 한 줄을 추가해 토끼 한 마리 더"
+  "text": "심화. 달 위를 걷는 우주인과 토끼 기본 다섯 가지를 모두 모은 추가 기능. 우주인과 토끼도 동그라미와 선의 조합. 외부 라이브러리 없이 기본 JavaScript로 작성 달 크기 걷는 속도 바꿔 보기 '걷는 속도' 막대를 움직여 천천히, 빨리 걷기. 0이면 멈춤 우주인의 0.5 를 0.8 로 바꿔 보폭 넓히기 onMoon(rabbit, 1.6); 한 줄을 추가해 토끼 한 마리 더 3D 버전으로 보기"
+ },
+ {
+  "lesson": "3D로 걷는 우주인과 토끼",
+  "title": "3D로 걷는 우주인과 토끼",
+  "url": "moon-3d/#stage",
+  "keys": "달 지구 쓰리디 three.js 입체 회전 걷기",
+  "text": "천천히 돌려 보기 걷는 속도 3 달 크기 (%) 100 햇빛 방향 (도) 50"
+ },
+ {
+  "lesson": "3D로 걷는 우주인과 토끼",
+  "title": "3D 장면의 네 가지 재료",
+  "url": "moon-3d/#four",
+  "keys": "물체 조명 카메라 움직임 three.js",
+  "text": "3D 장면의 네 가지 재료 사진 촬영장과 같은 구성 재료 쉬운 뜻 이 화면에서 물체 모양과 재질 우주인, 토끼, 달, 지구 조명 밝은 곳과 그림자 '햇빛 방향' 막대 카메라 보는 위치 끌어서 회전, 옆모습·앞모습 버튼 움직임 조금씩 바뀌는 장면 '걷는 속도' 막대"
+ },
+ {
+  "lesson": "3D로 걷는 우주인과 토끼",
+  "title": "라이브러리를 쓴 이유",
+  "url": "moon-3d/#lib",
+  "keys": "lib three.js 2D 3D 비교",
+  "text": "라이브러리를 쓴 이유 라이브러리: 남이 미리 만들어 둔 코드 도구 모음 구분 2D 버전 3D 버전 그리는 법 동그라미와 선 입체 모양, 빛, 그림자 도구 기본 JavaScript JavaScript + Three.js 보는 방향 한 방향 모든 방향"
+ },
+ {
+  "lesson": "3D로 걷는 우주인과 토끼",
+  "title": "3D 요청문",
+  "url": "moon-3d/#ask",
+  "keys": "프롬프트 three.js",
+  "text": "AI에게 보낼 요청문 그대로 복사해서 사용 Three.js로 둥근 달 위를 걷는 우주인과 토끼를 3D로 만들어 줘. 걸을 때 무릎과 팔꿈치가 접히고, 팔과 다리는 서로 반대로 움직이게 해 줘. 그림자와 햇빛을 넣고, 마우스로 돌려 볼 수 있게 해 줘. HTML 파일 하나로 만들어 줘. 2D 버전 코드 보기: 그림으로 배우는 JavaScript 심화"
  }
 ];
