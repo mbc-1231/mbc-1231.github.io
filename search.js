@@ -1427,7 +1427,7 @@ const PAGES=[
   "title": "심화: 달 위를 걷는 우주인과 토끼",
   "url": "js-image/#walk",
   "keys": "자바스크립트 js 심화 관절 라이브러리 걷기",
-  "text": "심화. 달 위를 걷는 우주인과 토끼 달밤 배경은 그대로, 우주인과 토끼만 3D 모습으로. 3D로 만든 걷는 장면을 종이 넘기기 만화처럼 차례로 보여 주기 달 크기 걷는 속도 바꿔 보기 '걷는 속도' 막대를 움직여 천천히, 빨리 걷기. 0이면 멈춤 -26, -62, 52, 65 를 -16, -38, 32, 40 으로 바꿔 꼬마로 만들기 onMoon(rabbit, 1.6); 한 줄을 추가해 토끼 한 마리 더 3D 버전으로 보기"
+  "text": "심화. 달 위를 걷는 우주인과 토끼 기본 다섯 가지를 모두 모은 추가 기능. 우주인과 토끼도 동그라미와 선의 조합. 외부 라이브러리 없이 기본 JavaScript로 작성 달 크기 걷는 속도 바꿔 보기 '걷는 속도' 막대를 움직여 천천히, 빨리 걷기. 0이면 멈춤 우주인의 0.5 를 0.8 로 바꿔 보폭 넓히기 onMoon(rabbit, 1.6); 한 줄을 추가해 토끼 한 마리 더 3D 버전으로 보기"
  },
  {
   "lesson": "그림으로 배우는 JavaScript",
@@ -1435,6 +1435,13 @@ const PAGES=[
   "url": "js-image/#three",
   "keys": "쓰리디 three.js 입체 라이브러리 비교 자바스크립트",
   "text": "3D. 입체로 걷는 우주인과 토끼 같은 걷기 원리에 라이브러리 Three.js를 더한 작품. 화면을 끌면 회전 2D 코드와 3D 코드 비교 그리는 도구는 달라도 걷는 계산은 같은 Math.sin 2D: 다리 선을 새로 그리기 const swing = Math.sin(p) * 0.5; // 엉덩이에서 무릎까지 선 긋기 const kneeX = x + Math.sin(swing) * size; const kneeY = y + Math.cos(swing) * size; line(x, y, kneeX, kneeY, color); 3D: 만들어 둔 다리를 돌리기 const swing = Math.sin(time * 5) * 0.5; // 다리와 팔을 관절에서 돌리기 legA.rotation.z = swing; legB.rotation.z = -swing; armA.rotation.z = -swing; 이어서 보기: 3D로 걷는 우주인과 토끼 3D 달밤 바다 찍은 곳으로 걸어가기"
+ },
+ {
+  "lesson": "그림으로 배우는 JavaScript",
+  "title": "마지막 단계: 3D 친구들이 있는 달밤 바다",
+  "url": "js-image/#final",
+  "keys": "자바스크립트 js 마지막 완성작 장면 그림 drawImage 우주인 토끼",
+  "text": "마지막 단계. 3D 친구들이 있는 달밤 바다 달밤 배경은 그대로, 우주인과 토끼만 3D 모습으로. 3D로 만든 걷는 장면을 종이 넘기기 만화처럼 차례로 보여 주기 달 크기 걷는 속도 바꿔 보기 '걷는 속도' 막대를 움직여 천천히, 빨리 걷기. 0이면 멈춤 -26, -62, 52, 65 를 -16, -38, 32, 40 으로 바꿔 꼬마로 만들기 onMoon(rabbit, 1.6); 한 줄을 추가해 토끼 한 마리 더"
  },
  {
   "lesson": "3D로 걷는 우주인과 토끼",
