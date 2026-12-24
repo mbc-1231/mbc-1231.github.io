@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작은 3D 달</title>
+<style>body{margin:0;overflow:hidden;background:midnightblue}canvas{display:block}label{position:fixed;left:16px;bottom:16px;color:white;font:18px sans-serif}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';   // 라이브러리 불러오기
+
+// 장면, 카메라, 그리는 도구
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('midnightblue');
+
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 3, 7);   // 보는 위치: 가로, 높이, 거리
+camera.lookAt(0, 1, 0);         // 바라보는 곳
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.append(renderer.domElement);
+
+const sun = new THREE.DirectionalLight('white', 3);   // 햇빛
+sun.position.set(5, 8, 5);                            // 햇빛이 오는 방향
+scene.add(sun, new THREE.AmbientLight('white', 0.6)); // 은은한 빛
+
+const shape = new THREE.SphereGeometry(3, 64, 64);                 // 모양: 공
+const skin = new THREE.MeshStandardMaterial({ color: 'khaki' });   // 재질: 색
+const moon = new THREE.Mesh(shape, skin);                          // 모양 + 재질
+moon.position.y = -3;
+scene.add(moon);                                                   // 장면에 올리기
+
+// 공과 막대로 만든 간단한 우주인 (발 위치가 0)
+function part(shape, color, x, y, z) {
+  const mesh = new THREE.Mesh(shape, new THREE.MeshStandardMaterial({ color }));
+  mesh.position.set(x, y, z);
+  return mesh;
+}
+function limb(length, x, y, z) {   // 위쪽 끝을 축으로 흔들리는 팔다리
+  const joint = new THREE.Group();
+  joint.position.set(x, y, z);
+  joint.add(part(new THREE.CapsuleGeometry(0.09, length, 8, 16), 'white', 0, -length / 2, 0));
+  return joint;
+}
+const person = new THREE.Group();
+const legA = limb(0.5, 0, 0.6, 0.13), legB = limb(0.5, 0, 0.6, -0.13);
+const armA = limb(0.4, 0, 1.15, 0.32), armB = limb(0.4, 0, 1.15, -0.32);
+person.add(legA, legB, armA, armB,
+  part(new THREE.SphereGeometry(0.3, 32, 32), 'white', 0, 0.9, 0),        // 몸
+  part(new THREE.SphereGeometry(0.3, 32, 32), 'white', 0, 1.45, 0),       // 헬멧
+  part(new THREE.SphereGeometry(0.22, 32, 32), 'goldenrod', 0.13, 1.45, 0)); // 유리창
+
+scene.add(person);
+
+function walk(time) {
+  const swing = Math.sin(time * 5) * 0.5;   // 앞뒤로 흔든 각도
+  legA.rotation.z = swing;
+  legB.rotation.z = -swing;                 // 반대쪽 다리는 반대로
+  armA.rotation.z = -swing;                 // 팔은 다리와 반대로
+  armB.rotation.z = swing;
+}
+
+renderer.setAnimationLoop(ms => {
+  walk(ms / 1000);                  // 팔다리 조금 움직이기
+  renderer.render(scene, camera);   // 다시 그리기
+});
+</script>
+</body>
+</html>

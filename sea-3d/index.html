@@ -18,6 +18,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14p
 .pr{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border:1px solid #aeb8bf;border-radius:8px;padding:16px 18px}.pr p{white-space:pre-line}.pr .btn{min-height:44px;padding:0 18px;flex:none}
 @media (max-width:760px){.sec{padding:20px 14px}.ctl{grid-template-columns:1fr}th,td{padding:10px 8px}.pr{flex-direction:column}}
 @media print{.sec{break-inside:avoid;padding:24px}.row,.copy{display:none!important}}
+.cb{margin-top:28px}.cb h3{margin:0 0 2px;font-size:1.15em}.cb>p{color:var(--sub);margin-bottom:10px}.cb pre{margin:0 0 10px;padding:16px 18px;background:#1c2536;color:#e4ebf5;font:.93em/1.65 Consolas,"D2Coding",monospace;overflow:auto;border-radius:8px;tab-size:2}.cb code,.try code{font-family:Consolas,"D2Coding",monospace;background:var(--soft);border-radius:4px;padding:1px 5px}.cb .btn{min-height:42px;padding:0 16px}.cb .try{margin-top:10px;color:var(--ink)}a.btn{text-decoration:none}
+@media print{.cb pre{white-space:pre-wrap;font-size:12px}.cb{break-inside:avoid}#code{break-inside:auto!important}}
 .ctl.four{grid-template-columns:repeat(4,1fr)}.say{margin-top:14px;padding:10px 16px;border-radius:8px;background:var(--soft);font-weight:700}h3{font-size:1.08em;margin:24px 0 10px}td a{color:var(--main);font-weight:700;text-underline-offset:4px}code{font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:anywhere}
 .how{list-style:none;counter-reset:n;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.how li{counter-increment:n;background:var(--soft);border-radius:8px;padding:18px}.how li::before{content:counter(n);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--main);color:#fff;font-weight:700}.how b{display:block;font-size:1.12em;margin:10px 0 4px}.how span{color:var(--sub);font-size:.95em}
 @media (max-width:760px){.ctl.four{grid-template-columns:1fr}.how{grid-template-columns:1fr 1fr}}
@@ -25,6 +27,27 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14p
 <section class="sec card" id="stage" data-s="3D 달밤 바다" data-k="파도 물결 달 토끼 우주인 three.js 입체"><div id="view"><p id="load">달을 만드는 중</p><p id="nogl" hidden>이 기기에서는 3D 화면을 열 수 없음. 다른 브라우저나 컴퓨터에서 다시 시도</p></div><div class="row"><button class="btn" type="button" data-view="side">옆모습</button><button class="btn" type="button" data-view="front">앞모습</button><button class="btn" type="button" data-view="back">뒷모습</button><button class="btn" type="button" data-view="close">가까이</button><label class="chk"><input id="spin" type="checkbox">천천히 돌려 보기</label></div><div class="ctl four"><label>달 크기 (%) <output id="sizeOut"></output><input id="size" type="range" min="35" max="75" step="5" value="50"></label><label>물결 높이 <output id="wavesOut"></output><input id="waves" type="range" min="0" max="10" step="0.5" value="4"></label><label>물결 속도 <output id="flowOut"></output><input id="flow" type="range" min="0" max="10" step="0.5" value="3"></label><label>걷는 속도 <output id="walkOut"></output><input id="walk" type="range" min="0" max="10" step="0.5" value="3"></label></div><div class="row"><button class="btn p" id="png" type="button">지금 장면 저장</button></div></section>
 <section class="sec card" id="mix" data-s="장면 합치기" data-k="합성 재료 포트폴리오 작품"><h2>따로 만든 두 작품 합치기</h2><p class="ld">이미 만든 것을 합치면 새 작품</p><table><tr><th>재료</th><th>어디서 온 것</th><th>바뀐 점</th></tr><tr><td>달과 물결</td><td><a href="../code-image/">2D 달밤 바다</a></td><td>평면에서 입체로, 물에 비친 달빛 추가</td></tr><tr><td>우주인과 토끼</td><td><a href="../moon-3d/">3D로 걷는 우주인과 토끼</a></td><td>같은 모습 그대로 사용</td></tr><tr><td>막대 조절</td><td><a href="../js-image/#event">이벤트 단계</a></td><td>같은 방법으로 연결</td></tr></table></section>
 <section class="sec card" id="compare" data-s="2D 물결과 3D 물결" data-k="비교 파도 차이"><h2>2D 물결과 3D 물결</h2><table><tr><th>구분</th><th>2D 물결</th><th>3D 물결</th></tr><tr><td>모양</td><td>구불구불한 선 몇 줄</td><td>높낮이가 있는 넓은 천</td></tr><tr><td>빛</td><td>미리 정한 색</td><td>달빛이 물결 따라 반짝임</td></tr><tr><td>공통점</td><td colspan="2">조금씩 바뀌는 숫자로 만드는 움직임</td></tr></table></section>
+<section class="sec card" id="code" data-s="작은 3D 달밤 바다 중요 코드" data-k="코드 자바스크립트 three.js 예제 js"><h2>중요 코드</h2><p class="ld">위 작품의 원리를 짧게 줄인 코드. 전부 외우기보다 숫자를 바꿔 보기</p><div class="cb"><h3>1. 한 장면에 합치기</h3><p>따로 만든 것을 자리만 정해 함께 올리기</p><pre>const moonSize = 2;
+person.position.y = moonSize;   // 달 꼭대기에 세우기
+moon.add(person);               // 우주인을 달에 붙이기
+sea.position.y = -1.5;          // 바다는 달 아래쪽에
+scene.add(moon, sea);           // 한 장면에 모두 올리기</pre><button class="btn copy" type="button">복사</button><p class="try"><b>바꿔 보기</b> <code>-1.5</code>를 <code>-0.5</code>로: 달이 더 잠긴 바다</p></div><div class="cb"><h3>2. 물결 만들기</h3><p>천을 이루는 점의 높이를 조금씩 바꾸기</p><pre>const slider = document.getElementById('wave');
+const points = seaShape.attributes.position;   // 천을 이루는 점들
+
+function makeWave(time) {
+  const height = Number(slider.value);         // 막대의 숫자
+  for (let i = 0; i &lt; points.count; i++) {
+    const x = points.getX(i);
+    const z = points.getZ(i);
+    points.setY(i, Math.sin(x + time) * Math.cos(z * 0.5 + time) * height);
+  }
+  points.needsUpdate = true;                   // 바뀐 높이 알려 주기
+}</pre><button class="btn copy" type="button">복사</button><p class="try"><b>바꿔 보기</b> <code>x + time</code>을 <code>x * 2 + time</code>으로: 촘촘한 물결</p></div><div class="cb"><h3>3. 모두 함께 움직이기</h3><p>걷기와 물결을 같은 시간에 맞추기</p><pre>renderer.setAnimationLoop(ms =&gt; {
+  const time = ms / 1000;
+  walk(time);
+  makeWave(time);
+  renderer.render(scene, camera);
+});</pre><button class="btn copy" type="button">복사</button><p class="try"><b>바꿔 보기</b> <code>makeWave(time)</code>을 <code>makeWave(time * 3)</code>으로: 빠른 물결</p></div><div class="row"><a class="btn p" href="example.html" target="_blank" rel="noopener">작은 예제 실행</a><a class="btn" href="example.html" download="sea-3d-example.html">예제 파일 받기</a></div><p class="ld">받은 파일을 메모장으로 열어 숫자를 고치고, 저장한 뒤 더블클릭해서 확인. 인터넷 연결 필요</p></section>
 <section class="sec card" id="ask" data-s="3D 달밤 바다 요청문" data-k="프롬프트 three.js 바다"><h2>AI에게 보낼 요청문</h2><p class="ld">내 작품의 재료 두 가지로 바꿔서 사용</p><div class="pr"><p>Three.js로 밤바다 위에 커다란 달이 떠 있는 3D 장면을 만들어 줘.
 달 위에는 작은 우주인과 토끼가 걸어 다니게 해 줘.
 바다에는 달빛이 비치고, 물결 높이와 걷는 속도를 막대로 조절하게 해 줘.

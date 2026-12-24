@@ -18,6 +18,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14p
 .pr{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border:1px solid #aeb8bf;border-radius:8px;padding:16px 18px}.pr p{white-space:pre-line}.pr .btn{min-height:44px;padding:0 18px;flex:none}
 @media (max-width:760px){.sec{padding:20px 14px}.ctl{grid-template-columns:1fr}th,td{padding:10px 8px}.pr{flex-direction:column}}
 @media print{.sec{break-inside:avoid;padding:24px}.row,.copy{display:none!important}}
+.cb{margin-top:28px}.cb h3{margin:0 0 2px;font-size:1.15em}.cb>p{color:var(--sub);margin-bottom:10px}.cb pre{margin:0 0 10px;padding:16px 18px;background:#1c2536;color:#e4ebf5;font:.93em/1.65 Consolas,"D2Coding",monospace;overflow:auto;border-radius:8px;tab-size:2}.cb code,.try code{font-family:Consolas,"D2Coding",monospace;background:var(--soft);border-radius:4px;padding:1px 5px}.cb .btn{min-height:42px;padding:0 16px}.cb .try{margin-top:10px;color:var(--ink)}a.btn{text-decoration:none}
+@media print{.cb pre{white-space:pre-wrap;font-size:12px}.cb{break-inside:avoid}#code{break-inside:auto!important}}
 .ctl.four{grid-template-columns:repeat(4,1fr)}.say{margin-top:14px;padding:10px 16px;border-radius:8px;background:var(--soft);font-weight:700}h3{font-size:1.08em;margin:24px 0 10px}td a{color:var(--main);font-weight:700;text-underline-offset:4px}code{font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:anywhere}
 .how{list-style:none;counter-reset:n;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.how li{counter-increment:n;background:var(--soft);border-radius:8px;padding:18px}.how li::before{content:counter(n);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--main);color:#fff;font-weight:700}.how b{display:block;font-size:1.12em;margin:10px 0 4px}.how span{color:var(--sub);font-size:.95em}
 @media (max-width:760px){.ctl.four{grid-template-columns:1fr}.how{grid-template-columns:1fr 1fr}}
@@ -25,6 +27,38 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14p
 <section class="sec card" id="stage" data-s="찍은 곳으로 걸어가기" data-k="클릭 마우스 터치 게임 조종 이벤트 three.js"><div id="view"><p id="load">달을 만드는 중</p><p id="nogl" hidden>이 기기에서는 3D 화면을 열 수 없음. 다른 브라우저나 컴퓨터에서 다시 시도</p></div><p id="say" class="say" role="status"></p><div class="row"><b>앞장서기</b><button class="btn" type="button" data-lead="astronaut">우주인</button><button class="btn" type="button" data-lead="rabbit">토끼</button><button class="btn p" id="random" type="button">아무 곳이나 가기</button></div><div class="row"><button class="btn" type="button" data-view="side">옆모습</button><button class="btn" type="button" data-view="front">앞모습</button><button class="btn" type="button" data-view="back">뒷모습</button><button class="btn" type="button" data-view="top">위에서</button></div><div class="ctl"><label>걷는 속도 <output id="walkOut"></output><input id="walk" type="range" min="1" max="10" step="0.5" value="5"></label><label>햇빛 방향 (도) <output id="sunOut"></output><input id="sun" type="range" min="0" max="360" step="5" value="50"></label></div><p class="ld">찍기: 이동, 끌기: 화면 회전, 휠: 확대</p><div class="row"><button class="btn" id="png" type="button">지금 장면 저장</button></div></section>
 <section class="sec card" id="how" data-s="클릭 한 번에 일어나는 네 가지 일" data-k="순서 원리 클릭 좌표 방향 도착"><h2>클릭 한 번에 일어나는 네 가지 일</h2><ol class="how"><li><b>찾기</b><span>화면에서 찍은 점이 달의 어디인지 계산</span></li><li><b>돌기</b><span>찍은 곳을 향해 몸 돌리기</span></li><li><b>걷기</b><span>조금씩 앞으로 가며 팔다리 움직이기</span></li><li><b>멈추기</b><span>가까워지면 두 발을 모으고 인사</span></li></ol></section>
 <section class="sec card" id="event" data-s="막대와 클릭 비교" data-k="이벤트 input click addEventListener 자바스크립트"><h2>배운 이벤트와 비교</h2><p class="ld">반응하는 대상만 바뀐 같은 원리</p><table><tr><th>구분</th><th>달밤 바다</th><th>이번 작품</th></tr><tr><td>사람의 행동</td><td>막대 움직이기</td><td>달 찍기</td></tr><tr><td>코드</td><td><code>addEventListener('input', draw)</code></td><td><code>addEventListener('click', goTo)</code></td></tr><tr><td>결과</td><td>달 크기 변화</td><td>찍은 곳으로 이동</td></tr></table><p class="lk"><a href="../js-image/#event">이벤트 단계 다시 보기</a></p></section>
+<section class="sec card" id="code" data-s="찍은 곳으로 걷는 작은 예제 중요 코드" data-k="코드 자바스크립트 three.js 예제 js"><h2>중요 코드</h2><p class="ld">이해하기 쉽게 둥근 달 대신 평평한 땅으로 줄인 코드. 전부 외우기보다 숫자를 바꿔 보기</p><div class="cb"><h3>1. 찾기</h3><p>카메라에서 선을 그어 땅과 만나는 점 찾기</p><pre>const ray = new THREE.Raycaster();
+let goal = null;   // 가야 할 곳
+
+addEventListener('click', event =&gt; {
+  const x = event.clientX / innerWidth * 2 - 1;     // 화면 위치를 -1에서 1 사이로
+  const y = 1 - event.clientY / innerHeight * 2;
+  ray.setFromCamera({ x, y }, camera);              // 카메라에서 찍은 곳으로 선 긋기
+  const hit = ray.intersectObject(ground)[0];       // 선이 땅과 만나는 점
+  if (hit) goal = hit.point;
+});</pre><button class="btn copy" type="button">복사</button></div><div class="cb"><h3>2. 돌기, 걷기, 멈추기</h3><p>남은 거리를 재며 조금씩 앞으로</p><pre>const speed = 0.03;   // 한 번에 가는 거리
+
+function move(time) {
+  if (!goal) return;                       // 갈 곳이 없으면 그대로
+
+  const dx = goal.x - person.position.x;   // 가로로 남은 거리
+  const dz = goal.z - person.position.z;   // 앞뒤로 남은 거리
+  const far = Math.hypot(dx, dz);          // 직선으로 남은 거리
+
+  if (far &lt; 0.05) {                        // 도착하면 멈추기
+    goal = null;
+    walk(0);
+    return;
+  }
+
+  person.rotation.y = Math.atan2(-dz, dx); // 찍은 곳으로 몸 돌리기
+  person.position.x += dx / far * speed;   // 조금 앞으로
+  person.position.z += dz / far * speed;
+  walk(time);                              // 걷는 동작
+}</pre><button class="btn copy" type="button">복사</button><p class="try"><b>바꿔 보기</b> <code>speed</code>의 <code>0.03</code>을 <code>0.08</code>로: 빠른 걸음 / <code>0.05</code>를 <code>1</code>로: 조금 떨어져서 멈추기</p></div><div class="cb"><h3>3. 계속 되풀이</h3><p>한 걸음 옮기고 다시 그리기</p><pre>renderer.setAnimationLoop(ms =&gt; {
+  move(ms / 1000);
+  renderer.render(scene, camera);
+});</pre><button class="btn copy" type="button">복사</button></div><div class="row"><a class="btn p" href="example.html" target="_blank" rel="noopener">작은 예제 실행</a><a class="btn" href="example.html" download="moon-click-example.html">예제 파일 받기</a></div><p class="ld">받은 파일을 메모장으로 열어 숫자를 고치고, 저장한 뒤 더블클릭해서 확인. 인터넷 연결 필요</p></section>
 <section class="sec card" id="challenge" data-s="도전 과제 요청문" data-k="프롬프트 게임 별 모으기 포트폴리오"><h2>도전 과제</h2><p class="ld">쉬운 것부터 하나씩. 앞 단계가 잘 되면 다음 단계 요청</p><h3>1단계: 2D로 먼저</h3><div class="pr"><p>밤하늘 그림을 HTML 파일 하나로 만들어 줘.
 화면을 클릭하면 토끼가 그곳까지 천천히 걸어가고, 도착하면 멈추게 해 줘.</p><button class="btn copy" type="button">복사</button></div><h3>2단계: 3D로</h3><div class="pr"><p>Three.js로 둥근 달 위에 우주인을 만들어 줘.
 달을 클릭하면 그 방향으로 몸을 돌려 걸어가고, 도착하면 손을 흔들게 해 줘.
