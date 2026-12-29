@@ -2725,5 +2725,82 @@ const PAGES=[
   "url": "github-pr/#do",
   "keys": "github 깃허브 pr 풀리퀘스트 협업 과제 짝 실습 체크 초대 collaborator",
   "text": "실습: 둘이서 PR 주고받기 2인 1조. 한 사람의 저장소에서 역할을 바꿔 두 번 준비 저장소에 article.md로 기사 초안 만들기 Settings, Collaborators에서 짝 초대 초대받은 사람은 메일에서 수락 진행 고칠 점을 이슈로 쓰기 작성자: 새 브랜치에서 고치고 PR 올리기 작성자: 설명에 Closes #이슈번호 넣기 검토자: Files changed를 보고 의견과 함께 Approve 합친 뒤 이슈가 닫혔는지 확인 역할을 바꿔 한 번 더 완성 예시 github-practice의 PR #14"
+ },
+ {
+  "lesson": "PR에서 자주 하는 일",
+  "title": "한눈에 보기",
+  "url": "github-pr-examples/#all",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 목록 요약 기능 언제",
+  "text": "한눈에 보기 상황에 맞는 기능 찾기 이럴 때 쓰는 기능 하는 사람 아직 덜 끝났는데 먼저 보여 주고 싶음 초안 PR 작성자 특정 줄이 궁금함 줄 댓글 검토자 오타를 바로 고쳐 주고 싶음 수정 제안 검토자, 작성자 의견을 듣고 다시 고침 같은 브랜치에 커밋 작성자 둘이 같은 줄을 고침 충돌 해결 작성자 합쳤는데 되돌리고 싶음 Revert 팀 누구나 처음이라면 GitHub PR로 함께 고치기 부터"
+ },
+ {
+  "lesson": "PR에서 자주 하는 일",
+  "title": "초안으로 먼저 보여 주기",
+  "url": "github-pr-examples/#draft",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 draft 드래프트 작성 중 ready for review",
+  "text": "1 초안으로 먼저 보여 주기 합치기 버튼이 잠긴 PR. 실수로 합칠 걱정 없음 상황 README 설명을 쓰는 중. 방향이 맞는지 먼저 확인 하는 사람 작성자 초안으로 올리기 1 초록 버튼 옆 화살표 2 Create draft pull request 고르고 버튼 누르기 초안 PR의 모습 1 회색 Draft. Merge 버튼도 잠김 2 다 쓰면 Ready for review 이렇게 말해 보기 아직 쓰는 중. 설명을 한 줄로 쓸지 표로 쓸지 의견 부탁"
+ },
+ {
+  "lesson": "PR에서 자주 하는 일",
+  "title": "궁금한 줄에 댓글 달기",
+  "url": "github-pr-examples/#line",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 line comment 줄 댓글 질문 플러스",
+  "text": "2 궁금한 줄에 댓글 달기 Files changed에서 줄 위에 마우스를 올리면 나오는 파란 + 버튼 상황 article.md 설명이 짧아서 무슨 기사인지 모름 하는 사람 검토자 줄 번호 옆의 파란 + 누르기 그 줄 바로 아래에 댓글 쓰기 1 궁금한 점과 예시를 함께 2 Comment 누르기 이렇게 말해 보기 무슨 기사인지도 적으면 어떨까요? 예: 미세먼지 기사 초안"
+ },
+ {
+  "lesson": "PR에서 자주 하는 일",
+  "title": "고칠 문장을 바로 제안하기",
+  "url": "github-pr-examples/#suggest",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 suggestion 제안 오타 commit suggestions 적용",
+  "text": "3 고칠 문장을 바로 제안하기 말로 설명하는 대신 고친 문장을 보내고, 작성자는 버튼으로 적용 상황 \"팀원 명단\"이 \"팀원 명당\"으로 잘못 적힘 하는 사람 검토자가 제안, 작성자가 적용 검토자: 제안 쓰기 1 제안 버튼(±) 누르면 원래 문장이 들어옴 2 틀린 글자만 고치기 3 이유를 덧붙이고 Comment 작성자: Commit suggestions를 누르면 바로 반영 주의 위아래의 ```suggestion 과 ``` 표시는 지우지 않기"
+ },
+ {
+  "lesson": "PR에서 자주 하는 일",
+  "title": "의견을 듣고 다시 고치기",
+  "url": "github-pr-examples/#again",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 추가 커밋 반영 resolve conversation 해결",
+  "text": "4 의견을 듣고 다시 고치기 PR을 새로 만들 필요 없음. 같은 브랜치에 저장하면 PR에 자동으로 추가 상황 줄 댓글을 읽고 설명을 더 자세히 쓰기로 함 하는 사람 작성자 PR을 올린 그 브랜치에 바로 저장 PR 화면에서 확인 1 해결된 대화는 Resolve conversation으로 접기 2 새로 고친 내용이 PR에 추가됨 이렇게 말해 보기 좋은 의견. \"미세먼지 기사 초안\"으로 바꿈"
+ },
+ {
+  "lesson": "PR에서 자주 하는 일",
+  "title": "같은 줄을 둘이 고쳤을 때",
+  "url": "github-pr-examples/#conflict",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 conflict 충돌 resolve accept current incoming both",
+  "text": "5 같은 줄을 둘이 고쳤을 때 오류가 아니라 \"어느 쪽을 쓸까요?\"라는 질문 상황 제목을 한 사람은 \"마스크 필수\", 다른 사람은 \"실내 활동 권장\"으로 고침 하는 사람 나중에 합치는 작성자 먼저 합친 사람이 있으면 나오는 안내. Resolve conflicts 누르기 두 제목이 위아래로 보이는 화면 1 셋 중 하나 고르기 2 내 제목(Current) 3 먼저 합쳐진 제목(Incoming) 버튼 남는 내용 Accept current change 내가 고친 것 Accept incoming change 먼저 합쳐진 것 Accept both changes 둘 다. 필요 없는 줄은 직접 지우기 Mark as resolved를 누른 다음 화면 1 제목이 하나만 남았는지 확인 2 Commit merge 누르기 먼저 이야기하기 혼자 고르지 말고 상대에게 물어본 뒤 결정 이렇게 말해 보기 제목이 겹침. \"실내 활동 권장\"으로 하면 어떨까요?"
+ },
+ {
+  "lesson": "PR에서 자주 하는 일",
+  "title": "합친 것을 되돌리기",
+  "url": "github-pr-examples/#revert",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 revert 취소 복구 원래대로",
+  "text": "6 합친 것을 되돌리기 지우는 것이 아니라 반대로 고치는 PR을 하나 더 만드는 방식 상황 합친 뒤 다시 보니 \"마스크 필수\"가 더 나음 하는 사람 팀 누구나(쓰기 권한 필요) 합쳐진 PR 아래쪽의 Revert 되돌리는 PR의 Files changed 1 지금 제목이 빠지고 2 이전 제목이 돌아옴 마무리 Create pull request로 올리고, 평소처럼 확인한 뒤 합쳐야 되돌리기 완료 이렇게 말해 보기 독자에게 더 필요한 정보라 이전 제목으로 되돌리기 제안"
+ },
+ {
+  "lesson": "PR에서 자주 하는 일",
+  "title": "리뷰 부탁과 답하기",
+  "url": "github-pr-examples/#request",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 reviewers 리뷰어 요청 승인 댓글 예시 말투",
+  "text": "리뷰 부탁과 답하기 PR 오른쪽 Reviewers 톱니바퀴에서 팀원을 고르면 알림이 감 상황 댓글 예시 리뷰 부탁 제목과 출처만 확인 부탁. 오늘 5시까지 승인 수치와 출처 확인함. 합쳐도 좋음 수정 요청 2번째 문단 수치의 측정 시각이 빠짐. 추가 부탁 의견이 다를 때 저는 이 제목이 더 잘 보임. 다른 팀원 의견도 듣기 합친 뒤 반영 완료. 확인해 줘서 고마워요"
+ },
+ {
+  "lesson": "PR에서 자주 하는 일",
+  "title": "퀴즈: 무엇을 쓸까",
+  "url": "github-pr-examples/#quiz",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 문제 정답 연습",
+  "text": "퀴즈: 무엇을 쓸까 상황을 읽고 알맞은 기능 고르기 아직 쓰는 중이지만 방향을 먼저 보여 주고 싶음 정답: 초안 PR 7번째 줄의 숫자가 어디서 나왔는지 궁금함 정답: 줄 댓글 오타를 고친 문장을 작성자가 바로 적용하게 하고 싶음 정답: 수정 제안 리뷰 의견대로 고쳐서 PR에 더하고 싶음 정답: 같은 브랜치에 커밋 둘이 같은 제목 줄을 다르게 고쳤다는 안내가 나옴 정답: 충돌 해결 이미 합친 내용을 이전으로 돌리고 싶음 정답: Revert 채점하기 다시 풀기"
+ },
+ {
+  "lesson": "PR에서 자주 하는 일",
+  "title": "실습: 둘이서 여섯 가지 해 보기",
+  "url": "github-pr-examples/#do",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 과제 짝 실습 체크 충돌 만들기",
+  "text": "실습: 둘이서 여섯 가지 해 보기 작성자와 검토자를 바꿔 가며 진행 작성자: README에 소개 한 줄을 쓰고 초안 PR 올리기 검토자: 줄 댓글로 질문 하나 검토자: 수정 제안 하나 작성자: 제안 적용, 질문에 답하고 다시 고치기 작성자: Ready for review 누르고 합치기 함께: 같은 줄을 각자 다르게 고친 PR 두 개로 충돌 만들고 풀기 함께: 합친 PR 하나를 Revert로 되돌리기"
+ },
+ {
+  "lesson": "PR에서 자주 하는 일",
+  "title": "실제 예시 열어 보기",
+  "url": "github-pr-examples/#real",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 github-practice 예시 링크",
+  "text": "실제 예시 열어 보기 위 화면을 찍은 연습용 PR PR 볼 수 있는 것 #15 README에 파일 설명 추가 초안, 줄 댓글, 수정 제안, 추가 커밋 #17 마스크 필수로 변경 먼저 합친 쪽 #16 실내 활동 권장으로 변경 충돌을 풀고 합친 쪽 #18 Revert 되돌리는 PR 참고 화면은 한 사람이 작성자와 검토자를 모두 맡아 찍은 예시. 실제로는 서로 다른 사람이 진행"
  }
 ];
