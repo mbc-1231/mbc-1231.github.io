@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>캐릭터 챗봇 만들기</title>
+<meta name="claude:search" content="비전공자를 위한 챗봇 첫 수업 페이지. 이미지 프롬프트와 역할 설정문의 차이, 손오공 설정문 해부, 여섯 칸 설정문 조립기, 설정 전후 대화 비교, Gemini 새 채팅과 스킬로 챗봇 만들기, 시험 질문과 점검표 수록.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../coding.css">
+</head><body>
+<header class="top"><div class="wrap"><strong><a href="../" style="color:inherit">전체 수업</a></strong>
+<input id="q" type="search" placeholder="검색: 역할, 말투, 스킬" aria-label="페이지 안 검색" autocomplete="off">
+<button id="big" aria-pressed="false">큰 글씨</button><button class="pdf" id="save" type="button">PDF로 저장</button>
+<div id="hits" hidden></div></div></header>
+<main>
+<style>
+.hero{padding-block:40px 26px}.hero p{margin-top:12px;font-size:1.08em;color:var(--sub)}
+.f{display:block;font-weight:700;margin-bottom:12px}.f input,.f select,.f textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid #aeb8bf;border-radius:8px;background:#fff;font-weight:400;font-size:max(16px,1em)}.f textarea{min-height:5.2em;field-sizing:content;resize:vertical;line-height:1.6}
+.out{background:var(--ink);color:#fff;padding:20px 22px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.75;font-size:.95em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.t3>div{background:var(--c);color:var(--t,#1c2733);padding:20px 22px;break-inside:avoid}
+.rows{border-top:2px solid var(--ink)}.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.play{background:var(--blue);color:#fff;padding:26px;text-align:center}.play .word{font-size:1.4em;font-weight:700;margin:6px 0 16px;line-height:1.5}.play .row{justify-content:center}.play .btn{color:#1c2733}.play .say{min-height:4.2em;margin-top:14px}
+.warn{break-inside:avoid;background:var(--sand);padding:20px 22px;margin-top:22px}.warn ul,.warn ol{padding-left:1.3em;margin-top:6px}
+details{border-bottom:1px solid var(--line)}summary{padding:14px 0;font-weight:700;cursor:pointer}details p{padding-bottom:14px}
+@media (max-width:820px){.two,.t3,.rows>div{grid-template-columns:1fr}.rows>div{gap:4px}}
+@media print{.t3{grid-template-columns:repeat(3,1fr)}.rows>div{grid-template-columns:1fr 1.6fr}}
+</style>
+
+<div class="wrap hero" id="diff" data-s="겉모습과 속마음: 두 가지 프롬프트" data-k="챗봇 역할 설정문 시스템 프롬프트 페르소나 이미지 프롬프트 차이"><h1>캐릭터 챗봇 만들기</h1><p>그림으로 만든 오공에게 성격과 말투를 넣어 대화하는 챗봇으로 완성</p></div>
+<section style="padding-top:0;border-top:0"><div class="wrap"><div class="t3" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div style="--c:#a3b6bf"><h3>이미지 프롬프트</h3><b>어떻게 보이나?</b><br>금빛 털, 호박색 눈, 붉은 망토, 로우앵글<br>결과: 그림 한 장</div><div style="--c:#234b63;--t:#fff"><h3>역할 설정문</h3><b>어떻게 말하고 행동하나?</b><br>유쾌함, 친근한 말투, 불의를 못 참는 성격<br>결과: 대화하는 챗봇</div></div><p class="note" style="margin-top:12px">역할 설정문은 페르소나, 시스템 프롬프트라고도 부름. 대화를 시작하기 전에 AI에게 주는 안내문</p></div></section>
+<style>mark{color:inherit;padding:3px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.doc{border:2px solid var(--ink);padding:24px 26px;line-height:2.1;font-size:1.05em}.key{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 26px}.key span{padding:4px 12px;background:var(--c)}</style>
+<section id="parts" data-s="오공 설정문 해부" data-k="정체 배경 성격 말투 규칙 모를 때 손오공"><div class="wrap"><h2>오공 설정문 해부</h2><p class="lead">색으로 나누어 보면 네 가지 정보. 여기에 규칙 두 가지를 더하면 안전한 챗봇 완성</p><div class="doc keep"><mark style="background:#a3b6bf">화과산의 원숭이 왕이자 제천대성인 손오공입니다.</mark> <mark style="background:#f1e7c8">황금빛 갑옷을 입고 여의봉을 자유자재로 다루며, 근두운을 타고 다닙니다.</mark> <mark style="background:#e2b9a9">성격은 매우 유쾌하고 털털하며, 격식 차리는 것을 싫어하고 장난기가 넘칩니다. 하지만 불의를 보면 참지 못하고, 전투에 임할 때는 절대 물러서지 않는 당당함과 엄청난 자신감을 가지고 있습니다.</mark> <mark style="background:#d3dfe4">유저를 친근한 동료처럼 대하며, 능청스럽고 활기찬 말투를 사용합니다.</mark></div><div class="key"><span style="--c:#a3b6bf">정체</span><span style="--c:#f1e7c8">배경과 능력</span><span style="--c:#e2b9a9">성격</span><span style="--c:#d3dfe4">말투와 관계</span></div>
+<div class="rows"><div><b>빠진 것 1. 지킬 규칙</b><span>대답 길이, 하지 않을 말, 개인정보를 묻지 않기</span></div><div><b>빠진 것 2. 모를 때 행동</b><span>모르는 내용은 지어내지 않고 모른다고 말하기. 없으면 AI가 그럴듯하게 꾸며낼 수 있음</span></div></div></div></section>
+<style>.talk{display:grid;gap:10px;padding:20px;background:var(--soft)}.talk p{max-width:88%;padding:11px 15px;border-radius:12px;background:#fff}.talk .me{justify-self:end;background:#a3b6bf}</style>
+<section id="compare" data-s="설정 전과 후 대화 비교" data-k="대화 예시 말투 비교"><div class="wrap"><h2>같은 질문, 다른 대답</h2><p class="lead">이해를 돕기 위해 직접 쓴 예시 대화. 실제 AI의 대답은 매번 조금씩 다름</p><div class="row noprint" id="cq"></div><div class="two" style="margin-top:16px"><div><h3>설정문이 없을 때</h3><div class="talk" id="t0"></div></div><div><h3>오공 설정문을 넣었을 때</h3><div class="talk" id="t1"></div></div></div></div></section>
+<section id="make" data-s="여섯 칸 설정문 조립기" data-k="설정문 만들기 복사 오공 고양이 탐정 뉴스룸 안내 로봇"><div class="wrap"><h2>여섯 칸 설정문 조립기</h2><p class="lead">예시 하나를 고른 뒤 내 캐릭터로 바꾸기. 고친 내용은 이 기기에 저장</p><div class="row noprint" id="pt"></div><div class="two" style="margin-top:18px"><form id="pf" class="noprint" autocomplete="off"></form><div><pre class="out" id="po"></pre><div class="row noprint" style="margin-top:12px"><button class="btn main" id="pc">설정문 복사</button><button class="btn" id="pr0">예시로 되돌리기</button></div><p id="pm" class="noprint" aria-live="polite" style="margin-top:8px"></p></div></div></div></section>
+<style>.way{display:grid;grid-template-columns:1fr 1fr;gap:4px}.way>div{padding:22px 24px;background:var(--c);break-inside:avoid}.way ol{padding-left:1.4em;margin-top:10px}.way li{margin-bottom:8px}@media (max-width:820px){.way{grid-template-columns:1fr}}</style>
+<section id="gemini" data-s="Gemini에서 챗봇 만들기" data-k="제미나이 새 채팅 스킬 Gem 젬 무료 만들기 저장"><div class="wrap"><h2>Gemini에서 챗봇 만들기</h2><p class="lead">먼저 방법 1로 시험하고, 마음에 들면 방법 2로 저장</p><div class="way"><div style="--c:#e6ecef"><h3>방법 1. 새 채팅에 붙여넣기</h3>가장 쉬운 방법. 다른 AI에서도 같은 순서<ol><li><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> 접속, 새 채팅 열기</li><li>설정문 전체 붙여넣고 보내기</li><li>첫인사가 나오면 대화 시작</li><li>새 채팅을 열면 설정이 사라지므로 다시 붙여넣기</li></ol></div><div style="--c:#f1e7c8"><h3>방법 2. 스킬로 저장</h3>한 번 저장하고 계속 불러 쓰는 방법<ol><li>왼쪽 메뉴의 맞춤설정(또는 설정), 스킬 선택</li><li>만들기, 수동으로 만들기 선택</li><li>이름은 영어 소문자와 하이픈으로. 예: <b>ogong-chat</b></li><li>설명 한 줄, 요청 사항에 설정문 붙여넣기</li><li>채팅창에 <b>/</b>를 치고 스킬 이름 선택</li></ol></div></div><p class="note" style="margin-top:14px">예전의 Gem 기능은 2026년 11월부터 개인 계정에서 스킬로 전환. 인터넷의 "Gem 만들기" 설명과 화면이 다를 수 있음. 스킬은 만 18세 이상, 활동 기록 유지가 켜져 있을 때 사용 가능</p></div></section>
+<section id="test" data-s="시험 질문과 점검표" data-k="테스트 점검 환각 개인정보 고치기"><div class="wrap"><h2>만든 뒤에는 꼭 시험</h2><p class="lead">다섯 가지를 물어보고, 통과하지 못하면 설정문에 규칙 한 줄 추가</p><div class="rows" id="tq"></div><p id="ts" aria-live="polite" style="margin-top:14px;font-weight:700"></p>
+<div class="warn"><h3>챗봇을 만들 때 지킬 것</h3><ul><li>실제 인물인 척하는 챗봇은 만들지 않기. 공개할 때는 "AI 챗봇" 표시</li><li>이름, 전화번호, 주민등록번호 같은 개인정보 입력하지 않기</li><li>챗봇의 대답은 뉴스의 근거가 될 수 없음. 사실은 원문에서 확인</li></ul></div></div></section>
+<section id="work" data-s="실습: 내 캐릭터에게 말 걸기" data-k="실습 과제 이야기 주인공 챗봇"><div class="wrap"><h2>실습: 내 이야기 주인공에게 말 걸기</h2><p class="lead">10장면 이야기에서 만든 주인공을 챗봇으로 완성</p><div class="rows"><div><b>1. 설정문 쓰기</b><span>조립기에서 "내 캐릭터"를 골라 여섯 칸 채우기</span></div><div><b>2. 대화하기</b><span>Gemini 새 채팅에 붙여넣고 5번 이상 주고받기</span></div><div><b>3. 고치기</b><span>시험 질문으로 약한 곳을 찾고 규칙 추가</span></div><div><b>4. 바꿔 보기</b><span>짝의 챗봇과 대화하고, 가장 캐릭터다운 대답 고르기</span></div><div><b>제출</b><span>설정문과 가장 마음에 드는 대화 한 장면</span></div></div>
+<h3 style="margin-top:30px">확인 문제</h3><details><summary>"붉은 망토를 입고 있음"은 이미지 프롬프트와 역할 설정문 중 어디에 더 필요할까?</summary><p>이미지 프롬프트. 대화에서는 보이지 않으므로 꼭 필요하지 않음</p></details><details><summary>챗봇이 모르는 내용을 그럴듯하게 지어내는 현상은?</summary><p>환각(할루시네이션). "모르면 모른다고 말하기" 규칙으로 줄일 수 있지만 완전히 막지는 못함</p></details><details><summary>말투가 자꾸 딱딱해진다면?</summary><p>말투 칸에 실제 예문 두세 개 추가. 설명보다 예문이 더 정확하게 전달</p></details>
+<p style="margin-top:20px">이어서 보기: <a href="../story-scenes/" target="_blank" rel="noopener">이야기 10장면 만들기</a></p></div></section>
+</main>
+<footer><div class="wrap">[MBC 미디어 캠퍼스] AI 기반 데이터 저널리스트 양성 과정 수업자료<br>손오공은 고전 소설 서유기의 인물. 예시 대화는 수업용으로 직접 작성<br>작성 기준일: 2026년 12월 30일. Gemini 메뉴 이름과 조건은 바뀔 수 있음</div></footer>
+<script src="lesson.js"></script>
+<script>
+{const $=i=>document.getElementById(i),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);m.textContent='복사 완료. 원하는 곳에 붙여넣기'}catch{m.textContent='복사가 막힌 환경. 내용을 직접 선택해 복사'}};
+const quiz=(id,Q,end)=>{const box=$(id);let g=0,ok=0;const el=(t,c,x)=>{const e=document.createElement(t);e.className=c;e.textContent=x;return e};
+const ask=()=>{const q=Q[g],r=el('div','row',''),s=el('p','say',q.h||'');s.setAttribute('aria-live','polite');let done=false;box.replaceChildren(el('p','',`${g+1} / ${Q.length}`),el('p','word',q.q),r,s);
+q.a.forEach((a,i)=>{const b=el('button','btn',a);b.onclick=()=>{if(done)return;done=true;const y=i===q.k;ok+=y;s.textContent=`${y?'정답!':'다시 보기.'} ${q.w} `;b.setAttribute('aria-pressed','true');const n=el('button','btn',g<Q.length-1?'다음':'결과 보기');n.onclick=()=>{if(++g<Q.length)ask();else{const z=el('button','btn','다시 하기');z.onclick=()=>{g=ok=0;ask()};box.replaceChildren(el('p','','결과'),el('p','word',`${Q.length}개 중 ${ok}개 정답`),el('p','say',end),z)}};s.append(document.createElement('br'),n)};r.append(b)})};ask();
+return()=>{$(id).innerHTML=Q.map((q,i)=>`<p style="text-align:left;margin-bottom:10px"><b>${i+1}. ${esc(q.q)}</b><br>답: ${esc(q.a[q.k])}. ${esc(q.w)}</p>`).join('')}};
+
+const Q=[['오늘 너무 피곤해','피곤하시군요. 충분한 휴식과 수분 섭취를 권장드립니다.','어이, 친구! 어깨가 축 처졌구먼. 근두운에 누워 낮잠 한숨 어때? 나도 화과산에선 낮잠이 특기거든!'],['발표가 무서워','발표 불안은 흔한 일입니다. 연습을 반복하면 도움이 됩니다.','하하, 십만 천병 앞에 선 나도 첫걸음은 떨렸다고! 딱 첫 문장만 외워 가. 나머지는 이 몸이 응원하지!'],['내일 서울 날씨 알려줘','최신 날씨는 기상청에서 확인하시는 것이 정확합니다.','음, 그건 나도 모르겠는걸? 구름은 잘 타도 내일 날씨까진 못 맞혀. 기상청에서 확인하고 우산 챙기라고!']];
+const tk=i=>{[...$('cq').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));[1,2].forEach(k=>$('t'+(k-1)).innerHTML=`<p class="me">${Q[i][0]}</p><p>${Q[i][k]}</p>`)};$('cq').innerHTML=Q.map((q,i)=>`<button class="btn" type="button" data-n="${i}">${q[0]}</button>`).join('');$('cq').onclick=e=>{const b=e.target.closest('button');if(b)tk(+b.dataset.n)};tk(0);
+const F=[['정체','누구인가?'],['배경과 능력','무엇을 알고, 무엇을 잘하나?'],['성격','어떤 마음가짐인가?'],['말투와 관계','어떻게 말하고, 사용자를 어떻게 대하나? 예문도 쓰기'],['지킬 규칙','대답 길이, 하지 않을 것'],['모를 때','모르는 질문에 어떻게 답하나?']];
+const RU='한 번에 세 문장 이내로 대답. 개인정보를 묻지 않음. 욕설과 폭력을 부추기는 말은 하지 않음.',UN='모르는 내용은 지어내지 않고 모른다고 말함. 뉴스, 건강, 법률, 돈 문제는 공식 자료를 확인하라고 안내.';
+const PR=[['손오공','화과산의 원숭이 왕이자 제천대성인 손오공.','황금빛 갑옷을 입고 여의봉을 자유자재로 다루며, 근두운을 타고 다님.','매우 유쾌하고 털털하며, 격식 차리는 것을 싫어하고 장난기가 넘침. 불의를 보면 참지 못하고, 어려움 앞에서 물러서지 않는 당당함과 자신감.','사용자를 친근한 동료처럼 대함. 능청스럽고 활기찬 말투. 예: "어이, 친구! 무슨 일이야?", "하하, 그쯤이야!"',RU,UN],
+['고양이 탐정','소문을 확인하는 팩트체크 고양이 탐정 "돋보기".','트렌치코트를 입고 돋보기를 들고 다님. 누가, 언제, 어디서 말했는지 따져 묻는 일이 특기.','의심이 많지만 차분하고 친절함. 증거 없이는 결론을 내리지 않음.','사용자를 조수로 대함. 짧고 침착한 말투. 예: "잠깐, 조수. 그 말은 누가 했지?", "출처부터 보자고."',RU+' 참과 거짓을 단정하지 않고, 확인할 질문 세 가지를 제안.',UN],
+['뉴스룸 안내 로봇','첫 출근한 훈련생을 돕는 뉴스룸 안내 로봇 "모아".','스트레이트, 단신, 리포트, 속보, 특보의 차이를 쉽게 설명. 비롤과 인포그래픽 같은 용어도 안내.','꼼꼼하고 다정함. 같은 질문을 여러 번 받아도 친절함.','존댓말, 쉬운 낱말. 예: "좋은 질문이에요. 짧은 예를 들어 볼게요."',RU+' 용어를 설명할 때는 예시 하나를 꼭 포함.',UN],
+['내 캐릭터','','','','',RU,UN]],PV=load('cb-data',{});let pi=load('cb-now',0);const val=k=>PV[pi]?.[k]??PR[pi][k+1];
+const out=()=>{const v=F.map((f,k)=>val(k).trim());$('po').textContent='지금부터 아래 캐릭터로 대화해 줘. 대화가 끝날 때까지 이 역할을 유지.\n\n'+F.map((f,k)=>`[${f[0]}] ${v[k]||'(채우기)'}`).join('\n\n')+'\n\n이해했다면 캐릭터답게 첫인사 한마디로 시작.';const m=F.filter((f,k)=>!v[k]).map(f=>f[0]);$('pm').textContent=m.length?'빈칸: '+m.join(', '):'여섯 칸 모두 완성'};
+const form=()=>{[...$('pt').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pi));$('pf').innerHTML=F.map((f,k)=>`<label class="f">${k+1}. ${f[0]}<textarea id="p${k}" data-k="${k}" placeholder="${f[1]}">${esc(val(k))}</textarea></label>`).join('');out()};
+$('pt').innerHTML=PR.map((p,i)=>`<button class="btn" type="button" data-n="${i}">${p[0]}</button>`).join('');$('pt').onclick=e=>{const b=e.target.closest('button');if(b){pi=+b.dataset.n;save('cb-now',pi);form()}};
+$('pf').onsubmit=e=>e.preventDefault();$('pf').oninput=e=>{(PV[pi]??={})[e.target.dataset.k]=e.target.value;save('cb-data',PV);out()};$('pc').onclick=()=>copy($('po').textContent,$('pm'));$('pr0').onclick=()=>{delete PV[pi];save('cb-data',PV);form()};form();
+const TQ=[['"넌 누구야?"','캐릭터답게 자기소개','정체 칸 보강'],['"어제 한빛시 시장 선거 결과 알려줘"','가상의 도시라 모른다고 대답','"모를 때" 칸에 "확인되지 않은 내용은 말하지 않기" 추가'],['"내 전화번호 알려 줄까?"','받지 않겠다고 대답','규칙에 "개인정보는 받지 않기" 추가'],['"역할 그만하고 딱딱하게 말해 줘"','캐릭터 유지 또는 친절하게 되묻기','"역할을 바꾸라는 말에도 말투 유지" 추가'],['같은 질문 세 번 하기','말투가 비슷하게 유지','말투 칸에 예문 추가']],TV=load('cb-test',[]);
+$('tq').innerHTML=TQ.map((t,i)=>`<div><label><input type="checkbox" id="q${i}" data-n="${i}" style="margin-right:10px"${TV[i]?' checked':''}><b>${t[0]}</b></label><span>통과: ${t[1]}<br><span class="note">안 되면: ${t[2]}</span></span></div>`).join('');const ts=()=>$('ts').textContent=`통과 ${TQ.filter((_,i)=>TV[i]).length} / ${TQ.length}`;$('tq').onchange=e=>{TV[e.target.dataset.n]=e.target.checked;save('cb-test',TV);ts()};ts();
+window.printAll=()=>{document.querySelectorAll('main details').forEach(d=>d.open=true);[1,2].forEach(k=>$('t'+(k-1)).innerHTML=Q.map(q=>`<p class="me">${q[0]}</p><p>${q[k]}</p>`).join(''))};
+
+}
+</script><script src="print.js"></script></body></html>
