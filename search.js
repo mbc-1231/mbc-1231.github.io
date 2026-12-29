@@ -1806,5 +1806,75 @@ const PAGES=[
   "url": "github-topics/#do",
   "keys": "github 깃허브 토픽 연습 과제 체크",
   "text": "실습: 내 저장소 분류하기 내 저장소 2개로 연습 내 저장소를 용도별로 나눈 분류표 작성 저장소 2개에 같은 Topic 넣기 About 아래에 Topic이 보이는지 확인 GitHub 검색창에서 user:내아이디 topic:이름 검색 결과 화면 캡처 후 제출"
+ },
+ {
+  "lesson": "Repository not found 해결",
+  "title": "이 오류의 뜻",
+  "url": "git-account/#error",
+  "keys": "github 깃허브 깃 오류 에러 에러 not found 클론 clone git 깃",
+  "text": "이 오류의 뜻 저장소가 없거나, 지금 계정으로는 볼 수 없다는 뜻 VS Code에서 Clone할 때 나온 오류 창 왜 헷갈릴까 권한이 없는 비공개 저장소도 GitHub는 \"없음\"으로 안내"
+ },
+ {
+  "lesson": "Repository not found 해결",
+  "title": "원인 네 가지",
+  "url": "git-account/#cause",
+  "keys": "github 깃허브 깃 오류 에러 이유 왜 상황 비공개 초대 오타",
+  "text": "원인 네 가지 위에서부터 하나씩 확인 원인 이런 경우 해결 계정이 다름 계정이 2개이고, 권한 없는 계정이 PC에 저장됨 아래 1~5단계 초대 안 됨 비공개 저장소 초대를 받지 않았거나 수락하지 않음 초대 요청, 메일에서 수락 주소가 틀림 오타, 조직 이름과 개인 아이디 혼동 브라우저에서 주소 복사 저장소가 없음 삭제되었거나 이름이 바뀜 저장소 주인에게 확인"
+ },
+ {
+  "lesson": "Repository not found 해결",
+  "title": "로그인은 두 곳에 따로 저장",
+  "url": "git-account/#two",
+  "keys": "github 깃허브 깃 오류 에러 계정 두 개 로그인 자격 증명 credential manager",
+  "text": "로그인은 두 곳에 따로 저장 VS Code 계정이 맞아도 오류가 나는 이유 VS Code 로그인 ejkim9090, 권한 있음 Git에 저장된 로그인 ejkim0909, 권한 없음 GitHub Repository not found 핵심 Clone할 때는 Git에 저장된 로그인이 먼저 쓰일 수 있음 VS Code 계정 확인 1 왼쪽 아래 프로필 누르기 2 로그인된 아이디 확인"
+ },
+ {
+  "lesson": "Repository not found 해결",
+  "title": "주소부터 확인하기",
+  "url": "git-account/#addr",
+  "keys": "github 깃허브 깃 오류 에러 브라우저 시크릿 404 주소",
+  "text": "1 주소부터 확인하기 브라우저에서 저장소 주소 열어 보기 여는 곳 결과 뜻 시크릿 창 열림 공개 저장소. 주소를 다시 복사해 Clone 시크릿 창 404 비공개이거나 없는 저장소. 로그인한 창에서 다시 확인 로그인한 창 열림 계정 문제. 2단계로 로그인한 창 404 주소가 틀렸거나, 초대받지 않았거나, 삭제됨"
+ },
+ {
+  "lesson": "Repository not found 해결",
+  "title": "Git에 저장된 계정 보기",
+  "url": "git-account/#list",
+  "keys": "github 깃허브 깃 오류 에러 터미널 list 확인 목록",
+  "text": "2 Git에 저장된 계정 보기 VS Code 위쪽 메뉴 Terminal, New Terminal git credential-manager github list 복사 예: 쓰려는 계정은 ejkim9090인데 ejkim0909만 저장된 상태"
+ },
+ {
+  "lesson": "Repository not found 해결",
+  "title": "쓸 계정 추가하기",
+  "url": "git-account/#login",
+  "keys": "github 깃허브 깃 오류 에러 login 로그인 추가 브라우저 인증",
+  "text": "3 쓸 계정 추가하기 기존 계정은 그대로 두고 하나 더 등록 git credential-manager github login --username 내아이디 복사 계정 두 개가 보이면 성공 1 로그인 명령 입력 후 브라우저에서 승인 2 목록을 다시 확인 주의 누르기 전에 브라우저가 어느 계정으로 로그인되어 있는지 확인"
+ },
+ {
+  "lesson": "Repository not found 해결",
+  "title": "조직마다 쓸 계정 정하기",
+  "url": "git-account/#config",
+  "keys": "github 깃허브 깃 오류 에러 config username 설정 조직 자동",
+  "text": "4 조직마다 쓸 계정 정하기 한 번 정하면 그 조직의 저장소에는 늘 같은 계정 사용 git config --global credential.https://github.com/조직이름.username 내아이디 복사 확인: 같은 명령을 아이디 없이 입력 git config --global credential.https://github.com/조직이름.username 복사 설정하고 확인한 화면 1 맨 끝에 아이디까지 입력 2 아이디가 나오면 설정 완료 자주 하는 실수 끝에 아이디를 빠뜨리면 설정이 아니라 보기. 아무것도 안 나오면 아직 설정 전"
+ },
+ {
+  "lesson": "Repository not found 해결",
+  "title": "다시 Clone하기",
+  "url": "git-account/#clone",
+  "keys": "github 깃허브 깃 오류 에러 클론 내려받기 clone 주소 아이디",
+  "text": "5 다시 Clone하기 조직 계정을 정했다면 평소 주소 그대로 git clone https://github.com/조직이름/저장소이름.git 복사 4단계를 건너뛰었다면: 주소에 아이디 넣기 git clone https://내아이디@github.com/조직이름/저장소이름.git 복사 이미 받은 폴더라면: 연결 주소만 바꾸기 git remote set-url origin https://내아이디@github.com/조직이름/저장소이름.git 복사"
+ },
+ {
+  "lesson": "Repository not found 해결",
+  "title": "명령어 한눈에 보기",
+  "url": "git-account/#all",
+  "keys": "github 깃허브 깃 오류 에러 명령어 모음 정리 표 요약 cheat sheet",
+  "text": "명령어 한눈에 보기 한글로 쓴 부분만 내 것으로 바꾸기 하려는 일 명령어 저장된 계정 보기 git credential-manager github list 계정 추가 git credential-manager github login --username 내아이디 계정 지우기 git credential-manager github logout 내아이디 조직에 계정 지정 git config --global credential.https://github.com/조직이름.username 내아이디 지정한 계정 모두 보기 git config --global --get-regexp credential 계정 지정 취소 git config --global --unset credential.https://github.com/조직이름.username 연결 주소 보기 git remote -v 연결 주소 바꾸기 git remote set-url origin 새주소 공용 PC 수업이 끝나면 계정 지우기. PC에 저장된 로그인만 지워지고 GitHub 계정은 그대로"
+ },
+ {
+  "lesson": "Repository not found 해결",
+  "title": "오류가 나면 확인할 순서",
+  "url": "git-account/#check",
+  "keys": "github 깃허브 깃 오류 에러 점검 체크 실습",
+  "text": "오류가 나면 확인할 순서 위에서부터 차례로 체크 브라우저에서 저장소 주소가 열리는지 확인 비공개 저장소라면 초대 수락 확인 Git에 저장된 계정 확인 쓸 계정 추가 조직에 계정 지정 후 다시 Clone"
  }
 ];
