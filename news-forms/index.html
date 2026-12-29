@@ -7,7 +7,7 @@
 </head><body>
 <header class="top"><div class="wrap"><strong><a href="../" style="color:inherit">전체 수업</a></strong>
 <input id="q" type="search" placeholder="검색: 리포트, 협찬, 싱크" aria-label="페이지 안 검색" autocomplete="off">
-<button id="big" aria-pressed="false">큰 글씨</button><a class="pdf" id="pdf" href="news-forms.pdf" download="15_뉴스의_형태와_언론사.pdf">PDF 받기</a>
+<button id="big" aria-pressed="false">큰 글씨</button><button class="pdf" id="save" type="button">PDF로 저장</button>
 <div id="hits" hidden></div></div></header>
 <main>
 <style>
@@ -353,12 +353,13 @@ try{await navigator.clipboard.writeText(t);$('ws').textContent='복사 완료. �
 let sure=false;$('cl').onclick=()=>{if(!sure){sure=true;$('cl').textContent='정말 지우기';setTimeout(()=>{sure=false;$('cl').textContent='새로 쓰기'},4000);return}sure=false;$('cl').textContent='새로 쓰기';$('wf').reset();save('news-work',null);cd()};
 if(self===top&&!/claude/.test(location.host)){$('pr').hidden=false;const tt=document.title;$('pr').onclick=()=>{document.title=(wi[0].value.trim()||'이름')+'_단신';document.body.classList.add('only');window.print()};addEventListener('afterprint',()=>{document.title=tt;document.body.classList.remove('only')})}
 // 인쇄용: 숨은 내용 모두 펼치기
-window.printAll=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);
+window.printAll=()=>{const ex0=ex;document.querySelectorAll('details').forEach(d=>d.open=true);
 $('stages').replaceChildren(...[0,1].flatMap(x=>F.map((_,i)=>{const c=st.cloneNode(true);ex=x;fill(c,i);if(x&&!i){const h=document.createElement('h2');h.textContent=T[1];h.style.cssText='padding:20px;break-before:page';const w=document.createElement('div');w.append(h,c);return w}return c})));
 document.querySelectorAll('#write .src').forEach(x=>x.hidden=false);
 $('nc').innerHTML=A4.map(a=>`<li><h3>${a[0]}</h3><p>${a[1]}</p><small>생각할 점: ${a[2]}</small></li>`).join('');
 $('s3').innerHTML=B3.map((b,i)=>`<li style="grid-template-columns:1fr;background:var(--soft);color:inherit;font-weight:400"><b>${$('sb').children[i].textContent}</b><span>${b.slice(0,3).map((x,k)=>`${k+1}단. ${x[1]}`).join('<br>')}</span><small>${b[3]}</small></li>`).join('');$('sm').textContent='';
 $('hl').querySelectorAll('p').forEach((p,i)=>p.textContent=`${HN[H[i][1]]}: ${H[i][2]}`);
-$('cuebox').innerHTML=C0.map((c,i)=>`<div class="keep" style="margin-bottom:12px"><h3>${c[0]} (${c[1]}초)</h3><p>${c[4]}</p><q>${c[5]}</q><q>${Q[i]}</q></div>`).join('')};
+$('cuebox').innerHTML=C0.map((c,i)=>`<div class="keep" style="margin-bottom:12px"><h3>${c[0]} (${c[1]}초)</h3><p>${c[4]}</p><q>${c[5]}</q><q>${Q[i]}</q></div>`).join('');ex=ex0};
 }
-</script></body></html>
+</script>
+<script src="print.js"></script></body></html>
