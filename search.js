@@ -2629,5 +2629,89 @@ const PAGES=[
   "url": "news-materials/#quiz",
   "keys": "퀴즈 복습",
   "text": "누르면 답이 보이는 확인 문제 기자가 버스 우회를 설명하는 동안 화면에 우회 안내판이 보인다면, 이 화면의 이름은? B-roll. 자료 화면이나 인서트라고도 부르는 보조 화면 \"쇼츠, 다큐멘터리, 세로\"는 각각 어떤 기준의 이름? 쇼츠는 플랫폼, 다큐멘터리는 장르, 세로는 화면비 얼굴 표정만 화면 가득 담고 싶을 때 쓸 샷 크기는? 클로즈업. 눈이나 손끝처럼 더 작은 부분은 익스트림 클로즈업 카메라는 제자리에 두고 고개만 좌우로 돌리는 움직임은? 팬. 위아래로 움직이면 틸트 전단지에 넣을 그림을 요청할 때 비율과 함께 꼭 말할 것은? 제목과 정보가 들어갈 여백의 위치. 글자는 그림을 만든 뒤 편집 도구로 넣는 편이 안전 화재 현장 사진이 없어 AI로 만들었다. 기사 대표 사진으로 써도 될까? 실제 현장처럼 보이게 쓰면 안 됨. 지도나 삽화로 바꾸고 \"AI 생성\" 표시 이어서 보기: 좋은 이미지 프롬프트 , 뉴스의 형태와 언론사"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "PR은 합쳐 달라는 부탁",
+  "url": "github-pr/#what",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 pull request 풀 리퀘스트 뜻 흐름 브랜치 머지",
+  "text": "PR은 합쳐 달라는 부탁 \"이렇게 고쳤으니 보고 합쳐 주세요\"라고 팀에 보내는 요청 이슈 고칠 점 브랜치 내 작업본 커밋 고치고 저장 PR 합치기 부탁 리뷰 팀이 확인 머지 원본에 반영 신문사에 비유하면 GitHub 신문사 하는 일 main 내보낼 원고 모두가 믿고 보는 최신본 브랜치 따로 떼어 둔 초고 원본을 건드리지 않고 고치기 PR 데스크에 원고 올리기 바뀐 곳을 보여 주며 확인 부탁 리뷰 데스크 확인 승인하거나 고칠 점 말하기 머지 출고 확인이 끝난 내용을 원본에 합치기"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "상황: 제목의 물결표 지우기",
+  "url": "github-pr/#story",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 시나리오 이슈 8번 역할 작성자 검토자",
+  "text": "상황: 제목의 물결표 지우기 라벨 수업에서 쓴 이슈 #8을 실제로 해결하기 맡은 사람 하는 일 작성자(기자) 1~3단계. 고치고 PR 올리기 검토자(데스크) 4~5단계. 바뀐 곳 확인하고 의견 남기기 함께 6~7단계. 합치고 이슈가 닫혔는지 확인 앞 수업 GitHub 라벨로 할 일 정리"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "기사 고치기",
+  "url": "github-pr/#edit",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 수정 연필 편집 edit commit",
+  "text": "1 기사 고치기 article.md를 열고 연필 모양 누르기 오른쪽 위 연필 버튼 고치기 1 제목 끝의 물결표 지우기 2 Commit changes 누르기"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "새 브랜치에 저장하기",
+  "url": "github-pr/#branch",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 branch 브랜치 create a new branch propose",
+  "text": "2 새 브랜치에 저장하기 가장 중요한 갈림길. main에 바로 저장하지 않기 저장 창 1 무엇을 했는지 한 줄 2 아래쪽 Create a new branch 선택 3 브랜치 이름. 영어로 짧게 4 Propose changes 누르기"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "PR 올리기",
+  "url": "github-pr/#open",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 open pull request create closes 이슈 연결 설명",
+  "text": "3 PR 올리기 Propose changes를 누르면 바로 이어지는 화면 PR 작성 화면 1 방향 확인: fix-title에서 main으로 2 제목: 무엇을 고쳤는지 3 설명에 Closes #8. 합치면 이슈 8번이 자동으로 닫힘 4 Create pull request 누르기 Closes 뒤 숫자 내가 해결한 이슈 번호로 바꾸기"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "바뀐 곳 확인하기",
+  "url": "github-pr/#files",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 files changed 비교 diff 빨간 초록",
+  "text": "4 바뀐 곳 확인하기 검토자가 가장 먼저 볼 곳 빨간 줄은 고치기 전, 초록 줄은 고친 후 1 Files changed 탭 2 앞뒤 비교. 물결표만 사라짐 3 다 봤으면 Submit review"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "의견 남기기",
+  "url": "github-pr/#review",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 review approve comment request changes 승인 리뷰",
+  "text": "5 의견 남기기 셋 중 하나를 고르고 Submit review 내 PR이라 Approve가 회색인 화면 버튼 뜻 Comment 질문이나 의견 Approve 좋음, 합쳐도 됨 Request changes 고친 뒤 다시 확인 회색인 이유 내가 올린 PR은 내가 승인할 수 없음. 짝에게 부탁 이렇게 써 보기 아쉬운 의견 도움 되는 의견 이상해요 제목 끝의 물결표는 기사에 어울리지 않아 보임 다시 하세요 출처를 기관 이름으로 바꾸면 더 믿을 수 있음 좋아요 제목이 짧아져 읽기 쉬움. 합쳐도 좋음"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "합치기",
+  "url": "github-pr/#merge",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 merge 머지 confirm 병합",
+  "text": "6 합치기 Conversation 탭 아래쪽. 누른 뒤 Confirm merge를 한 번 더 초록색이면 합칠 준비 완료"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "결과 확인하기",
+  "url": "github-pr/#done",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 merged 보라색 이슈 닫힘 done delete branch revert 되돌리기",
+  "text": "7 결과 확인하기 PR은 보라색 Merged, 이슈는 Done 합쳐진 PR 1 Merged로 바뀐 상태 2 Revert: 되돌리는 PR 만들기 3 Delete branch: 다 쓴 브랜치 정리 자동으로 닫힌 이슈 #8 1 Done으로 바뀐 상태 2 PR #14 덕분에 닫혔다는 기록"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "퀴즈: 무엇을 말할까",
+  "url": "github-pr/#quiz",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 문제 정답 용어 연습",
+  "text": "퀴즈: 무엇을 말할까 설명을 읽고 알맞은 말 고르기 기사에서 고칠 점을 적어 둔 쪽지 정답: 이슈 원본을 건드리지 않으려고 만든 내 작업본 정답: 브랜치 고친 내용을 한 줄 설명과 함께 저장 정답: 커밋 고친 것을 원본에 합쳐 달라는 부탁 정답: PR 팀원이 바뀐 곳을 보고 의견을 남기는 일 정답: 리뷰 확인이 끝난 내용을 원본에 반영 정답: 머지 채점하기 다시 풀기"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "막힐 때",
+  "url": "github-pr/#know",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 문제 해결 충돌 conflict 권한 안 됨 faq",
+  "text": "막힐 때 자주 만나는 상황 이런 화면 이렇게 연필을 누르니 Fork하라고 나옴 쓰기 권한 없음. 저장소 주인에게 초대 요청 Approve가 회색 내가 올린 PR. 다른 팀원이 승인 conflict가 나옴 같은 줄을 둘이 고침. 함께 보고 한쪽으로 정하기 합쳤는데 이슈가 안 닫힘 설명에 Closes #번호가 빠짐. 이슈에서 Close issue 누르기 잘못 합침 합쳐진 PR의 Revert"
+ },
+ {
+  "lesson": "GitHub PR로 함께 고치기",
+  "title": "실습: 둘이서 PR 주고받기",
+  "url": "github-pr/#do",
+  "keys": "github 깃허브 pr 풀리퀘스트 협업 과제 짝 실습 체크 초대 collaborator",
+  "text": "실습: 둘이서 PR 주고받기 2인 1조. 한 사람의 저장소에서 역할을 바꿔 두 번 준비 저장소에 article.md로 기사 초안 만들기 Settings, Collaborators에서 짝 초대 초대받은 사람은 메일에서 수락 진행 고칠 점을 이슈로 쓰기 작성자: 새 브랜치에서 고치고 PR 올리기 작성자: 설명에 Closes #이슈번호 넣기 검토자: Files changed를 보고 의견과 함께 Approve 합친 뒤 이슈가 닫혔는지 확인 역할을 바꿔 한 번 더 완성 예시 github-practice의 PR #14"
  }
 ];
