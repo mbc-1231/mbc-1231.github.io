@@ -1736,5 +1736,75 @@ const PAGES=[
   "url": "news-forms/#plan",
   "keys": "발표 기획서 프로젝트",
   "text": "내 뉴스 채널 한 줄 기획 오늘 쓴 뉴스를 어떤 채널에서 이어 갈지 정하는 마무리 누구에게 무슨 소식을 어떤 형식으로 어디에서 \"○○에게 ○○ 소식을 단신 형식으로 전하는 유튜브 채널\""
+ },
+ {
+  "lesson": "GitHub 저장소 분류: Topics",
+  "title": "Topics가 필요한 순간",
+  "url": "github-topics/#why",
+  "keys": "github 깃허브 토픽 저장소 정리 분류 목록 많다",
+  "text": "Topics가 필요한 순간 저장소가 많아지면 이름만으로 찾기 어려움 수업 실습과 팀 프로젝트가 섞인 저장소 20개"
+ },
+ {
+  "lesson": "GitHub 저장소 분류: Topics",
+  "title": "Topics와 Labels의 차이",
+  "url": "github-topics/#diff",
+  "keys": "github 깃허브 토픽 라벨 이슈 비교 label issue pr",
+  "text": "Topics와 Labels의 차이 붙이는 곳이 다른 두 가지 이름표 저장소 Topics 저장소 안의 이슈, PR Labels Topics Labels 붙이는 곳 저장소 전체 이슈, PR 하나하나 쓰임 저장소 분류와 검색 할 일의 종류 표시 예 class, p1-election bug, documentation"
+ },
+ {
+  "lesson": "GitHub 저장소 분류: Topics",
+  "title": "분류 기준 먼저 정하기",
+  "url": "github-topics/#plan",
+  "keys": "github 깃허브 토픽 분류표 기준 계획 묶기",
+  "text": "1 분류 기준 먼저 정하기 누르기 전에 저장소를 용도별로 묶기 class 수업 실습 python_study Python 실습 sql_study SQL 실습 javascript_study JavaScript 실습 ai-datajournalism-labs 시각화, 크롤링, 파인튜닝, 자동화 p1-election 프로젝트 1 개표방송 election-onair 설계 문서 nec-server 선관위 서버 station-onair 방송국 서버 요령 같은 묶음에는 철자까지 똑같은 Topic 하나"
+ },
+ {
+  "lesson": "GitHub 저장소 분류: Topics",
+  "title": "About 옆 톱니바퀴 누르기",
+  "url": "github-topics/#gear",
+  "keys": "github 깃허브 토픽 설정 버튼 위치 about 어바웃",
+  "text": "2 About 옆 톱니바퀴 누르기 저장소 첫 화면의 오른쪽 위 About 오른쪽 끝의 톱니바퀴 안 보일 때 저장소 관리자 권한과 로그인 상태 확인"
+ },
+ {
+  "lesson": "GitHub 저장소 분류: Topics",
+  "title": "Topics 칸 찾기",
+  "url": "github-topics/#box",
+  "keys": "github 깃허브 토픽 입력 창 edit repository details",
+  "text": "3 Topics 칸 찾기 열린 창의 세 번째 칸. Description은 한 줄 소개, Website는 사이트 주소 Topics 칸"
+ },
+ {
+  "lesson": "GitHub 저장소 분류: Topics",
+  "title": "Topic 이름 넣기",
+  "url": "github-topics/#type",
+  "keys": "github 깃허브 토픽 자동완성 선택 enter 입력",
+  "text": "4 Topic 이름 넣기 목록에 있는 이름은 고르기, 없는 이름은 Enter 목록에 있는 이름: class 1 입력하면 뒤에 다른 글자가 자동으로 붙음 2 목록에서 정확한 이름 클릭 새로 만드는 이름: p1-election 1 이름 입력 2 안내가 보이면 Enter 주의 자동으로 붙은 파란 글자를 그대로 두고 Enter를 누르면 다른 Topic이 들어갈 수 있음"
+ },
+ {
+  "lesson": "GitHub 저장소 분류: Topics",
+  "title": "Save changes 누르기",
+  "url": "github-topics/#save",
+  "keys": "github 깃허브 토픽 저장 확인 완료",
+  "text": "5 Save changes 누르기 알약 모양으로 바뀐 이름 확인 후 저장 1 이름 확인, 2 저장 About 아래에 나타난 Topic 지우기 같은 창에서 이름 옆 X, 다시 Save changes"
+ },
+ {
+  "lesson": "GitHub 저장소 분류: Topics",
+  "title": "Topic으로 모아 보기",
+  "url": "github-topics/#find",
+  "keys": "github 깃허브 토픽 검색 필터 topic:",
+  "text": "6 Topic으로 모아 보기 조직의 Repositories 검색창에 topic:이름 입력. 콜론 뒤는 붙여 쓰기 topic:class, 수업 실습 4개 topic:p1-election, 개표방송 3개 개인 계정 GitHub 맨 위 검색창에 user:내아이디 topic:이름 입력"
+ },
+ {
+  "lesson": "GitHub 저장소 분류: Topics",
+  "title": "이름 짓는 규칙",
+  "url": "github-topics/#rule",
+  "keys": "github 깃허브 토픽 소문자 하이픈 한글 글자 수 개수",
+  "text": "이름 짓는 규칙 규칙은 짧고 단순 규칙 좋은 예 안 되는 예 영어 소문자 class Class, 수업 띄어쓰기 대신 하이픈(-) p1-election p1 election, p1_election 한 이름에 50자까지 data-journalism 긴 문장 저장소 하나에 20개까지 꼭 필요한 2~3개 21개 이상 주의 비공개 저장소여도 Topic 이름은 공개. 개인정보나 비밀 프로젝트 이름은 넣지 않기"
+ },
+ {
+  "lesson": "GitHub 저장소 분류: Topics",
+  "title": "실습: 내 저장소 분류하기",
+  "url": "github-topics/#do",
+  "keys": "github 깃허브 토픽 연습 과제 체크",
+  "text": "실습: 내 저장소 분류하기 내 저장소 2개로 연습 내 저장소를 용도별로 나눈 분류표 작성 저장소 2개에 같은 Topic 넣기 About 아래에 Topic이 보이는지 확인 GitHub 검색창에서 user:내아이디 topic:이름 검색 결과 화면 캡처 후 제출"
  }
 ];
