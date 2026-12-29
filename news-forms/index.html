@@ -209,13 +209,14 @@
 <details><summary>리포트에서 주민의 실제 음성이 나오는 부분의 이름은?</summary><p>싱크. 사운드바이트라고도 하는 부분</p></details>
 <details><summary>"유료 광고 포함" 표시가 있는 영상은 믿으면 안 될까?</summary><p>무조건 불신할 필요는 없음. 돈을 낸 쪽이 있다는 사실을 알고 다른 자료와 함께 판단</p></details></div></section>
 
-<style>.st{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:26px}.st li{background:var(--soft);padding:16px}.st b{display:block;color:var(--blue)}
+<style>.sub{margin-top:34px;border-top:2px solid var(--ink);padding-top:22px}.sb{list-style:none;counter-reset:a;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:14px}.sb li{background:var(--soft);padding:16px;counter-increment:a}.sb b{display:block}.sb b::before{content:counter(a) ". "}.acc{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}.acc div{padding:16px 18px;background:#f4e4e1}.acc div+div{background:var(--blue);color:#fff}.acc div+div small{color:#d3dfe4}.acc span{display:block;font-size:.92em}.tip{padding-left:1.2em;margin-top:16px}.tip li{margin-bottom:6px}.nx{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nx div{background:#fff;padding:14px 16px}.nx b{display:block}@media (max-width:860px){.sb{grid-template-columns:1fr}.nx{grid-template-columns:1fr 1fr}}@media (max-width:480px){.nx,.acc{grid-template-columns:1fr}}
+.st{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:26px}.st li{background:var(--soft);padding:16px}.st b{display:block;color:var(--blue)}
 .mk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:start}.mk label{display:block;font-weight:700;margin-bottom:14px}.mk input:not([type=checkbox]),.mk select,.mk textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid #aeb8bf;border-radius:8px;background:#fff;font-weight:400;font-size:max(16px,1em)}.mk textarea{min-height:78px}.mk small{font-weight:400}
 .mk .ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin-bottom:8px;min-height:32px}.ck input{width:22px;height:22px;flex:none;accent-color:#234b63;margin-top:2px}
 #card{background:#f7f5ef;border-top:6px double var(--ink);padding:24px 26px;overflow-wrap:anywhere}#card h3{font-size:1.5em;margin:4px 0 12px}#card p+p{margin-top:8px}#card dl{border-top:1px solid #8f9ba3;margin-top:16px;padding-top:12px;font-size:.92em;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}#card dt{font-weight:700}
 @media (max-width:860px){.mk{grid-template-columns:1fr}.st{grid-template-columns:1fr}}
 @media print{body.only main>*,body.only footer{display:none!important}body.only main>#work{display:block!important;border:0}body.only #work .wrap>*{display:none}body.only #work .mk{display:block}body.only .mk>form{display:none}}</style>
-<section id="work" data-s="1시간 실습: 뉴스 한 편 완성하고 제출" data-k="결과물 제출 단신 대본 개인 실습 과제 복사 저장"><div class="wrap">
+<section id="work" data-s="1시간 실습: 뉴스 한 편 완성하고 제출" data-k="카카오톡 카톡 구글 드라이브 공유 링크 권한 결과물 제출 단신 대본 개인 실습 과제 복사 저장"><div class="wrap">
 <h2>1시간 실습: 뉴스 한 편 완성</h2><p class="lead">오늘의 결과물은 40초 안에 읽을 수 있는 단신 한 편. 개인별 제출. 이 대본이 다음 영상 실습의 재료</p>
 <ol class="st"><li><b>10분</b>소식 고르기</li><li><b>20분</b>3단 대본 쓰기</li><li><b>10분</b>짝과 바꿔 점검</li><li><b>10분</b>고쳐서 제출</li><li><b>10분</b>앵커처럼 읽어 발표</li></ol>
 <div class="mk"><form id="wf" autocomplete="off">
@@ -229,8 +230,13 @@
 <label>AI 사용<select id="w7"><option>사용 안 함</option><option>초안 작성에 사용, 사실은 직접 확인</option><option>문장 다듬기에 사용, 사실은 직접 확인</option><option>이미지 제작에 사용</option></select></label>
 <label class="ck"><input type="checkbox" id="k0">출처에 없는 내용을 넣지 않음</label><label class="ck"><input type="checkbox" id="k1">이름, 숫자, 날짜를 원문과 대조</label><label class="ck"><input type="checkbox" id="k2">추정과 확인된 사실을 구분</label><label class="ck"><input type="checkbox" id="k3">소리 내어 읽어 보고 40초 이내 확인</label></form>
 <div><div id="card"></div><div class="row noprint" style="margin-top:12px"><button class="btn main" id="cp">결과물 복사</button><button class="btn" id="pr" hidden>PDF로 저장</button><button class="btn" id="cl">새로 쓰기</button></div><p class="noprint" id="ws" aria-live="polite" style="margin-top:10px"></p>
-<p class="note noprint" style="margin-top:10px">입력한 내용은 이 기기에만 저장되며 자동으로 제출되지 않음. 복사하거나 저장한 파일을 강사가 안내한 곳에 제출. 함께 쓰는 컴퓨터라면 제출 후 "새로 쓰기"로 지우기</p>
-<div class="act noprint"><h3>일찍 끝났다면</h3><ul><li>같은 내용을 속보 한 문장으로 줄이기</li><li>세로형 영상의 첫 3초 자막 쓰기</li><li>대본에 어울리는 대표 이미지를 AI로 만들고 "AI 생성" 표시하기</li></ul></div></div></div></div></section>
+<p class="note noprint" style="margin-top:10px">입력한 내용은 이 기기에만 저장되며 자동으로 제출되지 않음. 아래 순서대로 카카오톡에 링크 제출. 함께 쓰는 컴퓨터라면 제출 후 "새로 쓰기"로 지우기</p>
+<div class="act noprint"><h3>일찍 끝났다면</h3><ul><li>같은 내용을 속보 한 문장으로 줄이기</li><li>세로형 영상의 첫 3초 자막 쓰기</li><li>대본에 어울리는 대표 이미지를 AI로 만들고 "AI 생성" 표시하기</li></ul></div></div></div><div class="sub keep" id="submit"><h3>제출 방법: 카카오톡으로 링크 보내기</h3>
+<ol class="sb"><li><b>PDF 저장</b>"PDF로 저장" 누르기. 파일 이름은 이름_단신</li><li><b>드라이브에 올리기</b><a href="https://drive.google.com" target="_blank" rel="noopener">구글 드라이브</a>에서 새로 만들기, 파일 업로드</li><li><b>공유 열기</b>파일의 공유 메뉴에서 일반 액세스를 "링크가 있는 모든 사용자", 역할을 "뷰어"로 변경</li><li><b>링크 복사</b>공유 창의 "링크 복사" 누르기</li><li><b>카카오톡 전송</b>수업 단체방에 이름과 링크 함께 보내기</li></ol>
+<div class="acc"><div><small>일반 액세스</small><p><s>제한됨</s> <span>강사도 열 수 없음</span></p></div><div><small>일반 액세스</small><p><b>링크가 있는 모든 사용자, 뷰어</b> <span>누르면 바로 열림</span></p></div></div>
+<ul class="tip"><li><b>보내기 전 확인:</b> 로그인하지 않은 시크릿 창에서 링크 열어 보기</li><li><b>저장이 안 될 때:</b> 카카오톡 안에서 연 화면이라면 크롬 같은 브라우저로 다시 열기. 그래도 안 되면 "결과물 복사" 후 구글 문서에 붙여 넣고 같은 방법으로 공유</li><li><b>주의:</b> 링크를 아는 사람은 누구나 볼 수 있으므로 전화번호, 주소 같은 개인정보 제외</li></ul></div>
+<div class="act keep"><h3>다음 시간 예고: 같은 뉴스, 다른 형식</h3><p style="margin:6px 0 14px">오늘 쓴 단신을 네 가지 형식으로 바꿔 쓰기. 오늘 대본은 꼭 보관</p><div class="nx"><div><b>짧은 요약형</b>어려운 말을 쉽게, 빠르게<br><small>참고: 14F</small></div><div><b>호기심 이야기형</b>"왜 그럴까?"로 시작<br><small>참고: 크랩</small></div><div><b>1인 해설형</b>숫자와 배경을 비유로 설명<br><small>참고: 슈카월드</small></div><div><b>전문가 문답형</b>좋은 질문으로 답 끌어내기<br><small>참고: 지식인사이드</small></div></div><p class="note" style="margin-top:12px">형식만 참고. 채널의 로고, 진행자의 얼굴과 목소리, 고유한 말투는 따라 하지 않기</p></div>
+</div></section>
 
 <section id="plan" data-s="내 뉴스 채널 한 줄 기획" data-k="발표 기획서 프로젝트"><div class="wrap keep"><h2>내 뉴스 채널 한 줄 기획</h2><p class="lead">오늘 쓴 뉴스를 어떤 채널에서 이어 갈지 정하는 마무리</p>
 <div class="plan"><label>누구에게<input id="p0" placeholder="예: 혼자 사는 청년"></label><label>무슨 소식을<input id="p1" placeholder="예: 우리 동네 물가"></label>
@@ -343,9 +349,9 @@ const d=document.createElement('dl');[['소식',v[1]],['출처',v[6]||'아직 �
 const miss=[[0,'이름'],[2,'제목'],[3,'1단'],[4,'2단'],[5,'3단'],[6,'출처']].filter(([i])=>!v[i]).map(x=>x[1]);$('ws').textContent=miss.length?'남은 칸: '+miss.join(', '):kk.every(k=>k.checked)?'제출 준비 완료':'내용 완성. 점검 네 가지 확인 필요'};
 $('wf').oninput=()=>{save('news-work',[...wi.map(e=>e.value),...kk.map(k=>k.checked)]);cd()};$('wf').onsubmit=e=>e.preventDefault();cd();
 $('cp').onclick=async()=>{const{v,sec}=lines(),t=`[뉴스 실습] ${v[0]}\n제목: ${v[2]}\n\n1단. ${v[3]}\n2단. ${v[4]}\n3단. ${v[5]}\n\n소식: ${v[1]}\n출처: ${v[6]}\nAI 사용: ${v[7]}\n읽는 시간: 약 ${sec}초\n점검: 4개 중 ${kk.filter(k=>k.checked).length}개`;
-try{await navigator.clipboard.writeText(t);$('ws').textContent='복사 완료. 제출할 곳에 붙여넣기'}catch{$('ws').textContent='복사가 막힌 환경. 완성된 결과물을 직접 선택해 복사'}};
+try{await navigator.clipboard.writeText(t);$('ws').textContent='복사 완료. 구글 문서나 메모장에 붙여넣기'}catch{$('ws').textContent='복사가 막힌 환경. 완성된 결과물을 직접 선택해 복사'}};
 let sure=false;$('cl').onclick=()=>{if(!sure){sure=true;$('cl').textContent='정말 지우기';setTimeout(()=>{sure=false;$('cl').textContent='새로 쓰기'},4000);return}sure=false;$('cl').textContent='새로 쓰기';$('wf').reset();save('news-work',null);cd()};
-if(self===top&&!/claude/.test(location.host)){$('pr').hidden=false;$('pr').onclick=()=>{document.body.classList.add('only');window.print()};addEventListener('afterprint',()=>document.body.classList.remove('only'))}
+if(self===top&&!/claude/.test(location.host)){$('pr').hidden=false;const tt=document.title;$('pr').onclick=()=>{document.title=(wi[0].value.trim()||'이름')+'_단신';document.body.classList.add('only');window.print()};addEventListener('afterprint',()=>{document.title=tt;document.body.classList.remove('only')})}
 // 인쇄용: 숨은 내용 모두 펼치기
 window.printAll=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);
 $('stages').replaceChildren(...[0,1].flatMap(x=>F.map((_,i)=>{const c=st.cloneNode(true);ex=x;fill(c,i);if(x&&!i){const h=document.createElement('h2');h.textContent=T[1];h.style.cssText='padding:20px;break-before:page';const w=document.createElement('div');w.append(h,c);return w}return c})));
