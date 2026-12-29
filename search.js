@@ -2489,5 +2489,82 @@ const PAGES=[
   "url": "git-account/#check",
   "keys": "github 깃허브 깃 오류 에러 점검 체크 실습",
   "text": "오류가 나면 확인할 순서 위에서부터 차례로 체크 브라우저에서 저장소 주소가 열리는지 확인 비공개 저장소라면 초대 수락 확인 Git에 저장된 계정 확인 쓸 계정 추가 조직에 계정 지정 후 다시 Clone"
+ },
+ {
+  "lesson": "GitHub 라벨로 할 일 정리",
+  "title": "이슈와 라벨",
+  "url": "github-labels/#what",
+  "keys": "github 깃허브 라벨 레이블 이슈 label issue 라벨 뜻 할 일 스티커",
+  "text": "이슈와 라벨 이슈는 할 일 쪽지 한 장, 라벨은 쪽지에 붙이는 색깔 스티커 할 일 목록의 일부. 열어 보지 않아도 종류가 보임"
+ },
+ {
+  "lesson": "GitHub 라벨로 할 일 정리",
+  "title": "기본 라벨 10개",
+  "url": "github-labels/#ten",
+  "keys": "github 깃허브 라벨 레이블 이슈 bug documentation enhancement question 뜻 종류",
+  "text": "기본 라벨 10개 새 저장소에 처음부터 들어 있는 라벨. 자주 쓰는 것은 위의 네 개 라벨 뜻 기사 만들 때의 예 bug 틀리거나 고장 난 것 숫자나 출처가 틀림 documentation 설명 문서 README 보완 enhancement 새로 더할 것 차트, 지도 추가 question 더 알아볼 것 수치의 기준 시각 확인 good first issue 처음 하기 쉬운 일 맞춤법 고치기 help wanted 도움이 필요한 일 인터뷰할 사람 찾기 accessibility 누구나 볼 수 있게 할 것 색약 독자도 읽는 차트 duplicate 이미 있는 내용 같은 이슈가 또 올라옴 invalid 맞지 않는 내용 기사와 무관한 글 wontfix 하지 않기로 한 것 이번에는 번역 안 함"
+ },
+ {
+  "lesson": "GitHub 라벨로 할 일 정리",
+  "title": "상황: 기사 내보내기 전 점검",
+  "url": "github-labels/#story",
+  "keys": "github 깃허브 라벨 레이블 이슈 시나리오 미세먼지 기사 github-practice 예시",
+  "text": "상황: 기사 내보내기 전 점검 우리 팀이 쓴 기사 초안. 이대로 내보내도 될까 연습용 기사 초안. 실제 보도 아님 1 제목 끝의 물결표 2 숫자가 없는 \"나쁨\" 3 출처가 \"집\" 생각하기 이 밖에 더 넣거나 고칠 것 한 가지 찾기"
+ },
+ {
+  "lesson": "GitHub 라벨로 할 일 정리",
+  "title": "이슈 쓰기",
+  "url": "github-labels/#new",
+  "keys": "github 깃허브 라벨 레이블 이슈 new issue 작성 만들기 create",
+  "text": "1 이슈 쓰기 저장소의 Issues 탭, 초록색 New issue 버튼 새 이슈 작성 화면 1 제목: 무엇이 문제인지 한 줄 2 설명: 어디를 어떻게 바꿀지 3 Create 누르기"
+ },
+ {
+  "lesson": "GitHub 라벨로 할 일 정리",
+  "title": "라벨 붙이기",
+  "url": "github-labels/#add",
+  "keys": "github 깃허브 라벨 레이블 이슈 labels 톱니바퀴 선택 붙이는 방법",
+  "text": "2 라벨 붙이기 이슈 화면 오른쪽의 Labels 라벨 고르기 1 Labels 옆 톱니바퀴 누르기 2 맞는 라벨 체크. 여러 개도 가능 저장 저장 버튼 없음. 창 바깥의 빈 곳을 누르면 적용"
+ },
+ {
+  "lesson": "GitHub 라벨로 할 일 정리",
+  "title": "붙은 라벨 확인하기",
+  "url": "github-labels/#see",
+  "keys": "github 깃허브 라벨 레이블 이슈 기록 흔적 누가 언제 삭제 떼기",
+  "text": "3 붙은 라벨 확인하기 라벨을 붙인 사람과 시각이 함께 남음 라벨을 붙인 뒤의 화면 1 오른쪽에 나타난 라벨 2 누가 언제 붙였는지 남는 기록 알아두기 라벨을 떼도 붙인 기록과 뗀 기록은 그대로"
+ },
+ {
+  "lesson": "GitHub 라벨로 할 일 정리",
+  "title": "라벨로 모아 보기",
+  "url": "github-labels/#find",
+  "keys": "github 깃허브 라벨 레이블 이슈 검색 필터 label: 찾기",
+  "text": "4 라벨로 모아 보기 Issues 검색창에 label:bug 추가. 띄어쓰기가 있는 라벨은 label:\"help wanted\" 고쳐야 할 것만 모은 화면"
+ },
+ {
+  "lesson": "GitHub 라벨로 할 일 정리",
+  "title": "퀴즈: 어떤 라벨을 붙일까",
+  "url": "github-labels/#quiz",
+  "keys": "github 깃허브 라벨 레이블 이슈 문제 정답 연습 맞히기",
+  "text": "퀴즈: 어떤 라벨을 붙일까 이슈 제목만 보고 라벨 고르기. 라벨 10개를 한 번씩 사용 기사 출처가 '집'으로 잘못 적힘 bug 틀린 내용 미세먼지 '나쁨'의 실제 수치와 측정 시각은? question 확인할 정보 README에 파일 설명 추가 documentation 설명 문서 기사에 미세먼지 농도 차트 추가 enhancement 새로 더하는 것 제목 끝 물결표(~) 지우기 good first issue 처음 하기 쉬운 일 전문가 의견을 구해 줄 사람 찾기 help wanted 함께할 사람 필요 차트 등급을 색과 글자로 함께 표시 accessibility 누구나 읽을 수 있게 기사 출처 고치기 duplicate 첫 번째와 같은 내용 오늘 점심 메뉴 정하기 invalid 기사와 무관 기사를 10개 언어로 번역하기 wontfix 이번에는 안 하기로 결정 채점하기 다시 풀기 참고 정답이 하나가 아닐 수도 있음. 팀에서 이유를 말해 보고 정하기"
+ },
+ {
+  "lesson": "GitHub 라벨로 할 일 정리",
+  "title": "우리 팀 라벨 만들기",
+  "url": "github-labels/#team",
+  "keys": "github 깃허브 라벨 레이블 이슈 new label 한글 라벨 팀 프로젝트 색",
+  "text": "우리 팀 라벨 만들기 Labels 화면의 New label. 한글 이름도 가능 Issues 왼쪽 메뉴의 Labels 팀 프로젝트 예시 라벨 맡는 일 데이터수집 자료 찾기, 크롤링 기사작성 초안, 제목, 교열 시각화 차트, 지도 확인필요 수치와 출처 점검"
+ },
+ {
+  "lesson": "GitHub 라벨로 할 일 정리",
+  "title": "자주 묻는 것",
+  "url": "github-labels/#know",
+  "keys": "github 깃허브 라벨 레이블 이슈 권한 클론 topics 차이 안 보임",
+  "text": "자주 묻는 것 막힐 때 먼저 볼 곳 궁금한 점 답 라벨 톱니바퀴가 안 보임 권한 부족. 저장소 주인에게 Triage 이상 권한 요청. 내 저장소에서는 바로 가능 클론하면 라벨도 따라올까 코드와 커밋만 따라옴. 이슈, PR, 라벨은 GitHub 사이트에만 있음 Topics와 무엇이 다를까 Topics는 저장소 전체에, 라벨은 이슈와 PR 하나하나에. Topics 자료 PR에도 붙일 수 있을까 같은 방법으로 가능"
+ },
+ {
+  "lesson": "GitHub 라벨로 할 일 정리",
+  "title": "실습: 내 저장소에서 해 보기",
+  "url": "github-labels/#do",
+  "keys": "github 깃허브 라벨 레이블 이슈 과제 체크 연습",
+  "text": "실습: 내 저장소에서 해 보기 위 기사 초안을 내 저장소의 article.md로 만들어 연습 기사에서 고칠 점 3개 찾기 고칠 점마다 이슈 하나씩 쓰기 이슈마다 라벨 붙이기 label: 검색으로 한 종류만 모아 보기 하나를 고친 뒤 Close issue로 닫기 완성 예시 github-practice의 이슈 10개"
  }
 ];
