@@ -8,7 +8,7 @@
 <strong><a href="../" style="color:inherit">전체 수업</a></strong>
 <input id="q" type="search" placeholder="검색: 출석, 점심, 노션" aria-label="페이지 안 검색" autocomplete="off">
 <button id="big" aria-pressed="false">큰 글씨</button>
-<a class="pdf" href="ot.pdf" download="01_오리엔테이션.pdf">PDF 받기</a>
+<button class="pdf" id="save" type="button">PDF로 저장</button>
 <div id="hits" hidden></div>
 </div></header>
 
@@ -228,4 +228,5 @@ document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{const i=b.querySele
 $('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 }
 </script>
+<script src="../print.js"></script>
 </body></html>
