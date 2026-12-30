@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>압축 파일 풀기</title>
+<meta name="claude:search" content="비전공자를 위한 압축 파일 수업 페이지. 윈도우 11 기본 기능으로 압축 풀기와 압축하기, 자주 하는 실수, 7-Zip 사용법을 실제 화면으로 안내.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../coding.css">
+</head><body>
+<header class="top"><div class="wrap"><strong><a href="../" style="color:inherit">전체 수업</a></strong>
+<input id="q" type="search" placeholder="검색: 압축 풀기, zip, 7-Zip" aria-label="페이지 안 검색" autocomplete="off">
+<button id="big" aria-pressed="false">큰 글씨</button><button class="pdf" id="save" type="button">PDF로 저장</button>
+<div id="hits" hidden></div></div></header>
+<main>
+<style>
+.hero{padding-block:40px 26px}.hero p{margin-top:12px;font-size:1.08em;color:var(--sub)}
+.f{display:block;font-weight:700;margin-bottom:12px}.f input,.f select,.f textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid #aeb8bf;border-radius:8px;background:#fff;font-weight:400;font-size:max(16px,1em)}.f textarea{min-height:5.2em;field-sizing:content;resize:vertical;line-height:1.6}
+.out{background:var(--ink);color:#fff;padding:20px 22px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.75;font-size:.95em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.t3>div{background:var(--c);color:var(--t,#1c2733);padding:20px 22px;break-inside:avoid}
+.rows{border-top:2px solid var(--ink)}.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.play{background:var(--blue);color:#fff;padding:26px;text-align:center}.play .word{font-size:1.4em;font-weight:700;margin:6px 0 16px;line-height:1.5}.play .row{justify-content:center}.play .btn{color:#1c2733}.play .say{min-height:4.2em;margin-top:14px}
+.warn{break-inside:avoid;background:var(--sand);padding:20px 22px;margin-top:22px}.warn ul,.warn ol{padding-left:1.3em;margin-top:6px}
+details{border-bottom:1px solid var(--line)}summary{padding:14px 0;font-weight:700;cursor:pointer}details p{padding-bottom:14px}
+@media (max-width:820px){.two,.t3,.rows>div{grid-template-columns:1fr}.rows>div{gap:4px}}
+@media print{.t3{grid-template-columns:repeat(3,1fr)}.rows>div{grid-template-columns:1fr 1.6fr}}
+</style><style>figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}figcaption{font-size:.9em;color:var(--sub);margin-top:6px}
+.how{list-style:none;display:grid;gap:4px}.how li{display:grid;grid-template-columns:54px 1fr;gap:16px;background:var(--soft);padding:18px 20px;break-inside:avoid}.how i{font-style:normal;font-size:1.7em;font-weight:700;color:var(--red);line-height:1.2}.how b{display:block}.shot{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.shot figure{max-width:330px}@media(max-width:640px){.shot{grid-template-columns:1fr}}@media print{.shot figure{max-width:250px}}</style><style>.st{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 34px;align-items:center;margin-top:34px;break-inside:avoid}.st h3{margin-bottom:8px}.st ul,.pl{margin:0;padding-left:1.2em}.st li+li{margin-top:4px}.st figure img{border-radius:10px}
+.box{border:1px solid var(--line);border-radius:10px;padding:26px 20px;display:grid;gap:16px;justify-items:center;text-align:center}.box span{padding:8px 18px;border:1px solid #aeb8bf;border-radius:8px;max-width:100%}.box .on{outline:3px solid #e8501f;outline-offset:3px}.box .go{background:var(--blue);color:#fff;font-weight:700}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px;margin-top:14px}.keys img{height:78px;width:auto;border:0;border-radius:8px;margin-bottom:8px}.keys figure img{border:0}
+@media(max-width:700px){.st,.keys{grid-template-columns:1fr}}@media print{.st{grid-template-columns:1.15fr 1fr}.st figure img{max-height:330px;width:auto;max-width:100%}.keys{grid-template-columns:1fr 1fr}}</style>
+<div class="wrap hero" id="why" data-s="압축 파일이란" data-k="압축 zip 알집 반디집 뜻"><br><br><h1>압축 파일 풀기</h1><p>윈도우 11 기본 기능 사용, 프로그램 설치 불필요</p></div>
+<section style="padding-top:0;border-top:0"><div class="wrap"><div class="rows"><div><b>압축 파일</b><span>여러 파일을 하나로 묶어 용량을 줄인 파일. 이름 끝은 .zip</span></div><div><b>알아보는 방법</b><span>폴더에 지퍼가 달린 모양의 아이콘</span></div><div><b>전체 순서</b><span>우클릭, 압축 풀기, 새 폴더에서 파일 열기</span></div></div></div></section>
+<section id="open" data-s="압축 푸는 방법" data-k="압축 풀기 해제 우클릭 zip 풀기"><div class="wrap"><h2>압축 푸는 방법</h2><p class="lead">주황색 테두리가 클릭하거나 입력할 곳. 윈도우 화면 기준</p><div class="st"><figure><a href="img/extract.webp" target="_blank" rel="noopener"><img src="img/extract.webp" width="653" height="462" alt="우클릭 메뉴의 압축 풀기에 주황색 표시"></a></figure><div><h3>우클릭, 압축 풀기</h3><ul><li>압축 파일 위에서 <b>마우스 오른쪽 버튼</b> 누르기</li><li><b>압축 풀기...</b> 누르기</li></ul></div></div>
+<div class="st"><div><div class="box"><b>압축 풀기 창</b>저장할 위치 확인<span class="on go">압축 풀기</span></div><p class="note" style="margin-top:8px">이해를 돕는 그림. 실제 화면과 다를 수 있음</p></div><div><h3>위치 확인 후 압축 풀기</h3><ul><li>저장 위치는 그대로 두기</li><li><b>압축 풀기</b> 버튼 누르기</li><li>같은 이름의 <b>새 폴더</b>에서 파일 열기</li></ul></div></div>
+<div class="warn"><h3>자주 하는 실수</h3><p>압축을 풀지 않고 안의 파일을 바로 수정하면 저장이 안 될 수 있음. <b>반드시 먼저 풀고 작업</b></p></div></div></section>
+<section id="make" data-s="파일 압축하기" data-k="압축하기 과제 제출 zip 만들기"><div class="wrap"><h2>반대로, 파일 압축하기</h2><ol class="how"><li><i>1</i><div><b>파일이나 폴더 선택</b>여러 개는 Ctrl 누른 채 클릭</div></li><li><i>2</i><div><b>우클릭, 압축..., ZIP 파일</b>같은 위치에 압축 파일 생성</div></li><li><i>3</i><div><b>이름 바꾸기</b>예: 홍길동_1일차과제.zip</div></li></ol></div></section>
+<section id="seven" data-s="7-Zip으로 풀기" data-k="7zip 7-Zip 추가 옵션 표시 rar 7z"><div class="wrap"><h2>기본 기능으로 안 풀릴 때만 7-Zip</h2><p class="lead">이미 7-Zip을 설치한 경우의 사용법. 암호가 걸린 압축 파일 등에 사용</p><div class="st"><figure><a href="img/more.webp" target="_blank" rel="noopener"><img src="img/more.webp" width="481" height="111" alt="추가 옵션 표시에 주황색 표시"></a></figure><div><h3>숨은 메뉴 열기</h3><ul><li>압축 파일 우클릭</li><li>맨 아래 <b>추가 옵션 표시</b> 누르기</li></ul></div></div>
+<div class="st"><figure><a href="img/seven.webp" target="_blank" rel="noopener"><img src="img/seven.webp" width="545" height="345" alt="7-Zip 메뉴에 주황색 표시"></a></figure><div><h3>7-Zip 선택</h3><ul><li><b>7-Zip</b> 위에 마우스 올리기</li><li>옆 메뉴에서 <b>"파일 이름"에 풀기</b> 선택</li></ul></div></div>
+</div></section>
+</main>
+<footer><div class="wrap">[MBC 미디어 캠퍼스] AI 기반 데이터 저널리스트 양성 과정 수업자료<br>화면 사진: 윈도우 11 탐색기 (2026년 12월 30일 촬영). 주황색 표시는 수업용<br>참고: <a href="https://support.microsoft.com/help/14200" target="_blank" rel="noopener" style="color:inherit">Microsoft 지원, 파일 압축 및 압축 풀기</a><br>작성 기준일: 2026년 12월 30일. 화면과 메뉴 이름은 바뀔 수 있음</div></footer>
+<script src="lesson.js"></script><script>window.printAll=()=>document.querySelectorAll('main details').forEach(d=>d.open=true)</script><script src="print.js"></script></body></html>
