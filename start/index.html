@@ -10,25 +10,26 @@ h2{font-size:1.6em;margin:52px 0 18px}
 .links a{display:flex;flex-direction:column;justify-content:center;min-height:92px;padding:16px 20px;text-decoration:none;height:100%}
 .links a:hover{border-color:var(--main)}
 .links b{font-size:1.15em}.links span{color:var(--sub);font-size:.93em}
-.links .first{background:var(--main);border-color:var(--main);color:#fff}.links .first span{color:#e1eaee}
+.links .first{background:light-dark(var(--main),oklch(from var(--main) min(l,.55) calc(c*1.35) h));border-color:var(--main);color:#fff}.links .first span{color:#ecf1f3}
 .links a:not([href]){background:transparent;border-style:dashed;color:var(--sub)}.links a:not([href]) span{color:var(--sub)}
-.code{text-align:center}.qr{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.code{text-align:center}.qr{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:light-dark(#fff,#151b24)}
 .code .btn{width:100%;margin-top:12px}.url{font-weight:700;margin-top:10px;overflow-wrap:anywhere}
 .scan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .scan li{padding:22px;display:flex;gap:20px;align-items:center}.scan svg{width:76px;flex:none}.scan b{display:block;font-size:1.1em}.scan p{color:var(--sub);font-size:.93em}
-.day{list-style:none;margin:0;padding:0;border-top:1px solid #8f9ba3}
+.day{list-style:none;margin:0;padding:0;border-top:1px solid #8b9ab3}
 .day li{display:grid;grid-template-columns:150px 260px minmax(0,1fr);gap:4px 24px;padding:16px 12px;border-bottom:1px solid var(--line)}
 .day time{font-weight:700;color:var(--main)}.day p{color:var(--sub)}.day .rest{background:var(--soft)}
 .ready{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.ready li{padding:22px}.ready b{font-size:1.1em}.ready p{color:var(--sub);font-size:.95em;margin-top:4px}
-dialog{border:0;padding:28px;border-radius:10px;text-align:center;width:min(94vw,82vh);max-height:98vh;background:#fff;color:var(--ink)}dialog::backdrop{background:#16323fee}
+dialog{border:0;padding:28px;border-radius:10px;text-align:center;width:min(94vw,82vh);max-height:98vh;background:light-dark(#fff,#151b24);color:var(--ink)}dialog::backdrop{background:#16323fee}
 dialog .qr{border:0;width:min(100%,64vh);margin:auto}dialog p{font-size:clamp(18px,3vh,30px);font-weight:700;margin:6px 0 16px;overflow-wrap:anywhere}
 .top .s{margin-left:0}.top .logo{margin-right:auto}
 @media (max-width:940px){.hero{grid-template-columns:1fr 240px;gap:28px}.scan,.ready{grid-template-columns:1fr}.links{grid-template-columns:1fr}.day li{grid-template-columns:130px minmax(0,1fr)}.day p{grid-column:2}}
 @media (max-width:640px){.hero{grid-template-columns:1fr;padding-top:26px}.code{display:none}.links a{min-height:76px}.day li{grid-template-columns:1fr;padding:14px 8px}.day p{grid-column:1}}
 @page{size:A4;margin:12mm}
-@media print{:root,:root.big{--fs:11.5px}main>h2{margin:16px 0 8px!important}body{background:#fff}.hero{grid-template-columns:1fr 210px!important;gap:32px;padding:0}.code{display:block!important}.code .btn{display:none}h2{margin:24px 0 10px;break-after:avoid}.links{grid-template-columns:1fr 1fr!important}.links a{min-height:64px;padding:10px 14px}.scan,.ready{grid-template-columns:repeat(3,1fr)!important}.scan li,.ready li{padding:12px;break-inside:avoid}.scan svg{width:48px}.day li{grid-template-columns:110px 190px 1fr!important;padding:9px 8px;break-inside:avoid}.day p{grid-column:auto!important}footer{padding:8px}}
-</style></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="../"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#234b63"/><path d="M10 25V17M18 25V11M26 25v-5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span>수업 자료</span></a><button id="big" class="s" aria-pressed="false">큰 글씨</button><button class="s pdf" id="save" type="button">PDF로 저장</button></div></header>
+@media print{:root,:root.big{--fs:11.5px}main>h2{margin:16px 0 8px!important}body{background:light-dark(#fff,#151b24)}.hero{grid-template-columns:1fr 210px!important;gap:32px;padding:0}.code{display:block!important}.code .btn{display:none}h2{margin:24px 0 10px;break-after:avoid}.links{grid-template-columns:1fr 1fr!important}.links a{min-height:64px;padding:10px 14px}.scan,.ready{grid-template-columns:repeat(3,1fr)!important}.scan li,.ready li{padding:12px;break-inside:avoid}.scan svg{width:48px}.day li{grid-template-columns:110px 190px 1fr!important;padding:9px 8px;break-inside:avoid}.day p{grid-column:auto!important}footer{padding:8px}}
+</style><script src="../theme.js"></script><link rel="stylesheet" href="../fonts/pretendard.css"><link rel="stylesheet" href="../theme.css">
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><path d="M10 25V17M18 25V11M26 25v-5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span>수업 자료</span></a><button id="big" class="s" aria-pressed="false">큰 글씨</button><button class="s pdf" id="save" type="button">PDF로 저장</button></div></header>
 <main class="wrap">
 <section class="hero"><div>
 <h1>AI 데이터 저널리스트 과정<br>첫날 안내</h1>
@@ -44,9 +45,9 @@ dialog .qr{border:0;width:min(100%,64vh);margin:auto}dialog p{font-size:clamp(18
 
 <h2>휴대폰으로 접속하는 방법</h2>
 <ol class="scan">
-<li class="card"><svg viewBox="0 0 76 110" fill="none" stroke="#234b63" stroke-width="3" aria-hidden="true"><rect x="8" y="3" width="60" height="104" rx="9" fill="#fff"/><rect x="22" y="42" width="32" height="24" rx="4" fill="#eaf0f2"/><path d="M31 42l3-6h8l3 6" fill="#eaf0f2"/><circle cx="38" cy="54" r="7" fill="#fff"/></svg><div><b>1. 카메라 열기</b><p>휴대폰 기본 카메라 앱 사용</p></div></li>
-<li class="card"><svg viewBox="0 0 76 110" fill="none" stroke="#234b63" stroke-width="3" aria-hidden="true"><rect x="8" y="3" width="60" height="104" rx="9" fill="#fff"/><path d="M18 42v-8h8M50 34h8v8M58 68v8h-8M26 76h-8v-8"/><g fill="#234b63" stroke="none"><path d="M26 42h9v9h-9zM41 42h9v9h-9zM26 59h9v9h-9zM41 57h4v4h-4zM46 63h4v5h-4z"/></g></svg><div><b>2. QR 비추기</b><p>화면의 QR을 네모 안에 맞추기. 촬영 버튼은 누르지 않기</p></div></li>
-<li class="card"><svg viewBox="0 0 76 110" fill="none" stroke="#234b63" stroke-width="3" aria-hidden="true"><rect x="8" y="3" width="60" height="104" rx="9" fill="#fff"/><rect x="16" y="46" width="44" height="16" rx="8" fill="#234b63"/><path d="M24 54h26" stroke="#fff"/><path d="M44 68l5 22 5-8 9-2z" fill="#fff"/></svg><div><b>3. 주소 누르기</b><p>화면에 나타난 주소를 누르면 접속 완료</p></div></li>
+<li class="card"><svg viewBox="0 0 76 110" fill="none" stroke="light-dark(#2563eb,#88b0ff)" stroke-width="3" aria-hidden="true"><rect x="8" y="3" width="60" height="104" rx="9" fill="light-dark(#fff,#151b24)"/><rect x="22" y="42" width="32" height="24" rx="4" fill="light-dark(#eef2fb,#252b35)"/><path d="M31 42l3-6h8l3 6" fill="light-dark(#eef2fb,#252b35)"/><circle cx="38" cy="54" r="7" fill="light-dark(#fff,#151b24)"/></svg><div><b>1. 카메라 열기</b><p>휴대폰 기본 카메라 앱 사용</p></div></li>
+<li class="card"><svg viewBox="0 0 76 110" fill="none" stroke="light-dark(#2563eb,#88b0ff)" stroke-width="3" aria-hidden="true"><rect x="8" y="3" width="60" height="104" rx="9" fill="light-dark(#fff,#151b24)"/><path d="M18 42v-8h8M50 34h8v8M58 68v8h-8M26 76h-8v-8"/><g fill="#2563eb" stroke="none"><path d="M26 42h9v9h-9zM41 42h9v9h-9zM26 59h9v9h-9zM41 57h4v4h-4zM46 63h4v5h-4z"/></g></svg><div><b>2. QR 비추기</b><p>화면의 QR을 네모 안에 맞추기. 촬영 버튼은 누르지 않기</p></div></li>
+<li class="card"><svg viewBox="0 0 76 110" fill="none" stroke="light-dark(#2563eb,#88b0ff)" stroke-width="3" aria-hidden="true"><rect x="8" y="3" width="60" height="104" rx="9" fill="light-dark(#fff,#151b24)"/><rect x="16" y="46" width="44" height="16" rx="8" fill="#2563eb"/><path d="M24 54h26" stroke="#fff"/><path d="M44 68l5 22 5-8 9-2z" fill="light-dark(#fff,#151b24)"/></svg><div><b>3. 주소 누르기</b><p>화면에 나타난 주소를 누르면 접속 완료</p></div></li>
 </ol>
 
 <h2>오늘의 순서</h2>

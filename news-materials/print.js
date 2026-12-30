@@ -10,5 +10,5 @@ addEventListener('beforeprint',()=>{
   const a=live.querySelectorAll('select'),b=copy.querySelectorAll('select');a.forEach((s,i)=>b[i].value=s.value);
   live.replaceWith(copy);document.head.append(page);window.printAll()});
 addEventListener('afterprint',()=>{if(!copy)return;copy.replaceWith(live);copy=null;page.remove();scrollTo({top:y,behavior:'instant'})});
-const btn=document.getElementById('save');if(btn){btn.style.cssText='background:#234b63;color:#fff;border-color:#234b63;font-weight:700';btn.onclick=()=>window.print()}
+const btn=document.getElementById('save');if(btn){btn.style.cssText='background:#2563eb;color:#fff;border-color:#2563eb;font-weight:700';btn.onclick=()=>window.print()}
 }

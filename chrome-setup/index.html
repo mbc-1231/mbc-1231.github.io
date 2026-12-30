@@ -3,7 +3,8 @@
 <title>Chrome 설치와 기본 브라우저</title>
 <meta name="claude:search" content="비전공자를 위한 Chrome 설치 수업 페이지. 공식 다운로드 화면, 윈도우와 맥 설치 순서, 기본 브라우저로 바꾸는 방법, 확인 방법 수록.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../coding.css">
+<link rel="stylesheet" href="style.css">
+<script src="../theme.js"></script><link rel="stylesheet" href="../fonts/pretendard.css"><link rel="stylesheet" href="../theme.css">
 </head><body>
 <header class="top"><div class="wrap"><strong><a href="../" style="color:inherit">전체 수업</a></strong>
 <input id="q" type="search" placeholder="검색: 설치, 기본 브라우저" aria-label="페이지 안 검색" autocomplete="off">
@@ -12,12 +13,12 @@
 <main>
 <style>
 .hero{padding-block:40px 26px}.hero p{margin-top:12px;font-size:1.08em;color:var(--sub)}
-.f{display:block;font-weight:700;margin-bottom:12px}.f input,.f select,.f textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid #aeb8bf;border-radius:8px;background:#fff;font-weight:400;font-size:max(16px,1em)}.f textarea{min-height:5.2em;field-sizing:content;resize:vertical;line-height:1.6}
-.out{background:var(--ink);color:#fff;padding:20px 22px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.75;font-size:.95em}
+.f{display:block;font-weight:700;margin-bottom:12px}.f input,.f select,.f textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid light-dark(#c3cad8,#374054);border-radius:8px;background:light-dark(#fff,#151b24);font-weight:400;font-size:max(16px,1em)}.f textarea{min-height:5.2em;field-sizing:content;resize:vertical;line-height:1.6}
+.out{background:var(--panel);color:#fff;padding:20px 22px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.75;font-size:.95em}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.t3>div{background:var(--c);color:var(--t,#1c2733);padding:20px 22px;break-inside:avoid}
+.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.t3>div{background:light-dark(var(--c),oklch(from var(--c) min(l,.55) calc(c*1.35) h));color:var(--t,light-dark(#161a23,#e6edfa));padding:20px 22px;break-inside:avoid}
 .rows{border-top:2px solid var(--ink)}.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid}
-.play{background:var(--blue);color:#fff;padding:26px;text-align:center}.play .word{font-size:1.4em;font-weight:700;margin:6px 0 16px;line-height:1.5}.play .row{justify-content:center}.play .btn{color:#1c2733}.play .say{min-height:4.2em;margin-top:14px}
+.play{background:light-dark(var(--blue),oklch(from var(--blue) min(l,.55) calc(c*1.35) h));color:#fff;padding:26px;text-align:center}.play .word{font-size:1.4em;font-weight:700;margin:6px 0 16px;line-height:1.5}.play .row{justify-content:center}.play .btn{color:light-dark(#161a23,#e6edfa)}.play .say{min-height:4.2em;margin-top:14px}
 .warn{break-inside:avoid;background:var(--sand);padding:20px 22px;margin-top:22px}.warn ul,.warn ol{padding-left:1.3em;margin-top:6px}
 details{border-bottom:1px solid var(--line)}summary{padding:14px 0;font-weight:700;cursor:pointer}details p{padding-bottom:14px}
 @media (max-width:820px){.two,.t3,.rows>div{grid-template-columns:1fr}.rows>div{gap:4px}}

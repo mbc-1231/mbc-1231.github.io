@@ -1,0 +1,17 @@
+/* 공통 테마: 프리텐다드 글꼴, 파란 강조색, 밝은 화면·어두운 화면 */
+@font-face{font-family:"JetBrains Mono Web";font-weight:100 800;font-display:swap;src:url(fonts/JetBrainsMono-latin.woff2) format("woff2")}
+:root{--sans:"Pretendard Variable",Pretendard,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;--mono:"JetBrains Mono Web",D2Coding,"D2 Coding",Consolas,"Pretendard Variable","Malgun Gothic",monospace;--panel:#161a23}
+html:root{color-scheme:light}
+html:root[data-theme=dark]{color-scheme:dark;--panel:#1c2533}
+html body,html body :is(button,input,textarea,select,kbd,summary,output){font-family:var(--sans)}
+html body{font-weight:450;letter-spacing:-.01em}
+html body :is(h1,h2,h3,h4){font-family:var(--sans);font-weight:750;letter-spacing:-.025em}
+html body h1{font-weight:800}
+/* 코드는 굵기를 올린 고정폭 글꼴 */
+html body :is(pre,code,samp){font-family:var(--mono);font-weight:550;letter-spacing:0;font-variant-ligatures:none}
+#theme{flex:none;width:46px;height:46px;padding:0;display:inline-grid;place-items:center;border:1px solid light-dark(#e4e7ee,#263040);border-radius:10px;background:light-dark(#fff,#151b24);color:light-dark(#161a23,#e6edf3);cursor:pointer}
+#theme svg{width:21px;height:21px;display:block}#theme:hover{border-color:#2563eb}
+#theme.alone{position:fixed;right:16px;bottom:16px;z-index:9}
+/* QR과 투명 그림은 흰 판 위에 */
+[data-theme=dark] img:is([src$=".svg"],[src*="qr"]){background:#fff}
+@media print{html:root,html:root[data-theme=dark]{color-scheme:light;--panel:#161a23}#theme{display:none!important}}

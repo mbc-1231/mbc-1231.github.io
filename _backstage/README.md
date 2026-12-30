@@ -11,3 +11,8 @@
 - `capture/`: 실습 코드를 실제로 실행해 스크린샷을 찍는 프로그램
 
 - 도구 실습: `make_tools.py`의 LS를 고치고 실행 → `site/tools/index.html`. 디자인은 `site/round.css`, 그다음 `build.py`
+
+## 공통 테마 (글꼴, 색, 밝은 화면·어두운 화면)
+
+- `theme.css`, `theme.js`: 모든 수업 페이지가 함께 쓰는 글꼴과 색, 전환 버튼
+- 페이지를 새로 만들거나 다시 만든 뒤 맨 위 폴더에서 `python3 _backstage/theme.py` 실행. 이미 적용한 페이지는 건너뜀

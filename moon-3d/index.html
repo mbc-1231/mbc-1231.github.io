@@ -3,22 +3,23 @@
 <title>3D로 걷는 우주인과 토끼</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../soft.css">
+<script src="../theme.js"></script><link rel="stylesheet" href="../fonts/pretendard.css"><link rel="stylesheet" href="../theme.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="../"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#234b63"/><path d="M10 25V17M18 25V11M26 25v-5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span>수업 자료</span></a><nav aria-label="수업"><a href="../ot/">오리엔테이션</a><a href="../tools/">도구 실습</a><a href="../units/">수업 조각</a><a href="../data/">데이터 기초</a><a href="../data-terms/">용어 사전</a></nav><input id="q" type="search" placeholder="페이지 안 검색" aria-label="페이지 안 검색" autocomplete="off"><button id="big" class="s" aria-pressed="false">큰 글씨</button><a class="s pdf" href="moon-3d.pdf" download="10_3D로_걷는_우주인과_토끼.pdf">PDF 받기</a><div id="hits" hidden></div></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="../"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><path d="M10 25V17M18 25V11M26 25v-5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span>수업 자료</span></a><nav aria-label="수업"><a href="../ot/">오리엔테이션</a><a href="../tools/">도구 실습</a><a href="../units/">수업 조각</a><a href="../data/">데이터 기초</a><a href="../data-terms/">용어 사전</a></nav><input id="q" type="search" placeholder="페이지 안 검색" aria-label="페이지 안 검색" autocomplete="off"><button id="big" class="s" aria-pressed="false">큰 글씨</button><a class="s pdf" href="moon-3d.pdf" download="10_3D로_걷는_우주인과_토끼.pdf">PDF 받기</a><div id="hits" hidden></div></div></header>
 <main id="main" class="wrap"><style>
 .hero{padding-bottom:0;margin-bottom:28px}h2{font-size:1.55em;line-height:1.35}.ld{color:var(--sub);margin:6px 0 18px}.ld b{color:var(--ink)}.sec{padding:32px;margin-bottom:22px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 input[type=range]{display:block;width:100%;height:30px;margin:2px 0 0;accent-color:var(--main);cursor:pointer}
 .lk{margin-top:18px}.lk a{color:var(--main);font-weight:700;text-underline-offset:4px}
 #view{position:relative;border-radius:8px;overflow:hidden;background:#070b18;min-height:200px}#view canvas{display:block;width:100%!important;height:auto!important;cursor:grab;touch-action:pan-y}#view canvas:active{cursor:grabbing}
-#load,#nogl{position:absolute;inset:0;display:grid;place-items:center;color:#dfe7f2;padding:20px;text-align:center}
-.row{align-items:center}.row .btn{min-height:46px;padding:0 18px}.btn[aria-pressed=true]{background:var(--main);color:#fff}
+#load,#nogl{position:absolute;inset:0;display:grid;place-items:center;color:#ecf0f6;padding:20px;text-align:center}
+.row{align-items:center}.row .btn{min-height:46px;padding:0 18px}.btn[aria-pressed=true]{background:light-dark(var(--main),oklch(from var(--main) min(l,.55) calc(c*1.35) h));color:#fff}
 .ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 28px;margin-top:20px}.ctl label{font-weight:700}output{float:right;color:var(--main)}
 .chk{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;margin-left:6px}.chk input{width:22px;height:22px;accent-color:var(--main)}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{color:var(--sub);font-weight:400}td:first-child{font-weight:700;white-space:nowrap}
-.pr{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border:1px solid #aeb8bf;border-radius:8px;padding:16px 18px}.pr p{white-space:pre-line}.pr .btn{min-height:44px;padding:0 18px;flex:none}
+.pr{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border:1px solid light-dark(#c3cad8,#374054);border-radius:8px;padding:16px 18px}.pr p{white-space:pre-line}.pr .btn{min-height:44px;padding:0 18px;flex:none}
 @media (max-width:760px){.sec{padding:20px 14px}.ctl{grid-template-columns:1fr}th,td{padding:10px 8px}.pr{flex-direction:column}}
 @media print{.sec{break-inside:avoid;padding:24px}.row,.copy{display:none!important}}
-.cb{margin-top:28px}.cb h3{margin:0 0 2px;font-size:1.15em}.cb>p{color:var(--sub);margin-bottom:10px}.cb pre{margin:0 0 10px;padding:16px 18px;background:#1c2536;color:#e4ebf5;font:.93em/1.65 Consolas,"D2Coding",monospace;overflow:auto;border-radius:8px;tab-size:2}.cb code,.try code{font-family:Consolas,"D2Coding",monospace;background:var(--soft);border-radius:4px;padding:1px 5px}.cb .btn{min-height:42px;padding:0 16px}.cb .try{margin-top:10px;color:var(--ink)}a.btn{text-decoration:none}
+.cb{margin-top:28px}.cb h3{margin:0 0 2px;font-size:1.15em}.cb>p{color:var(--sub);margin-bottom:10px}.cb pre{margin:0 0 10px;padding:16px 18px;background:#1c2536;color:#edf0f5;font:.93em/1.65 Consolas,"D2Coding",monospace;overflow:auto;border-radius:8px;tab-size:2}.cb code,.try code{font-family:Consolas,"D2Coding",monospace;background:var(--soft);border-radius:4px;padding:1px 5px}.cb .btn{min-height:42px;padding:0 16px}.cb .try{margin-top:10px;color:var(--ink)}a.btn{text-decoration:none}
 @media print{.cb pre{white-space:pre-wrap;font-size:12px}.cb{break-inside:avoid}#code{break-inside:auto!important}}
 </style>
 <section class="hero"><h1>3D로 걷는 우주인과 토끼</h1><p>라이브러리 Three.js로 만든 입체 버전. 화면을 끌면 회전, 마우스 휠로 확대</p></section>
