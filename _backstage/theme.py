@@ -104,7 +104,7 @@ def html(s,base):
             parts[i]=re.sub(r'"#234b63", ?"#eaf0f2"','"'+pair('#234b63','text')+'","'+pair('#eaf0f2','bg')+'"',t)
     s=''.join(parts)
     s=re.sub(r'<link rel="stylesheet" href="(?:\.\./)*coding\.css">','',s)
-    link=f'<script src="{base}theme.js"></script><link rel="stylesheet" href="{base}fonts/pretendard.css"><link rel="stylesheet" href="{base}theme.css">'
+    link=f'<script src="{base}theme.js"></script><script src="{base}site-search.js"></script><link rel="stylesheet" href="{base}fonts/pretendard.css"><link rel="stylesheet" href="{base}theme.css">'
     return s.replace('</head>',link+'\n</head>',1)
 SKIP={'theme.css','coding.css','fonts/pretendard.css'}
 if __name__=='__main__':
