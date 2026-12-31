@@ -90,7 +90,7 @@ const PAGES=[
   "title": "첫날 안내",
   "url": "start/",
   "keys": "qr 큐알 접속 설문 첫날 순서 준비물 시간표",
-  "text": "AI 데이터 저널리스트 과정 첫날 안내 2026년 12월 31일 목요일, 09:30 ~ 18:10, MBC 상암 301호 첫날 설문 이름 없이 7문항, 약 3분 오늘의 수업 메모 공지와 링크 모음, Google Docs 수업 폴더 파일 받기와 과제 제출, Google Drive 오리엔테이션 16주 과정, 출석 방법, AI 사용 수칙 mbc-1231.github.io/start QR 크게 보기 휴대폰으로 접속하는 방법 1. 카메라 열기 휴대폰 기본 카메라 앱 사용 2. QR 비추기 화면의 QR을 네모 안에 맞추기. 촬영 버튼은 누르지 않기 3. 주소 누르기 화면에 나타난 주소를 누르면 접속 완료 오늘의 순서 09:30 ~ 10:30 행정팀 오리엔테이션 출석 방법, 과정 운영 안내 10:30 ~ 13:20 소개 시간 강사 소개, 과정 소개, 지난 작품 보기, 각자 소개와 첫날 설문 13:20 ~ 14:10 점심 50분 14:10 ~ 17:00 뉴스란? 뉴스의 뜻과 구성 이해하기 17:00 ~ 18:00 실습 배운 내용으로 직접 만들어 보기 18:00 ~ 18:10 마무리 정리와 퇴실 확인 다음 수업, 1월 4일 월요일 09:30 ~ 11:30 발표 첫날 실습 결과 발표 오늘 필요"
+  "text": "AI 데이터 저널리스트 과정 첫날 안내 2026년 12월 31일 목요일, 09:30 ~ 18:10, MBC 상암 301호 첫날 설문 이름 없이 7문항, 약 3분 오늘의 수업 메모 공지와 링크 모음, Google Docs 수업 폴더 파일 받기와 과제 제출, Google Drive 오리엔테이션 16주 과정, 출석 방법, AI 사용 수칙 mbc-1231.github.io/start QR 크게 보기 휴대폰으로 접속하는 방법 1. 카메라 열기 휴대폰 기본 카메라 앱 사용 2. QR 비추기 화면의 QR을 네모 안에 맞추기. 촬영 버튼은 누르지 않기 3. 주소 누르기 화면에 나타난 주소를 누르면 접속 완료 오늘의 순서 09:30 시작 행정팀 오리엔테이션 출석 방법, 과정 운영 안내 오전 소개 시간 강사 소개, 과정 소개, 지난 작품 보기, 각자 소개와 첫날 설문 13:20 ~ 14:10 점심 50분 오후 뉴스란? 뉴스의 뜻과 구성 이해하기 뉴스 수업 뒤 실습 배운 내용으로 직접 만들어 보기 18:10 종료 마무리 정리와 퇴실 확인 다음 수업, 1월 4일 월요일 수업 시작 후 발표 첫날 실습 결과 발표 오늘 필요"
  },
  {
   "lesson": "Google 드라이브 사용법",
@@ -174,14 +174,14 @@ const PAGES=[
   "title": "첫날 시간표",
   "url": "ot/#today",
   "keys": "오늘 일정 점심 식사 밥 시작 끝나는 시간 12월 31일",
-  "text": "첫날 시간표, 12월 31일 목요일 09:30 ~ 10:30 행정팀 오리엔테이션 출석 방법, 과정 운영 안내 10:30 ~ 13:20 소개 시간 강사와 과정 소개, 지난 작품 보기 , 각자 소개와 첫날 설문 13:20 ~ 14:10 점심 50분 14:10 ~ 17:00 뉴스란? 뉴스의 형태와 언론사 17:00 ~ 18:00 실습 배운 내용으로 뉴스 한 편 만들기 18:00 ~ 18:10 마무리 정리와 퇴실 확인"
+  "text": "첫날 시간표, 12월 31일 목요일 09:30 시작 행정팀 오리엔테이션 출석 방법, 과정 운영 안내 오전 소개 시간 강사와 과정 소개, 지난 작품 보기 , 각자 소개와 첫날 설문 13:20 ~ 14:10 점심 50분 오후 뉴스란? 뉴스의 형태와 언론사 뉴스 수업 뒤 실습 배운 내용으로 뉴스 한 편 만들기 18:10 종료 마무리 정리와 퇴실 확인"
  },
  {
   "lesson": "오리엔테이션",
   "title": "16주 로드맵",
   "url": "ot/#road",
   "keys": "커리큘럼 교과 순서 일정 과목 휴일 쉬는 날 방학 공휴일 설날",
-  "text": "16주 학습 과정 수업 내내 다루는 데이터: CSV, JSON, RDB, NoSQL, Vector DB. 데이터와 데이터베이스 미리 보기 수업 없는 평일: 1/1 신정, 2/8 ~ 2/9 설 연휴, 3/1 삼일절"
+  "text": "16주 학습 과정 단계별 날짜와 발표일은 공식 시간표 기준 예정일. 실제 진도에 따라 앞뒤로 조금씩 달라질 수 있음 수업 내내 다루는 데이터: CSV, JSON, RDB, NoSQL, Vector DB. 데이터와 데이터베이스 미리 보기 수업 없는 평일: 1/1 신정, 2/8 ~ 2/9 설 연휴, 3/1 삼일절"
  },
  {
   "lesson": "오리엔테이션",
@@ -275,123 +275,123 @@ const PAGES=[
   "text": "자주 묻는 질문 코딩 경험이 없는데 가능한가요? 가능. 1월에 기초부터 시작. AI에게 말로 부탁해 코드를 만드는 방법부터 연습 영상 편집을 해 본 적이 없는데요? 첫 주에 도구 사용법부터 하나씩 실습. 비싼 카메라나 장비 불필요 수업을 따라가기 어려우면? 수업 중 바로 질문. 이 페이지처럼 수업 자료를 다시 보며 복습 가능 이 과정이 끝나면 무엇이 남나요? 직접 만든 뉴스 영상, 포트폴리오 페이지, 팀 프로젝트 결과물 3개"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "선거 보도 작품 6개",
   "url": "course/#p1",
   "keys": "포트폴리오 작품 선거 개표",
   "text": "① 선거 보도 작품 6개 개표 숫자가 들어오면 AI가 근거를 붙여 기사를 쓰고, 사람이 승인한 기사만 방송하는 과제 한빛시 팀 AI 가상 개표 특집 가상 도시의 개표가 10단계로 흐르고, 초반 선두가 뒤집히는 개표 화면 결과물 개표 대시보드, 6분 50초 AI 뉴스 영상 만든 순서 가상 선거 데이터 실시간 전송 개표 화면 근거 찾아 쓴 기사 3단계 검증 뉴스 영상 VoteView 팀 VR 선거보도 시스템 기사 문장마다 공약 근거를 붙이고, 승인된 기사만 3D 스튜디오로 전송 결과물 3D 가상 스튜디오, FHD 뉴스 영상 만든 순서 후보 선택 공약 근거 기사 초안 규칙 검증 다른 사람의 승인 3D 스튜디오 Hope 팀 FROM DATA TO NEWS 공식 자료에서 시작해 AI 앵커와 AI 현장기자 뉴스까지 연결. 사진 속 기자는 AI로 만든 인물 결과물 웹 시스템 2개, 90.5초 AI 앵커 뉴스 만든 순서 공식 선거 자료 모의 개표소 근거 검색 AI 기사 팩트체크 AI 앵커 영상 Trio 팀 서울시장 모의 개표방송 보내는 서버와 보여 주는 서버를 나눠, 실제 방송 구조처럼 제작 결과물 31단계 개표 화면, 개표방송 영상 만든 순서 송신 서버 방송 서버 브라우저 화면 기사 초안 11건 공약 검색 승인 후 공개 최최 팀 서울 선거 라이브 개표 상황 파악, 기사 작성, 검토까지 한 사이트에서 연결 결과물 누구나 접속하는 사이트, 개표방송 영상 만든 순서 개표 보도 자료 15단계 재생 속보 띠 공약 원문 검색 기사 초안 편집장 승인 22대총선 팀 제22대 총선 데이터 상황실 선거 결과와 함께, 왜 그런 결과가 나왔는지 따라간 분석 화면 결과물 254개 지역구 탐색 화면, 분석 그래프 만든 순서 선관위 원자료 데이터베이스 시간별 재생 전국 지도 지역구 탐색 선거 분석"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "탐사보도 작품 6개",
   "url": "course/#p2",
   "keys": "포트폴리오 작품 데이터 탐사",
   "text": "② 탐사보도 작품 6개 스스로 고른 분야에서 질문을 세우고, 데이터를 분석해 기사와 웹서비스로 완성한 과제 최최 팀 서울 교통안전 라이브 노인보호구역은 위험한 곳을 따라가고 있을까? 사고다발지역 71곳 중 59곳이 보호구역 밖 결과물 교통안전 지도, 연재 뉴스저널 만든 순서 취재 질문 경계와 사고 데이터 결합 위치 분석 현장 취재 후보 기사 5편 Hope 팀 MY AI OFFICE 영상 제작사 업무를 AI에게 어디까지 맡길 수 있을까? 협상은 AI, 결정은 사람 결과물 AI 업무 웹서비스, 데이터 저널 만든 순서 취재 질문 실무 문서 318회 판독 모델 비교 업무 규칙 사람 승인 Trio 팀 BTS Data Galaxy 흩어진 기록을 한곳에 모으고, 답변마다 근거 연결 결과물 데이터 탐색 서비스, 분석 리포트 만든 순서 탐사 질문 106개 수집처 26곳 346건 검수 기사 후보 승인 입틀막 팀 심의인가 검열인가 독자가 직접 심의위원이 되어 판단해 보는 체험형 탐사보도 결과물 챕터별 웹 보도, 심의 체험 만든 순서 의결서와 판결문 수집 법정제재 93건 분석 관계망 그림 교차 검증 웹 보도 WHY KOREA 팀 WHY KOREA AI 직접 만든 한국문화 쇼츠 100편을 데이터로 삼은 분석 결과물 5개 메뉴 웹서비스, 발표 페이지 만든 순서 쇼츠 제작표 통계 정리 한영 제목 57쌍 비교 사실 판정 편집자 승인 한일 팀 한국과 일본, 어디가 더 살기 좋을까 공식 통계로 두 나라의 삶을 10개 분야에서 비교 결과물 통계 분석 화면, 60초 자막 뉴스 만든 순서 공식 통계 수집 통합 데이터베이스 시간별 분석 기사 숫자 대조 기자 확인"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "시각화 뉴스 작품 5개",
   "url": "course/#p3",
   "keys": "포트폴리오 작품 그래프 지도",
   "text": "③ 시각화 뉴스 작품 5개 분석한 데이터를 움직이는 웹과 AI 뉴스 영상으로 전하는 과제 최최조 팀 또 그 자리였다 노인 보행사고가 같은 자리에서 되풀이되는 이유를 4부작으로 추적. 조건을 바꿔 직접 건너 보는 횡단보도 체험 결과물 인터랙티브 웹, 60초 AI 뉴스 영상 작품 열어 보기 만든 순서 5년 연속 사고 자리 찾기 걷는 속도와 신호 시간 비교 보호구역 제도 확인 횡단보도 체험 화면 현장 취재와 전문가 인터뷰 펜타곤 팀 게임은 많아졌는데, 우리의 선택권도 넓어졌을까? 내 예산과 한국어 조건에 맞는 게임은 몇 개일까? 사이버펑크 도시의 간판을 누르며 데이터를 찾아가는 웹 결과물 인터랙티브 웹, 차트 8종, AI 뉴스 영상 작품 열어 보기 만든 순서 게임 출시 자료 모으기 가격, 언어, 평가 분석 조건을 고르는 체험 화면 시민과 묻고 답하기 뉴스 영상과 뉴스저널 PULSE 팀 PULSE, 서울의 리듬 지하철 1~8호선 승하차 약 32억 4천만 건으로 보는 서울의 하루. 시간대를 고르면 숫자가 함께 변화 결과물 데이터 웹, 60초 AI 뉴스 영상, 16쪽 뉴스저널 만든 순서 승하차 기록 모으기 시간, 요일, 역별 분석 하루를 보여 주는 그래프 역과 시간대 비교 지도 영상과 뉴스저널 정부광고 팀 정부광고라는 이름의 언론 지원금 정부광고비는 객관적인 기준으로 집행되고 있을까? 2019~2026년 집행 기록 168만여 건을 직접 검색하는 웹 결과물 검색과 집계가 되는 웹, 60초 AI 뉴스 영상 작품 열어 보기 만든 순서 집행 원자료 확보 웹에서 바로 검색과 집계 종이신문과 방송 광고비 비교 사례를 원자료와 대조 뉴스 영상 한일 팀 한일 경제 전망 \"한국이 일본을 넘었다\"는 기사, 어떤 지표의 몇 년 숫자일까? 기사 속 숫자를 공식 통계까지 되짚기 결과물 그래프 9종 웹, 60초 AI 뉴스 영상 작품 열어 보기 만든 순서 세계은행과 IMF 자료 모으기 실제 값과 전망 값 구분 그래프로 비교 기사 숫자의 근거 확인 뉴스 영상"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "다른 과정 작품 6개",
   "url": "course/#p4",
   "keys": "동아일보 다른 과정 포트폴리오",
   "text": "④ 다른 과정 작품 6개 작품 이름을 누르면 원본으로 이동 동아일보 과정 PRESS-CMS 기자가 쓰고 데스크가 검토해 내보내는 기사 관리 시스템 동아일보 과정 젠지 표류기 사무실 물건을 눌러 배우는 신입사원 회사생활 안내 동아일보 과정 동AI일보 공공, 금융 데이터로 경제 기사를 돕는 AI 도우미 다른 과정 AI Newsroom OS 기사 문장마다 근거를 대조하는 팩트체크 작업 공간 다른 과정 경성야록 옛 신문 기록 속 사건을 지도로 찾아보는 웹 다른 과정 서울 주거 데이터 스토리 빈집, 임대차, 인구 이동을 함께 읽는 데이터 이야기"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "마음에 드는 작품 하나 고르기",
   "url": "course/#pick",
   "keys": "첫날 활동 소개",
   "text": "⑤ 마음에 드는 작품 하나 고르기 고르기 만들어 보고 싶은 작품 하나 이유 찾기 주제, 화면, 영상 중 마음에 든 점 하나 말하기 각자 소개 시간에 이름과 함께 30초 처음이어도 괜찮은 이유 지난 과정도 첫 주는 노션 사용법과 간단한 이미지 만들기부터 시작"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "도구 이름 읽는 법",
   "url": "course/#words",
   "keys": "프로그램 언어 라이브러리 모델 뜻",
   "text": "용어 도구 이름 읽는 법 프로그램 눌러서 쓰는 앱과 사이트 예: CapCut, Power BI 언어 컴퓨터에 일을 시키는 말 예: Python, HTML 라이브러리 남이 만들어 둔 기능 묶음 예: pandas, LangChain AI 모델 답과 그림을 만드는 AI의 두뇌 예: GPT, Gemini 모델 이름은 자주 바뀜. 작성 기준일 2026년 12월 30일"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "뉴스와 이미지, 영상 첫걸음",
   "url": "course/#w1",
-  "keys": "1주차 Gemini, Google Flow, Google Vids, FigJam, Figma, HeyGen, Synthesia, Leonardo, Kling 이미지 Nano Banana 2.1, 영상 Omni Flash 1.2와 Veo 3.1 Lite",
-  "text": "1주차 뉴스와 이미지, 영상 첫걸음 뉴스 용어를 익히고, 내 이야기를 이미지와 짧은 영상으로 완성 프로그램 Gemini, Google Flow, Google Vids, FigJam, Figma, HeyGen, Synthesia, Leonardo, Kling AI 모델 이미지 Nano Banana 2.1, 영상 Omni Flash 1.2와 Veo 3.1 Lite 지난 과정, 한빛시 팀 이미지와 영상 도구로 만든 가상 개표 특집 무대 일차 오전 오후 결과물 1일차 오리엔테이션, 강사 소개 지난 작품 보기, 각자 소개 뉴스의 형태와 언론사 1시간 실습: 뉴스 한 편 뉴스 한 편 2일차 첫날 결과물 발표 뉴스 자료와 프롬프트 용어 매체에 맞는 자료 찾아 배치 자료 배치표 3일차 뉴스 영상의 구성 FigJam 스토리보드 Figma AI로 이미지 만들기, 배경 제거, 썸네일 스토리보드, 이미지 5장 4일차 좋은 이미지 프롬프트 영상 도구 비교: Leonardo, Kling, Google Vids 이야기 10장면 만들기 Google Flow 실습 이미지 10장, 장면 영상 3개 5일차 AI 앵커: HeyGen, Synthesia 실존 인물 사용 규칙 앵커 멘트 영상 만들기 앵커 영상 30초"
+  "keys": "주제 1 Gemini, Google Flow, Google Vids, FigJam, Figma, HeyGen, Synthesia, Leonardo, Kling 이미지 Nano Banana 2.1, 영상 Omni Flash 1.2와 Veo 3.1 Lite",
+  "text": "주제 1 뉴스와 이미지, 영상 첫걸음 뉴스 용어를 익히고, 내 이야기를 이미지와 짧은 영상으로 완성 프로그램 Gemini, Google Flow, Google Vids, FigJam, Figma, HeyGen, Synthesia, Leonardo, Kling AI 모델 이미지 Nano Banana 2.1, 영상 Omni Flash 1.2와 Veo 3.1 Lite 지난 과정, 한빛시 팀 이미지와 영상 도구로 만든 가상 개표 특집 무대 순서 먼저 이어서 결과물 수업 1 오리엔테이션, 강사 소개 지난 작품 보기, 각자 소개 뉴스의 형태와 언론사 실습: 뉴스 한 편 뉴스 한 편 수업 2 첫날 결과물 발표 뉴스 자료와 프롬프트 용어 매체에 맞는 자료 찾아 배치 자료 배치표 수업 3 뉴스 영상의 구성 FigJam 스토리보드 Figma AI로 이미지 만들기, 배경 제거, 썸네일 스토리보드, 이미지 5장 수업 4 좋은 이미지 프롬프트 영상 도구 비교: Leonardo, Kling, Google Vids 이야기 10장면 만들기 Google Flow 실습 이미지 10장, 장면 영상 3개 수업 5 AI 앵커: HeyGen, Synthesia 실존 인물 사용 규칙 앵커 멘트 영상 만들기 앵커 영상 30초"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "영상 완성과 AI 도구 비교",
   "url": "course/#w2",
-  "keys": "2주차 ElevenLabs, Typecast, Suno, Udio, Vrew, CapCut, Premiere Pro, YouTube, Figma Buzz, Notebook LM, 뤼튼 edge-tts(무료 목소리) 대화 GPT, Gemini, Claude. 음악 Lyria. 목소리 SunHi, InJoon",
-  "text": "2주차 영상 완성과 AI 도구 비교 목소리, 음악, 자막을 입혀 1분 AI 뉴스 영상 공개 프로그램 ElevenLabs, Typecast, Suno, Udio, Vrew, CapCut, Premiere Pro, YouTube, Figma Buzz, Notebook LM, 뤼튼 라이브러리 edge-tts(무료 목소리) AI 모델 대화 GPT, Gemini, Claude. 음악 Lyria. 목소리 SunHi, InJoon 지난 과정, Hope 팀 AI로 만든 현장기자가 전하는 뉴스 영상 일차 오전 오후 결과물 6일차 AI 목소리: edge-tts, Typecast 음원 저작권: Suno, Udio 내레이션, Gemini로 배경음악 만들기 내레이션, 배경음악 7일차 Vrew 자동 자막 CapCut 컷 편집 세로 9:16 숏폼 편집 숏폼 1편 8일차 Premiere Pro 맛보기 YouTube 올리는 방법 1분 AI 뉴스 영상 완성과 업로드 1분 영상, YouTube 링크 9일차 ChatGPT, Gemini, Claude, 뤼튼 비교 Notebook LM으로 자료 요약 도구 비교표, 요약 노트 10일차 AI 활용 사례 조사 ① 찾기 팀별 사례 고르기, 자료 모으기 사례와 출처 목록"
+  "keys": "주제 2 ElevenLabs, Typecast, Suno, Udio, Vrew, CapCut, Premiere Pro, YouTube, Figma Buzz, Notebook LM, 뤼튼 edge-tts(무료 목소리) 대화 GPT, Gemini, Claude. 음악 Lyria. 목소리 SunHi, InJoon",
+  "text": "주제 2 영상 완성과 AI 도구 비교 목소리, 음악, 자막을 입혀 1분 AI 뉴스 영상 공개 프로그램 ElevenLabs, Typecast, Suno, Udio, Vrew, CapCut, Premiere Pro, YouTube, Figma Buzz, Notebook LM, 뤼튼 라이브러리 edge-tts(무료 목소리) AI 모델 대화 GPT, Gemini, Claude. 음악 Lyria. 목소리 SunHi, InJoon 지난 과정, Hope 팀 AI로 만든 현장기자가 전하는 뉴스 영상 순서 먼저 이어서 결과물 수업 6 AI 목소리: edge-tts, Typecast 음원 저작권: Suno, Udio 내레이션, Gemini로 배경음악 만들기 내레이션, 배경음악 수업 7 Vrew 자동 자막 CapCut 컷 편집 세로 9:16 숏폼 편집 숏폼 1편 수업 8 Premiere Pro 맛보기 YouTube 올리는 방법 1분 AI 뉴스 영상 완성과 업로드 1분 영상, YouTube 링크 수업 9 ChatGPT, Gemini, Claude, 뤼튼 비교 Notebook LM으로 자료 요약 도구 비교표, 요약 노트 수업 10 AI 활용 사례 조사 ① 찾기 팀별 사례 고르기, 자료 모으기 사례와 출처 목록"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "사례 발표와 업무 자동화",
   "url": "course/#w3",
-  "keys": "3주차 Notebook LM, Gamma, n8n, Gemini, VS Code HTML(AI가 쓴 코드 읽어 보기) GPT, Gemini",
-  "text": "3주차 사례 발표와 업무 자동화 실제 AI 서비스를 조사해 발표하고, 반복되는 일을 자동화 프로그램 Notebook LM, Gamma, n8n, Gemini, VS Code 언어 HTML(AI가 쓴 코드 읽어 보기) AI 모델 GPT, Gemini 지난 과정, Hope 팀 AI에게 맡길 일과 사람이 결정할 일을 나눈 업무 서비스 일차 오전 오후 결과물 11일차 사례 조사 ② 만들기 사례 비교 기준 우리 팀 서비스로 바꾸기 조사표, 발표자료 6장 12일차 발표 연습 사례 조사 ③ 발표와 상호평가 팀 발표 13일차 n8n의 구조: 트리거와 노드 뉴스 수집, 요약 봇 만들기 자동화 봇 1호 14일차 n8n 조건과 예약, 알림 나만의 자동화 완성과 발표 자동화 발표 15일차 바이브 코딩: AI에게 코드 부탁하는 법 주제 정하기, 첫 페이지 만들기 영상 교과 평가 첫 웹페이지"
+  "keys": "주제 3 Notebook LM, Gamma, n8n, Gemini, VS Code HTML(AI가 쓴 코드 읽어 보기) GPT, Gemini",
+  "text": "주제 3 사례 발표와 업무 자동화 실제 AI 서비스를 조사해 발표하고, 반복되는 일을 자동화 프로그램 Notebook LM, Gamma, n8n, Gemini, VS Code 언어 HTML(AI가 쓴 코드 읽어 보기) AI 모델 GPT, Gemini 지난 과정, Hope 팀 AI에게 맡길 일과 사람이 결정할 일을 나눈 업무 서비스 순서 먼저 이어서 결과물 수업 11 사례 조사 ② 만들기 사례 비교 기준 우리 팀 서비스로 바꾸기 조사표, 발표자료 6장 수업 12 발표 연습 사례 조사 ③ 발표와 상호평가 팀 발표 수업 13 n8n의 구조: 트리거와 노드 뉴스 수집, 요약 봇 만들기 자동화 봇 1호 수업 14 n8n 조건과 예약, 알림 나만의 자동화 완성과 발표 자동화 발표 수업 15 바이브 코딩: AI에게 코드 부탁하는 법 주제 정하기, 첫 페이지 만들기 영상 교과 평가 첫 웹페이지"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "웹 기초와 내 포트폴리오",
   "url": "course/#w4",
-  "keys": "4주차 VS Code, Git, GitHub, GitHub Pages, 크롬 개발자 도구(F12) HTML, CSS, JavaScript JSON",
-  "text": "4주차 웹 기초와 내 포트폴리오 내 페이지를 직접 만들어 누구나 볼 수 있는 주소로 공개 프로그램 VS Code, Git, GitHub, GitHub Pages, 크롬 개발자 도구(F12) 언어 HTML, CSS, JavaScript 자료 형식 JSON 지난 과정, 최최 팀 인터넷 주소로 누구나 접속하는 선거 사이트 일차 오전 오후 결과물 16일차 GitHub 저장소와 커밋 github.io로 공개하기 내 포트폴리오 주소 17일차 HTML: 제목, 문단, 목록, 이미지 내 소개 페이지 뼈대 HTML 페이지 18일차 CSS: 색, 간격, 배치 페이지 꾸미기, 휴대폰 화면 맞추기 꾸민 페이지 19일차 JavaScript: 변수, 조건, 함수 버튼을 누르면 움직이는 화면 움직이는 페이지 20일차 F12 개발자 도구 요청과 응답 공개 데이터를 불러와 화면에 표시 데이터 표시 페이지"
+  "keys": "주제 4 VS Code, Git, GitHub, GitHub Pages, 크롬 개발자 도구(F12) HTML, CSS, JavaScript JSON",
+  "text": "주제 4 웹 기초와 내 포트폴리오 내 페이지를 직접 만들어 누구나 볼 수 있는 주소로 공개 프로그램 VS Code, Git, GitHub, GitHub Pages, 크롬 개발자 도구(F12) 언어 HTML, CSS, JavaScript 자료 형식 JSON 지난 과정, 최최 팀 인터넷 주소로 누구나 접속하는 선거 사이트 순서 먼저 이어서 결과물 수업 16 GitHub 저장소와 커밋 github.io로 공개하기 내 포트폴리오 주소 수업 17 HTML: 제목, 문단, 목록, 이미지 내 소개 페이지 뼈대 HTML 페이지 수업 18 CSS: 색, 간격, 배치 페이지 꾸미기, 휴대폰 화면 맞추기 꾸민 페이지 수업 19 JavaScript: 변수, 조건, 함수 버튼을 누르면 움직이는 화면 움직이는 페이지 수업 20 F12 개발자 도구 요청과 응답 공개 데이터를 불러와 화면에 표시 데이터 표시 페이지"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "데이터 모으기와 기사 쓰기",
   "url": "course/#w5",
-  "keys": "5주차 Google Colab, ChatGPT, Gemini, 한국은행 ECOS Python pandas, requests, BeautifulSoup GPT, Gemini CSV",
-  "text": "5주차 데이터 모으기와 기사 쓰기 내 분야를 정하고, 자료를 모아 AI와 함께 기사 작성 프로그램 Google Colab, ChatGPT, Gemini, 한국은행 ECOS 언어 Python 라이브러리 pandas, requests, BeautifulSoup AI 모델 GPT, Gemini 자료 형식 CSV 지난 과정, WHY KOREA 팀 한국문화라는 내 분야를 과정 끝까지 발전시킨 사례 일차 오전 오후 결과물 21일차 크롤링과 robots.txt 모아도 되는 자료 확인 Colab에서 내 주제 데이터 모으기 내 주제 CSV 22일차 AI의 원리: 토큰과 환각 기사 구조와 프롬프트 보도자료로 기사 쓰기 AI 초안과 사람 첨삭 비교 제목, 첫 문장 첨삭본 23일차 정치, 경제 기사 금리, 환율, 물가 읽기 정치, 경제 기사 지침 만들기 기사 지침 1 24일차 사회, 문화 기사 인권보도준칙 사회, 문화 기사 지침 만들기 기사 지침 2 25일차 Google Colab 파이썬 자료형과 함수 pandas로 21일차 데이터 다루기 파이썬 노트 1"
+  "keys": "주제 5 Google Colab, ChatGPT, Gemini, 한국은행 ECOS Python pandas, requests, BeautifulSoup GPT, Gemini CSV",
+  "text": "주제 5 데이터 모으기와 기사 쓰기 내 분야를 정하고, 자료를 모아 AI와 함께 기사 작성 프로그램 Google Colab, ChatGPT, Gemini, 한국은행 ECOS 언어 Python 라이브러리 pandas, requests, BeautifulSoup AI 모델 GPT, Gemini 자료 형식 CSV 지난 과정, WHY KOREA 팀 한국문화라는 내 분야를 과정 끝까지 발전시킨 사례 순서 먼저 이어서 결과물 수업 21 크롤링과 robots.txt 모아도 되는 자료 확인 Colab에서 내 주제 데이터 모으기 내 주제 CSV 수업 22 AI의 원리: 토큰과 환각 기사 구조와 프롬프트 보도자료로 기사 쓰기 AI 초안과 사람 첨삭 비교 제목, 첫 문장 첨삭본 수업 23 정치, 경제 기사 금리, 환율, 물가 읽기 정치, 경제 기사 지침 만들기 기사 지침 1 수업 24 사회, 문화 기사 인권보도준칙 사회, 문화 기사 지침 만들기 기사 지침 2 수업 25 Google Colab 파이썬 자료형과 함수 pandas로 수업 21에서 모은 데이터 다루기 파이썬 노트 1"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "근거 있는 AI 기사",
   "url": "course/#w6",
-  "keys": "6주차 공공데이터포털, KOSIS, OpenAI API, Ollama, Claude Projects와 Skills Python openai, requests, python-dotenv, pandas GPT-6 Luna, Gemma 3 1B(내 컴퓨터용) CSV, JSON, 데이터베이스",
-  "text": "6주차 근거 있는 AI 기사 데이터로 사실표를 만들고, AI 초안을 원자료와 대조 프로그램 공공데이터포털, KOSIS, OpenAI API, Ollama, Claude Projects와 Skills 언어 Python 라이브러리 openai, requests, python-dotenv, pandas AI 모델 GPT-6 Luna, Gemma 3 1B(내 컴퓨터용) 자료 형식 CSV, JSON, 데이터베이스 지난 과정, 최최 팀 분석 결과를 연재 기사로 엮은 온라인 뉴스저널 기사 한 편이 나오기까지 주제 근거 모으기 AI 초안 원자료 대조 사람 승인 공개 일차 오전 오후 결과물 26일차 데이터 종류 : CSV, JSON, 데이터베이스 공공데이터포털 API로 데이터 받기, 키 숨기기 수집 데이터 27일차 OpenAI API 첫 호출 비용 아끼기 GPT-6 Luna로 기사 생성기 만들기 기사 생성기 28일차 기사 흐름: 사실표, 초안, 대조, 교열 내 분야 기사 작성 기사, 출처표 29일차 파인튜닝이란 Ollama와 Gemma로 내 컴퓨터에서 AI 실행 답변 비교표 30일차 AI 기사 검수: 숫자, 인용, 출처, 반론 고쳐 쓰기 도메인 교과 평가 검수한 기사"
+  "keys": "주제 6 공공데이터포털, KOSIS, OpenAI API, Ollama, Claude Projects와 Skills Python openai, requests, python-dotenv, pandas GPT-6 Luna, Gemma 3 1B(내 컴퓨터용) CSV, JSON, 데이터베이스",
+  "text": "주제 6 근거 있는 AI 기사 데이터로 사실표를 만들고, AI 초안을 원자료와 대조 프로그램 공공데이터포털, KOSIS, OpenAI API, Ollama, Claude Projects와 Skills 언어 Python 라이브러리 openai, requests, python-dotenv, pandas AI 모델 GPT-6 Luna, Gemma 3 1B(내 컴퓨터용) 자료 형식 CSV, JSON, 데이터베이스 지난 과정, 최최 팀 분석 결과를 연재 기사로 엮은 온라인 뉴스저널 기사 한 편이 나오기까지 주제 근거 모으기 AI 초안 원자료 대조 사람 승인 공개 순서 먼저 이어서 결과물 수업 26 데이터 종류 : CSV, JSON, 데이터베이스 공공데이터포털 API로 데이터 받기, 키 숨기기 수집 데이터 수업 27 OpenAI API 첫 호출 비용 아끼기 GPT-6 Luna로 기사 생성기 만들기 기사 생성기 수업 28 기사 흐름: 사실표, 초안, 대조, 교열 내 분야 기사 작성 기사, 출처표 수업 29 파인튜닝이란 Ollama와 Gemma로 내 컴퓨터에서 AI 실행 답변 비교표 수업 30 AI 기사 검수: 숫자, 인용, 출처, 반론 고쳐 쓰기 도메인 교과 평가 검수한 기사"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "언론 윤리와 가짜 뉴스",
   "url": "course/#w7",
-  "keys": "7주차 Google Lens, Fact Check Explorer, Content Credentials, SynthID, 언론중재위원회 누리집",
-  "text": "7주차 언론 윤리와 가짜 뉴스 법과 윤리를 배우고, 사진과 주장을 직접 검증 프로그램 Google Lens, Fact Check Explorer, Content Credentials, SynthID, 언론중재위원회 누리집 지난 과정, 입틀막 팀 의결서와 판결문 원문으로 확인한 탐사보도 일차 오전 오후 결과물 31일차 지난 교과 마무리 명예훼손, 초상권, 저작권 언론중재 사례 읽기 사례 메모 32일차 딥페이크와 AI 생성물 표시 지금까지 만든 결과물 점검 윤리 점검표 33일차 가짜 뉴스의 유형 합성 영상과 음성 사례 역이미지 검색, Google Lens, Fact Check Explorer 검증 기록 1 34일차 메타데이터, SynthID, Content Credentials 의심되는 사진과 영상 검증 검증 기록 2 35일차 비슷한 뉴스만 보이는 이유 플랫폼과 법의 대응 가짜 뉴스 구별 실습 윤리, 가짜 뉴스 평가 검증 기록지"
+  "keys": "주제 7 Google Lens, Fact Check Explorer, Content Credentials, SynthID, 언론중재위원회 누리집",
+  "text": "주제 7 언론 윤리와 가짜 뉴스 법과 윤리를 배우고, 사진과 주장을 직접 검증 프로그램 Google Lens, Fact Check Explorer, Content Credentials, SynthID, 언론중재위원회 누리집 지난 과정, 입틀막 팀 의결서와 판결문 원문으로 확인한 탐사보도 순서 먼저 이어서 결과물 수업 31 지난 교과 마무리 명예훼손, 초상권, 저작권 언론중재 사례 읽기 사례 메모 수업 32 딥페이크와 AI 생성물 표시 지금까지 만든 결과물 점검 윤리 점검표 수업 33 가짜 뉴스의 유형 합성 영상과 음성 사례 역이미지 검색, Google Lens, Fact Check Explorer 검증 기록 1 수업 34 메타데이터, SynthID, Content Credentials 의심되는 사진과 영상 검증 검증 기록 2 수업 35 비슷한 뉴스만 보이는 이유 플랫폼과 법의 대응 가짜 뉴스 구별 실습 윤리, 가짜 뉴스 평가 검증 기록지"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "파이썬 데이터 분석",
   "url": "course/#w8",
-  "keys": "8주차 BigKinds, Google Colab Python pandas, NumPy, scikit-learn, Matplotlib, joblib 선형 회귀, K-Means, BERT, 코사인 유사도",
-  "text": "8주차 파이썬 데이터 분석 표에서 이야기를 찾고, 기사 속 숫자가 맞는지 확인 프로그램 BigKinds, Google Colab 언어 Python 라이브러리 pandas, NumPy, scikit-learn, Matplotlib, joblib 모델과 분석법 선형 회귀, K-Means, BERT, 코사인 유사도 지난 과정, 한일 팀 공식 통계를 같은 해끼리 맞춰 비교한 분석 일차 오전 오후 결과물 36일차 BigKinds로 기사 찾기 pandas로 표 불러오기, 고르기, 정렬 분석 노트 1 37일차 빈칸 처리와 분석 순서 묶어서 비교하기, 내 데이터 정리 정리한 데이터 38일차 상관관계, 표본, 여론조사 오차 여론조사 기사 숫자 검증 숫자 검증표 39일차 머신러닝이란 비슷한 것끼리 묶기: K-Means scikit-learn으로 예측 감정 분석: BERT와 GPT 비교 분석 결과 40일차 Olist 쇼핑몰 데이터 살펴보기 추천 시스템 맛보기 Olist 분석 노트"
+  "keys": "주제 8 BigKinds, Google Colab Python pandas, NumPy, scikit-learn, Matplotlib, joblib 선형 회귀, K-Means, BERT, 코사인 유사도",
+  "text": "주제 8 파이썬 데이터 분석 표에서 이야기를 찾고, 기사 속 숫자가 맞는지 확인 프로그램 BigKinds, Google Colab 언어 Python 라이브러리 pandas, NumPy, scikit-learn, Matplotlib, joblib 모델과 분석법 선형 회귀, K-Means, BERT, 코사인 유사도 지난 과정, 한일 팀 공식 통계를 같은 해끼리 맞춰 비교한 분석 순서 먼저 이어서 결과물 수업 36 BigKinds로 기사 찾기 pandas로 표 불러오기, 고르기, 정렬 분석 노트 1 수업 37 빈칸 처리와 분석 순서 묶어서 비교하기, 내 데이터 정리 정리한 데이터 수업 38 상관관계, 표본, 여론조사 오차 여론조사 기사 숫자 검증 숫자 검증표 수업 39 머신러닝이란 비슷한 것끼리 묶기: K-Means scikit-learn으로 예측 감정 분석: BERT와 GPT 비교 분석 결과 수업 40 Olist 쇼핑몰 데이터 살펴보기 추천 시스템 맛보기 Olist 분석 노트"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "팩트체크 챗봇",
   "url": "course/#w9",
-  "keys": "9주차 VS Code, Streamlit Cloud, GitHub Python BeautifulSoup, Selenium, Chroma, LangChain, Streamlit GPT-6 Luna RAG, 임베딩, 벡터 데이터베이스",
-  "text": "9주차 팩트체크 챗봇 내가 모은 자료에서 근거를 찾아 답하는 챗봇 완성 프로그램 VS Code, Streamlit Cloud, GitHub 언어 Python 라이브러리 BeautifulSoup, Selenium, Chroma, LangChain, Streamlit AI 모델 GPT-6 Luna 핵심 기술 RAG, 임베딩, 벡터 데이터베이스 지난 과정, Trio 팀 답변마다 근거를 붙인 데이터 탐색 서비스 일차 오전 오후 결과물 41일차 크롤링 심화: BeautifulSoup, Selenium 뉴스와 통계 페이지 모으기 수집 프로그램 42일차 실시간 데이터와 속보 자동으로 모으기 자동 수집 결과 43일차 임베딩과 벡터 : 뜻으로 찾는 검색 Chroma로 기사 저장소 만들기 기사 저장소 44일차 LangChain의 구조 근거 찾아 답하기 근거 없으면 답하지 않기 챗봇 1호 45일차 Streamlit으로 웹 화면 만들기 챗봇 공개와 발표 챗봇 주소"
+  "keys": "주제 9 VS Code, Streamlit Cloud, GitHub Python BeautifulSoup, Selenium, Chroma, LangChain, Streamlit GPT-6 Luna RAG, 임베딩, 벡터 데이터베이스",
+  "text": "주제 9 팩트체크 챗봇 내가 모은 자료에서 근거를 찾아 답하는 챗봇 완성 프로그램 VS Code, Streamlit Cloud, GitHub 언어 Python 라이브러리 BeautifulSoup, Selenium, Chroma, LangChain, Streamlit AI 모델 GPT-6 Luna 핵심 기술 RAG, 임베딩, 벡터 데이터베이스 지난 과정, Trio 팀 답변마다 근거를 붙인 데이터 탐색 서비스 순서 먼저 이어서 결과물 수업 41 크롤링 심화: BeautifulSoup, Selenium 뉴스와 통계 페이지 모으기 수집 프로그램 수업 42 실시간 데이터와 속보 자동으로 모으기 자동 수집 결과 수업 43 임베딩과 벡터 : 뜻으로 찾는 검색 Chroma로 기사 저장소 만들기 기사 저장소 수업 44 LangChain의 구조 근거 찾아 답하기 근거 없으면 답하지 않기 챗봇 1호 수업 45 Streamlit으로 웹 화면 만들기 챗봇 공개와 발표 챗봇 주소"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "데이터 시각화",
   "url": "course/#w10",
-  "keys": "10주차 Google Colab, Power BI, VS Code, Node.js, Claude Code Python, JavaScript Matplotlib, Seaborn, koreanize-matplotlib, Remotion, React",
-  "text": "10주차 데이터 시각화 질문에 맞는 그래프를 고르고, 움직이는 화면까지 제작 프로그램 Google Colab, Power BI, VS Code, Node.js, Claude Code 언어 Python, JavaScript 라이브러리 Matplotlib, Seaborn, koreanize-matplotlib, Remotion, React 지난 과정, 최최 팀 보호구역과 사고 지점을 겹쳐 본 교통안전 지도 일차 오전 오후 결과물 46일차 질문에 맞는 그래프 고르기 Matplotlib, Seaborn으로 그래프 그리기 그래프 3종 47일차 속기 쉬운 그래프 축, 단위, 출처 기사용 그래프 다듬기 기사용 그래프 48일차 Power BI에 데이터 넣기 첫 대시보드 만들기 대시보드 1호 49일차 Power BI 지도와 테마 대시보드 완성과 게시 대시보드 50일차 Remotion: 코드로 만드는 영상 그래프를 움직이는 영상으로 움직이는 그래프"
+  "keys": "주제 10 Google Colab, Power BI, VS Code, Node.js, Claude Code Python, JavaScript Matplotlib, Seaborn, koreanize-matplotlib, Remotion, React",
+  "text": "주제 10 데이터 시각화 질문에 맞는 그래프를 고르고, 움직이는 화면까지 제작 프로그램 Google Colab, Power BI, VS Code, Node.js, Claude Code 언어 Python, JavaScript 라이브러리 Matplotlib, Seaborn, koreanize-matplotlib, Remotion, React 지난 과정, 최최 팀 보호구역과 사고 지점을 겹쳐 본 교통안전 지도 순서 먼저 이어서 결과물 수업 46 질문에 맞는 그래프 고르기 Matplotlib, Seaborn으로 그래프 그리기 그래프 3종 수업 47 속기 쉬운 그래프 축, 단위, 출처 기사용 그래프 다듬기 기사용 그래프 수업 48 Power BI에 데이터 넣기 첫 대시보드 만들기 대시보드 1호 수업 49 Power BI 지도와 테마 대시보드 완성과 게시 대시보드 수업 50 Remotion: 코드로 만드는 영상 그래프를 움직이는 영상으로 움직이는 그래프"
  },
  {
-  "lesson": "지난 작품과 주차별 수업",
+  "lesson": "지난 작품과 수업 순서",
   "title": "데이터 기사 완성",
   "url": "course/#w11",
-  "keys": "11주차 Figma, Power BI, Google Colab Python pandas, Matplotlib",
-  "text": "11주차 데이터 기사 완성 배운 것을 모아 기사 한 편으로 정리하고 프로젝트 준비 프로그램 Figma, Power BI, Google Colab 언어 Python 라이브러리 pandas, Matplotlib 지난 과정, 22대총선 팀 시·도별 투표율을 한눈에 비교한 화면 일차 오전 오후 결과물 51일차 데이터로 이야기하기 핵심 메시지 뽑기 데이터 기사, Figma 카드뉴스 만들기 팩트체킹, 시각화 평가 데이터 기사, 카드뉴스 다음 순서 52일차부터 팀 프로젝트 3개 시작"
+  "keys": "주제 11 Figma, Power BI, Google Colab Python pandas, Matplotlib",
+  "text": "주제 11 데이터 기사 완성 배운 것을 모아 기사 한 편으로 정리하고 프로젝트 준비 프로그램 Figma, Power BI, Google Colab 언어 Python 라이브러리 pandas, Matplotlib 지난 과정, 22대총선 팀 시·도별 투표율을 한눈에 비교한 화면 순서 먼저 이어서 결과물 수업 51 데이터로 이야기하기 핵심 메시지 뽑기 데이터 기사, Figma 카드뉴스 만들기 팩트체킹, 시각화 평가 데이터 기사, 카드뉴스 다음 순서 수업 51 다음은 팀 프로젝트 3개"
  },
  {
   "lesson": "데이터와 데이터베이스",
