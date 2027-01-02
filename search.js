@@ -2620,6 +2620,314 @@ const PAGES=[
   "text": "내 뉴스 채널 한 줄 기획 오늘 쓴 뉴스를 어떤 채널에서 이어 갈지 정하는 마무리 누구에게 무슨 소식을 어떤 형식으로 어디에서 \"○○에게 ○○ 소식을 단신 형식으로 전하는 유튜브 채널\""
  },
  {
+  "lesson": "GitHub 시작하기",
+  "title": "Git과 GitHub의 차이",
+  "url": "github-start/#diff",
+  "keys": "github 깃허브 git 깃 시작 기초 개념 차이",
+  "text": "Git과 GitHub의 차이 이름은 비슷하지만 하는 일이 다른 두 가지 Git 내 컴퓨터의 프로그램 작업 기록 남기기 게임의 세이브 기능 GitHub 인터넷 사이트 기록 보관과 공유 작업 기록용 클라우드 쓰는 이유 예 예전 상태로 돌아가기 실수로 지운 문단 되살리기 파일 하나로 관리 최종, 진짜최종, 진짜진짜최종 파일 정리 포트폴리오 링크 하나로 작업 공개 함께 작업 팀원이 고친 내용 합치기"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "꼭 알아야 할 용어 7개",
+  "url": "github-start/#terms",
+  "keys": "github 깃허브 git 깃 시작 기초 레포 저장소 커밋 푸시 풀 클론 브랜치 머지 용어",
+  "text": "꼭 알아야 할 용어 7개 처음에는 위 네 개만 알아도 충분 용어 쉬운 말 뜻 Repository 저장소 프로젝트 폴더 하나. 파일과 기록 보관 Commit 세이브 포인트 지금 상태를 한 줄 설명과 함께 저장 Push 올리기 내 컴퓨터 → GitHub Pull 받기 GitHub → 내 컴퓨터 Clone 통째로 복사 저장소를 내 컴퓨터에 처음 내려받기 Branch 갈래 원본을 두고 따로 작업하는 길 Merge 합치기 갈래의 작업을 원본에 반영"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "파일이 GitHub에 올라가는 흐름",
+  "url": "github-start/#flow",
+  "keys": "github 깃허브 git 깃 시작 기초 스테이징 add commit push 흐름",
+  "text": "파일이 GitHub에 올라가는 흐름 장바구니에 담고, 저장하고, 올리기 작업 폴더파일 고치기 add →장바구니저장할 파일 담기 commit →내 컴퓨터 기록세이브 포인트 push →GitHub인터넷 저장소 반대 방향 GitHub → 내 컴퓨터는 git pull 하나 웹에서 작업 GitHub 사이트에서 고치면 commit 한 번으로 바로 저장"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "새 저장소 만들기",
+  "url": "github-start/#new",
+  "keys": "github 깃허브 git 깃 시작 기초 repository 만들기 생성 public",
+  "text": "1 새 저장소 만들기웹 GitHub 오른쪽 위 + 버튼에서 시작 + 누르고 New repository 새 저장소 설정 1 이름 입력. 초록색 available 확인 2 Public 고르기 3 Add README를 On으로 4 Python 작업이면 .gitignore에서 Python 고르기 마지막 맨 아래 초록색 Create repository 화면의 journey-st 내 화면에서는 내 아이디"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "파일 올리기",
+  "url": "github-start/#upload",
+  "keys": "github 깃허브 git 깃 시작 기초 업로드 upload add file 드래그",
+  "text": "2 파일 올리기웹 끌어다 놓기만 하면 완료 Add file에서 Upload files 또는 Create new file 1 파일 끌어다 놓기 2 무엇을 했는지 한 줄 3 Commit changes 누르기"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "기록 보기",
+  "url": "github-start/#history",
+  "keys": "github 깃허브 git 깃 시작 기초 commits 커밋 기록 이력 diff",
+  "text": "3 기록 보기웹 파일 목록 오른쪽 위의 Commits 시계 모양 Commits 커밋 하나를 누른 화면. 1 빨강은 지운 줄, 2 초록은 새 줄 한 줄 설명 \"수정\"보다 \"차트 제목 수정\"처럼 구체적으로"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "ZIP으로 받기",
+  "url": "github-start/#zip",
+  "keys": "github 깃허브 git 깃 시작 기초 zip 다운로드 내려받기 예전 버전",
+  "text": "4 ZIP으로 받기웹 지금 파일도, 예전 파일도 가능 1 초록색 Code, 2 Download ZIP 예전 파일 받기. 1 커밋 찾기, 2 <> 누르고 Download ZIP"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "저장소를 내 컴퓨터로 가져오기",
+  "url": "github-start/#clone",
+  "keys": "github 깃허브 git 깃 시작 기초 clone 클론 vscode 터미널 config",
+  "text": "5 저장소를 내 컴퓨터로 가져오기VS Code VS Code 메뉴 Terminal → New Terminal 1 Code 누르기, 2 주소 복사 done이 나오면 완료 처음 한 번만. Git 확인과 이름 등록 git --version git config --global user.name \"[이름]\" git config --global user.email \"[GitHub 가입 이메일]\" 복사 저장할 폴더로 가서 내려받기 cd C:\\workspace git clone https://github.com/[아이디]/[저장소].git 복사 다음 VS Code에서 File → Open Folder로 받은 폴더 열기"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "고치고, 저장하고, 올리기",
+  "url": "github-start/#commit",
+  "keys": "github 깃허브 git 깃 시작 기초 add commit push 소스제어 sync",
+  "text": "6 고치고, 저장하고, 올리기VS Code 왼쪽 갈래 모양 아이콘이 소스 제어 U는 새 파일, M은 고친 파일 1 파일 고치고 Ctrl+S 2 왼쪽 소스 제어 아이콘 누르기 3 바뀐 파일 옆 + 로 담기 4 메시지 쓰고 Commit 5 Sync Changes로 올리기 같은 일을 명령어로 git status git add . git commit -m \"[무엇을 했는지]\" git push 복사 주의 Commit만 하면 아직 내 컴퓨터에만 저장. Sync Changes까지 눌러야 GitHub에 반영"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "GitHub에서 바뀐 내용 받기",
+  "url": "github-start/#pull",
+  "keys": "github 깃허브 git 깃 시작 기초 pull rejected 거절 vim 받기",
+  "text": "7 GitHub에서 바뀐 내용 받기VS Code 작업 시작 전에 받기, 끝나면 올리기 아래 화살표 숫자는 받을 커밋 개수 git pull 복사 push가 거절될 때 GitHub에 내가 모르는 커밋이 있는 상태. pull 먼저, 그다음 push 이상한 글자 화면 고장이 아니라 합치기 메시지 확인 화면. Esc, :wq, Enter"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "소스 제어 버튼 지도",
+  "url": "github-start/#buttons",
+  "keys": "github 깃허브 git 깃 시작 기초 버튼 메뉴 위치",
+  "text": "소스 제어 버튼 지도VS Code 명령어 대신 누르는 버튼 번호 하는 일 1 소스 제어 열기 2 · 11 브랜치 바꾸기 3 · 12 받기와 올리기 한 번에 4 전체 메뉴 5 Commit 6 새로고침 7 지금 위치 찾기 8 새 커밋이 있는지 확인만 9 받기 (pull) 10 올리기 (push)"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "올리면 안 되는 파일",
+  "url": "github-start/#ignore",
+  "keys": "github 깃허브 git 깃 시작 기초 gitignore api 키 보안 env",
+  "text": "8 올리면 안 되는 파일 .gitignore에 적은 파일은 올라가지 않음 한 줄에 파일 이름 하나. # 줄은 메모 올리지 않기 이유 .env, API 키 누구나 가져가 쓸 수 있음 이름, 연락처 파일 개인정보 공개 100MB 넘는 파일 push 거절 키를 올렸다면 지우기보다 새 키 발급이 먼저. 지운 커밋도 한동안 볼 수 있음"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "브랜치와 합치기",
+  "url": "github-start/#branch",
+  "keys": "github 깃허브 git 깃 시작 기초 branch 브랜치 merge switch 갈래",
+  "text": "9 브랜치와 합치기 원본(main)은 두고 갈래에서 작업 feature/chart 갈래에서 작업갈라지기합치기(merge)main갈래 만들고 올리기 git switch -c feature/chart git push -u origin feature/chart 복사 main에 합치기 git switch main git pull git merge feature/chart git push 복사 이름 규칙 예 작업 종류/내용 feature/chart, fix/typo 이름/내용 kim/headline, lee/chart 공통 영어 소문자, 띄어쓰기 대신 - 웹에서 합치기: PR 수업"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "충돌이 나도 괜찮음",
+  "url": "github-start/#conflict",
+  "keys": "github 깃허브 git 깃 시작 기초 conflict 충돌 accept merge editor",
+  "text": "10 충돌이 나도 괜찮음 같은 줄을 둘이 다르게 고쳤을 때 나오는 질문 번호 뜻 1 충돌이 난 파일 2 Accept 버튼. 하나 골라 누르기 3 내가 고친 것 (Current) 4 팀원이 고친 것 (Incoming) 5 나란히 보며 고르는 화면 6 충돌 먼저 해결하라는 알림 고른 뒤 저장 → + 담기 → Commit → Sync Changes"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "되돌리기",
+  "url": "github-start/#undo",
+  "keys": "github 깃허브 git 깃 시작 기초 revert reset restore 취소 복구",
+  "text": "11 되돌리기 안전한 방법부터 위에서 아래로 상황 명령어 기록 저장한 수정 취소(커밋 전) git restore 파일이름 변화 없음 방금 커밋 메시지 고치기(올리기 전) git commit --amend -m \"새 메시지\" 마지막 커밋 교체 올린 커밋 되돌리기 git revert 커밋번호 되돌린 커밋 추가 주의 --force와 reset --hard는 기록이나 작업이 사라질 수 있음. 팀 저장소의 main에서는 쓰지 않기"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "팀원 초대",
+  "url": "github-start/#team",
+  "keys": "github 깃허브 git 깃 시작 기초 collaborator 초대 권한 organization 팀 role",
+  "text": "12 팀원 초대 저장소 Settings → Collaborators → Add people 아이디 검색저장소 주인 →초대 메일7일 안에 수락 →함께 작업push 가능 저장소 역할 할 수 있는 일 맞는 사람 Read 보기, 의견 남기기 참관자 Triage 이슈와 PR 정리 일정 담당 Write 올리기, 합치기 팀원 Maintain Write와 운영 설정 팀장 Admin 모든 설정, 삭제 관리자 역할 나누기 개인 저장소는 모두 같은 권한. 역할을 나누려면 팀 계정(Organization) 사용"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "명령어 한 장 요약",
+  "url": "github-start/#cmd",
+  "keys": "github 깃허브 git 깃 시작 기초 명령어 요약 치트시트",
+  "text": "명령어 한 장 요약 필요할 때 찾아보기 명령어 하는 일 git clone 주소 저장소 내려받기 git status 바뀐 파일 확인 git add . 모두 담기 git commit -m \"메시지\" 저장 git push 올리기 git pull 받기 git log --oneline 기록 보기 git branch 갈래 목록 git switch 이름 갈래 이동 git merge 이름 합치기"
+ },
+ {
+  "lesson": "GitHub 시작하기",
+  "title": "실습과 다음 수업",
+  "url": "github-start/#do",
+  "keys": "github 깃허브 git 깃 시작 기초 실습 과제 다음",
+  "text": "실습과 다음 수업 명령어 없이 웹에서 먼저 저장소 하나 만들기 파일 하나 올리기 파일을 고치고 한 줄 설명과 함께 저장 Commits에서 바뀐 줄 확인 Download ZIP으로 받아 보기 포트폴리오 페이지 만들기!github 포트폴리오 페이지로 바꾸기라벨PR오류 해결"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "오늘 만들 것",
+  "url": "portfolio-page/#goal",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 목표 완성 순서",
+  "text": "오늘 만들 것 링크 하나로 보여 주는 내 사이트 완성 예시 고르기예시 3개 중 하나 →올리기내 저장소에 →공개하기Pages →바꾸기내 내용으로 완성 예시 열기예시 저장소 보기"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "예시 고르고 파일 받기",
+  "url": "portfolio-page/#pick",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 스타일 템플릿 예시 zip 다운로드",
+  "text": "1 예시 고르고 파일 받기 마음에 드는 것 하나만 1. 사이드바형 왼쪽 메뉴, 한 화면에 작업 하나 파일 받기크게 보기2. 발표형 발표 자료처럼 한 장씩 넘기기 파일 받기크게 보기3. 카테고리형 분야별로 묶은 큰 번호 표지 파일 받기크게 보기압축 풀기 받은 ZIP은 먼저 압축 풀기. 압축 푸는 방법 들어 있는 것 index.html 하나와 그림 파일 참고 사이트에서 비교하기"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "저장소 만들기",
+  "url": "portfolio-page/#repo",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 new repository public 생성",
+  "text": "2 저장소 만들기 GitHub 로그인 후 오른쪽 위 + 버튼 1 + 누르기, 2 New repository 1 이름: my-portfolio 2 설명: 한 줄 소개 3 Public 고르기 4 Add README를 On으로 5 Create repository 누르기 Public인 이유 무료 계정은 공개 저장소만 사이트로 만들 수 있음 화면의 journey-st 내 화면에서는 내 아이디"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "파일 올리기",
+  "url": "portfolio-page/#upload",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 upload index.html 드래그 업로드",
+  "text": "3 파일 올리기 압축을 푼 폴더 안의 파일을 모두 선택해 끌어다 놓기 1 Add file, 2 Upload files 1 파일을 모두 끌어다 놓기 2 목록에 index.html이 있는지 확인 3 무엇을 했는지 한 줄 4 Commit changes 누르기 첫 화면에 index.html이 바로 보이면 성공 주의 폴더째 올리면 index.html이 폴더 안으로 들어가 사이트가 열리지 않음. 폴더를 열고 파일만 선택"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "사이트로 공개하기",
+  "url": "portfolio-page/#pages",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 github pages 배포 공개 주소 settings",
+  "text": "4 사이트로 공개하기 저장소의 Settings → Pages 1 Settings 누르기 2 왼쪽 메뉴에서 Pages 3 None을 main으로 바꾸기 4 Save 누르기 1 1~2분 뒤 새로고침하면 나타나는 내 주소 2 Visit site로 열기 내 주소 https://아이디 .github.io/저장소이름 /"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "이름 바꾸기",
+  "url": "portfolio-page/#edit",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 연필 수정 replace 찾기 바꾸기 이름",
+  "text": "5 이름 바꾸기 GitHub 화면에서 바로 고치기 1 index.html 누르기, 2 연필 누르기 1 글 안을 한 번 누르고 Ctrl+F(맥은 Cmd+F), 위 칸에 홍길동 2 아래 칸에 내 이름 3 Replace All 누르기 오른쪽 위 초록색 Commit changes를 누르면 나오는 창 1 무엇을 바꿨는지 한 줄 2 Commit changes 누르기 되돌리기 Commits 기록에서 바꾸기 전 내용 확인 가능"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "같은 방법으로 바꿀 낱말",
+  "url": "portfolio-page/#words",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 낱말 단어 이메일 개인정보",
+  "text": "6 같은 방법으로 바꿀 낱말 찾을 말을 복사해 위 칸에 붙여 넣기 찾을 말 바꿀 내용 홍길동 한글 이름 Hong Gildong 영어 이름 (1번, 2번 예시) HONG 왼쪽 위 이름 (3번 예시) hong@example.com 공개해도 되는 이메일 github.com/hong 내 GitHub 주소 한국대학교 미디어학과 학교나 교육 과정 아직 채울 내용이 없을 때 예시 프로젝트 제목 앞에 [준비 중] 표시. 하지 않은 일과 숫자는 그대로 두지 않기 지우기 생년, 전화번호, 집 주소는 공개 사이트에 넣지 않기"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "사진 바꾸기",
+  "url": "portfolio-page/#photo",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 이미지 프로필 사진 캡처",
+  "text": "7 사진 바꾸기 그림도 이름 바꾸기와 같은 방법 1 내 사진 이름을 profile.jpg로 바꾸고 Upload files로 올리기 2 index.html에서 profile.svg를 찾아 profile.jpg로 Replace All 3 Commit changes 누르기 파일 들어가는 자리 profile.svg 프로필 사진 (1번, 3번 예시) chat.svg 챗봇 화면 dashboard.svg 대시보드 화면 report.svg 기사 화면 video.svg 영상 화면 workflow.svg 자동화 화면 사진 직접 찍었거나 사용 허락을 받은 것만"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "결과 확인",
+  "url": "portfolio-page/#done",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 확인 새로고침 전후",
+  "text": "8 결과 확인 1~2분 뒤 사이트에서 새로고침 바꾸기 전 바꾼 뒤 그대로라면 Ctrl+Shift+R로 강력 새로고침"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "AI로 내용 채우기",
+  "url": "portfolio-page/#ai",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 프롬프트 ai 채우기 gemini chatgpt",
+  "text": "AI로 내용 채우기 index.html 내용을 함께 붙여 넣고 요청 아래는 내 포트폴리오 사이트의 index.html 코드야. 디자인은 그대로 두고 글만 내 내용으로 바꿔 줘. [내 정보] - 이름: [이름] - 희망 직무: [예: 영상 콘텐츠 기획] - 쓸 수 있는 도구: [예: Gemini, CapCut, Python] - 프로젝트 1: [제목 / 무엇을 만들었나 / 내 역할 / 링크] - 프로젝트 2: [제목 / 무엇을 만들었나 / 내 역할 / 링크] [지킬 것] - 내가 주지 않은 경험과 숫자는 지어내지 말고 [ ]로 비워 둬. - 프로젝트가 2개보다 많으면 나머지는 지워 줘. - 바로 붙여 넣을 수 있게 전체 코드를 줘. [index.html 코드] [여기에 코드 붙여 넣기] 복사 확인 받은 코드를 올리기 전에 이름, 링크, 숫자를 직접 확인"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "막힐 때",
+  "url": "portfolio-page/#help",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 404 오류 안 됨 문제 해결",
+  "text": "막힐 때 자주 만나는 상황 이런 화면 이렇게 404가 나옴 2분 기다린 뒤 새로고침. 저장소 첫 화면에 index.html이 있는지 확인 그림이 안 보임 그림 파일도 함께 올렸는지, 이름이 같은지 확인. 대문자와 소문자도 구분 Pages에서 main이 안 보임 파일을 하나 이상 올렸는지 확인 Settings가 안 보임 로그인 상태와 내 저장소인지 확인 README 내용만 보임 index.html 이름과 위치 확인"
+ },
+ {
+  "lesson": "포트폴리오 페이지 만들기!",
+  "title": "실습",
+  "url": "portfolio-page/#do",
+  "keys": "github pages 깃허브 포트폴리오 사이트 홈페이지 과제 제출",
+  "text": "실습 끝나면 주소를 과제 시트에 올리기 예시 하나 고르고 압축 풀기 my-portfolio 저장소 만들기 파일 올리기 Pages에서 main 고르고 Save 내 이름으로 바꾸기 휴대폰에서 내 주소 열어 보기 다음: github 포트폴리오 페이지로 바꾸기GitHub 시작하기"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "바꾸기 전과 후",
+  "url": "github-profile/#goal",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 전후 비교 목표",
+  "text": "바꾸기 전과 후 같은 계정, 메뉴 몇 번 누른 차이 전: 빈 첫 화면 후: 소개, 프로젝트, 링크 예시 첫 화면 열기"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "어디를 누르면 무엇이 바뀔까",
+  "url": "github-profile/#map",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 지도 메뉴 위치",
+  "text": "어디를 누르면 무엇이 바뀔까 번호를 누르면 방법으로 이동 번호 자리 누르는 곳 1 사진 Settings → Profile picture 2 이름, 소개, 링크 Edit profile 3 첫 화면 소개 글 내 아이디와 같은 이름의 저장소 4 대표 작업 Customize your pins 5 저장소 한 줄 소개 About 옆 톱니바퀴 6 저장소 설명 글 README 옆 연필"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "사진, 이름, 소개 바꾸기",
+  "url": "github-profile/#edit",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 edit profile 이름 bio 사진 링크",
+  "text": "1 사진, 이름, 소개 바꾸기내 계정 오른쪽 위 내 사진 → Profile → Edit profile 1 Edit profile 누르기 번호 칸 예시 1 Name 김하늘 2 Bio 데이터로 묻고, 뉴스로 답하는 AI 데이터 저널리스트 3 Company, Location AI 데이터 저널리스트 과정, Seoul, Korea 4 Website 내 포트폴리오 주소 5 Save 저장 Bio 예시. 한 줄만 골라 쓰기 데이터로 묻고, 뉴스로 답하는 AI 데이터 저널리스트 [관심 분야] 이야기를 영상과 글로 만드는 콘텐츠 기획자 [도구]로 뉴스를 쉽게 풀어 쓰는 사람 복사 사진: Settings → Public profile → 사진의 Edit → Upload a photo"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "첫 화면 소개 글 만들기",
+  "url": "github-profile/#readme",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 프로필 readme special 아이디 저장소",
+  "text": "2 첫 화면 소개 글 만들기내 계정 내 아이디와 똑같은 이름의 저장소를 만들면 첫 화면에 나타남 1 저장소 이름에 내 아이디 그대로 입력 2 special 안내가 나오면 맞게 쓴 것 3 Public 고르기 4 Add README를 On으로 바꾸고 Create repository 다음 만들어진 저장소에서 README 옆 연필 누르기"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "예시 글 채우기",
+  "url": "github-profile/#fill",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 마크다운 markdown 작성 편집 preview",
+  "text": "3 예시 글 채우기내 계정 칸을 바꾸면 오른쪽 글이 함께 바뀜. 지금은 예시 그대로 복사해도 됨 이름 한 줄 소개 프로젝트 1 프로젝트 1 과정 프로젝트 1 주소 프로젝트 2 프로젝트 2 과정 프로젝트 2 주소 도구 (쉼표로 구분) 이메일 포트폴리오 주소 # 안녕하세요, 김하늘입니다 **데이터로 묻고, 뉴스로 답하는 AI 데이터 저널리스트** ## 대표 프로젝트 | 프로젝트 | 만든 과정 | 보기 | |---|---|---| | 우리 동네 날씨 뉴스 | 기온 데이터 → 비교 → 차트 기사 | [보기](https://github.com/journey-st/sample-weather-news) | | 30초 뉴스 영상 | 기사 → 대본 → 장면 → 자막 영상 | [보기](https://github.com/journey-st/sample-news-video) | ## 사용 도구 `Gemini` `ChatGPT` `CapCut` `Python` `GitHub` ## 연락처 hello@example.com · [포트폴리오 보기](https://journey-st.github.io/my-portfolio/) 복사 1 원래 글을 지우고 복사한 글 붙여 넣기 2 Preview로 미리 보기 3 Commit changes 누르기 Preview 화면 기호 모양 # 글자 큰 제목 ## 글자 작은 제목 **글자** 굵은 글씨 [글자](주소) 누르는 링크 | 칸 | 칸 | 표"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "대표 작업 고정하기",
+  "url": "github-profile/#pins",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 pinned 핀 고정 순서",
+  "text": "4 대표 작업 고정하기내 계정 · 팀 계정 첫 화면에 가장 먼저 보일 저장소 고르기 내 계정은 Customize your pins, 팀 계정은 Customize pins 1 보여 줄 저장소 체크. 6개까지 2 Save pins 누르기 카드 오른쪽 점 여섯 개를 끌어 순서 바꾸기 순서 가장 보여 주고 싶은 작업을 맨 앞에"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "저장소 한 줄 소개 바꾸기",
+  "url": "github-profile/#about",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 about description topics 톱니바퀴 website",
+  "text": "5 저장소 한 줄 소개 바꾸기저장소 저장소마다 About 옆 톱니바퀴 톱니바퀴 누르기 1 Description: 한 줄 소개 2 Use your GitHub Pages website 체크 3 Topics: portfolio, data-journalism 4 Releases, Packages 체크 풀기. 빈 칸 숨기기 5 Save changes 누르기 바뀐 화면 한 줄 소개 공식 문제 →데이터 →분석 →결과 예시. 저장소마다 한 줄 날씨 숫자를 우리 지역 뉴스로 | 기온 데이터 → 비교 → 차트 기사 긴 기사를 30초 영상으로 | 기사 → 대본 → 장면 → 자막 영상 [궁금한 점] | [쓴 자료] → [한 일] → [만든 것] 복사 기호 이모지보다 → · | ★ 같은 기호가 깔끔함. 이모지는 대표 저장소 1~2개에만"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "저장소 설명 글 바꾸기",
+  "url": "github-profile/#repo",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 readme 설명 저장소 연필",
+  "text": "6 저장소 설명 글 바꾸기저장소 README 오른쪽 연필 연필 누르기 예시 글을 넣은 뒤 복사해서 [ ] 자리만 바꾸기 # [프로젝트 이름] **[한 줄 소개]** 보기: [사이트나 영상 주소] ## 만든 이유 [어떤 점이 궁금했나] ## 만든 과정 [자료 모으기] → [정리] → [만들기] ## 내 역할 [내가 맡은 일] ## 출처 [데이터, 사진, 음악 출처와 AI 사용 표시] 복사"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "더 바꿀 수 있는 메뉴",
+  "url": "github-profile/#more",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 status achievements 잔디 contribution 테마 다크모드",
+  "text": "더 바꿀 수 있는 메뉴 필요한 것만 골라서 상태 메시지: 사진 옆 웃는 얼굴. 1 내용 쓰기, 2 Set status 배지 숨기기: Settings → Public profile 아래쪽. 1 체크 풀기, 2 저장 잔디: 1 Contribution settings, 2 비공개 활동도 함께 표시 화면 색: Settings → Appearance → Theme mode. 내 화면에만 적용"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "팀 계정 꾸미기",
+  "url": "github-profile/#org",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 organization 팀 .github profile",
+  "text": "팀 계정 꾸미기팀 계정 팀 계정(Organization)은 누르는 곳이 조금 다름 1 팀 계정의 Settings 2 Description: 팀 한 줄 소개 3 URL: 팀 프로젝트 주소 4 Upload new picture: 팀 사진. 맨 아래 Update profile로 저장 소개 글: 저장소 이름을 .github로 만들기 내 계정 팀 계정 소개 글 저장소 내 아이디와 같은 이름 .github 글 위치 README.md profile/README.md 이름과 소개 Edit profile Settings 고정 Customize your pins Customize pins 파일 위치 .github 저장소에서 Add file → Create new file, 이름에 profile/README.md 입력"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "참고할 첫 화면",
+  "url": "github-profile/#see",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 참고 예시 링크 훈련생 csy04x2 YuNi-100 kimtae7082",
+  "text": "참고할 첫 화면 지난 과정 훈련생의 실제 GitHub. 눌러서 구경하기 GitHub 눈여겨볼 점 csy04x2 첫 줄의 한 문장 소개, 프로젝트와 내가 한 일을 정리한 표 YuNi-100 맨 위 배너 그림, 영상 작업을 그림으로 보여 주는 구성 kimtae7082-blip 문제 → 데이터 → 분석 → 결과 순서의 표, ★로 표시한 대표 작업 볼 때 글은 그대로 가져오지 않고 순서와 구성만 참고"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "AI에게 추천받기",
+  "url": "github-profile/#ai",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 프롬프트 추천 ai",
+  "text": "AI에게 추천받기 웹 검색이 되는 AI에 붙여 넣기 내 GitHub 첫 화면 구성을 추천해 줘. [내 GitHub] - 내 계정: [링크] - 희망 직무: [예: 영상 콘텐츠 기획] 1) 첫 화면 배치를 위에서 아래 순서로 알려 줘. 2) Pinned에 고정할 저장소와 순서를 정해 줘. 3) 프로필 README에 바로 붙여 넣을 마크다운을 줘. 4) 저장소마다 About 한 줄 소개를 써 줘. 문제 → 데이터 → 분석 → 결과 흐름이 보이게. 링크를 열 수 없으면 추측하지 말고 알려 줘. 숫자나 경험은 지어내지 말고, 내가 채울 자리는 [ ]로 비워 둬. 복사"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "막힐 때",
+  "url": "github-profile/#help",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 안 보임 오류 해결",
+  "text": "막힐 때 자주 만나는 상황 이런 상황 이렇게 소개 글이 첫 화면에 안 보임 저장소 이름이 아이디와 같은지, Public인지, README.md에 글이 있는지 확인 고정할 저장소가 목록에 없음 창의 검색칸에 이름 입력. 공개 저장소인지 확인 표가 깨져 보임 표 위에 빈 줄 하나, 둘째 줄에 |---|---| 확인 다른 사람에게 어떻게 보일까 시크릿 창에서 내 주소 열기"
+ },
+ {
+  "lesson": "github 포트폴리오 페이지로 바꾸기",
+  "title": "실습",
+  "url": "github-profile/#do",
+  "keys": "github 깃허브 프로필 포트폴리오 첫 화면 꾸미기 과제 체크",
+  "text": "실습 예시로 먼저 채우고, 나중에 내 내용으로 이름, 소개, 링크 바꾸기 내 아이디 저장소 만들고 소개 글 넣기 저장소 한 줄 소개와 Topics 넣기 저장소 README 채우기 대표 작업 고정하기 시크릿 창에서 확인 공개 전 지원서에 쓰기 전에 예시 이름과 가짜 프로젝트는 모두 내 것으로 바꾸기 포트폴리오 페이지 만들기!Topics 더 보기"
+ },
+ {
   "lesson": "GitHub 저장소 분류: Topics",
   "title": "Topics가 필요한 순간",
   "url": "github-topics/#why",
