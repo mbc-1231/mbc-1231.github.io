@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>등불 100개, 관람객 1,000만 명</title><link rel="stylesheet" href="../../fonts/pretendard.css"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#10182f}canvas{width:min(100vw,177.7vh);height:auto;display:block}</style></head><body><canvas id="c" width="1280" height="720" role="img" aria-label="등불 100개가 차례로 켜지며 관람객 1,000만 명을 보여 주는 화면"></canvas>
+<script>
+const x=c.getContext('2d'),W=1280,H=720,I={};
+const F=(s,w=700)=>x.font=`${w} ${s}px "Pretendard Variable"`;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),E=v=>1-(1-cl(v))**3;
+function T(s,X,Y,z,w=700,col='#fff',al='left'){F(z,w);x.textAlign=al;x.fillStyle=col;x.fillText(s,X,Y)}
+function glow(X,Y,r,a){const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(255,190,90,${a})`);g.addColorStop(1,'rgba(255,150,50,0)');x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)}
+function lan(X,Y,s,on){if(on>0){x.globalCompositeOperation='lighter';glow(X,Y,s*1.35,.30*on);x.globalCompositeOperation='source-over'}
+ x.fillStyle=on>0?`rgb(${70+185*on},${62+118*on},${78+2*on})`:'#2a3148';x.beginPath();x.ellipse(X,Y,s*.62,s*.74,0,0,7);x.fill();
+ x.fillStyle=on>0?'#8a4a1c':'#3a4160';x.fillRect(X-s*.3,Y-s*.82,s*.6,s*.14);x.fillRect(X-s*.3,Y+s*.68,s*.6,s*.14)}
+function night(){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#10182f');g.addColorStop(1,'#1d2746');x.fillStyle=g;x.fillRect(0,0,W,H)}
+function art(t){night();const p=E(t/7.2);for(let i=0;i<100;i++){const X=92+(i%20)*58,Y=250+Math.floor(i/20)*82+Math.sin(t*1.5+i*.6)*5;lan(X,Y,33,cl(100*p-i))}const n=Math.round(1000*p);T(n>=1000?'1,000만 명':n+'만 명',70,134,88,800,'#ffd27a');T('등불 1개 = 관람객 10만 명',560,128,30,600,'#dbe3f6');T('2026 서울윈터페스티벌 20일 누적 · 자료: 서울시',70,690,21,500,'#9fb0d4')}
+
+let s;requestAnimationFrame(function go(n){s??=n;art((n-s)/1000%12);requestAnimationFrame(go)});
+</script></body></html>

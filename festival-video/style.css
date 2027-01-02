@@ -1,0 +1,36 @@
+/* theme:on */
+/* 수업 페이지 공통 디자인 */
+:root{--ink:light-dark(#161a23,#e6edfa);--sub:light-dark(#5c6577,#a7b1c5);--line:light-dark(#e4e7ee,#2f3643);--soft:light-dark(#f3f5fa,#10151d);--blue:light-dark(#2563eb,#88b0ff);--red:light-dark(#b5473f,#f98f84);--sand:light-dark(#f1e7c8,#362d12);--fs:16px}
+:root.big{--fs:18px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;}
+body{margin:0;background:light-dark(#fff,#151b24);color:var(--ink);font:var(--fs)/1.65 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.2;letter-spacing:-.03em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.35;letter-spacing:-.02em;margin-bottom:10px}
+h3{font-size:1.15em;line-height:1.4}
+a{color:var(--blue)}img{max-width:100%}
+.wrap{max-width:1160px;margin:auto;padding-inline:20px}
+section{padding-block:60px;border-top:1px solid var(--line)}
+.lead{color:var(--sub);margin-bottom:26px;max-width:46em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2f6feb;outline-offset:2px}
+small,.note{font-size:.87em;color:var(--sub)}
+.btn{min-height:48px;padding:8px 18px;border:1px solid light-dark(#c3cad8,#374054);border-radius:8px;background:light-dark(#fff,#151b24);cursor:pointer}
+.btn[aria-pressed=true],.btn.main{background:light-dark(var(--blue),oklch(from var(--blue) min(l,.55) calc(c*1.35) h));border-color:var(--blue);color:#fff;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:2px solid var(--ink)}
+.top{position:sticky;top:0;z-index:5;background:light-dark(#fff,#151b24);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:10px;align-items:center;padding-block:10px;position:relative}
+.top strong{white-space:nowrap;margin-right:auto}
+.top input{flex:0 1 340px;height:46px;border:1px solid light-dark(#c3cad8,#374054);border-radius:8px;padding:0 14px;background:light-dark(#fff,#151b24);font-size:16px}
+.top button,.pdf{border-radius:8px;height:46px;padding:0 14px;border:1px solid var(--line);background:var(--soft);white-space:nowrap;font-size:16px;cursor:pointer}
+.pdf{display:inline-flex;align-items:center;background:light-dark(var(--blue),oklch(from var(--blue) min(l,.55) calc(c*1.35) h));color:#fff;font-weight:700;text-decoration:none}[hidden]{display:none!important}
+#hits{position:absolute;right:20px;top:100%;width:min(480px,calc(100% - 40px));background:light-dark(#fff,#151b24);border:2px solid var(--ink);max-height:60vh;overflow:auto}
+#hits a,#hits p{display:block;padding:12px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+#hits a:hover,#hits a:focus{background:var(--soft)}
+footer{background:var(--panel);color:#eff0f2;padding:28px 0;font-size:.85em}footer a{color:#fff}
+@media (max-width:700px){section{padding-block:42px}}
+@media (max-width:600px){html{scroll-padding-top:140px}.top .wrap{flex-wrap:wrap}.top input{order:5;flex:1 0 100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,.noprint,.tabs{display:none!important}section{padding-block:26px}h2,h3,.lead{break-after:avoid}tr,figure,details,.stage,.card,.keep{break-inside:avoid}}
