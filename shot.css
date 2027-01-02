@@ -1,0 +1,15 @@
+/* 스크린샷 구분 틀: 회색 바탕판 + 번호표 + 테두리와 그림자. 페이지에 연결하면 .shot 그림에 적용 */
+main{counter-reset:shot}
+main figure:has(>.shot){counter-increment:shot;margin:0;padding:16px 20px 20px;border-radius:14px;background:light-dark(#e6eaf2,#232c3a);border:1px solid light-dark(#cfd6e3,#35425a)}
+main figure:has(>.shot)::before{content:"화면 " counter(shot);display:table;margin-bottom:12px;padding:3px 13px;border-radius:20px;background:light-dark(#3b4558,#c9d4e8);color:light-dark(#fff,#151b24);font-size:.85em;font-weight:700}
+main figure>.shot{border:1px solid light-dark(#9aa5b8,#5a6a86);border-radius:8px;overflow:hidden;box-shadow:0 6px 18px light-dark(#1f2a4433,#0009)}
+main figure:has(>.shot)>figcaption{margin-top:14px;font-weight:700}
+/* 화면과 화면, 화면과 글 사이 간격 */
+main .stack{gap:48px}main .two{gap:36px}
+main :is(.one,.mid)+:is(.one,.mid),main .stack+:is(.one,.mid),main .scr+:is(.one,.mid){margin-top:48px}
+main .stack>:is(.one,.mid,.two)+:is(.one,.mid,.two){margin-top:0}
+main figure:has(>.shot)+.num{margin-top:22px}
+main :is(.one,.mid,.two,.stack)+:is(.scr,.copy,.tip,.num,h3){margin-top:30px}
+.pick figure:has(>.shot){padding:12px 14px 14px}
+@media (max-width:760px){main figure:has(>.shot){padding:11px 11px 13px;border-radius:10px}main .stack{gap:34px}}
+@media print{main figure:has(>.shot),main figure:has(>.shot)::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}main figure>.shot{box-shadow:none}main .stack{gap:26px}}
