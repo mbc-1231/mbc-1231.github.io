@@ -2764,14 +2764,14 @@ const PAGES=[
   "title": "시작 전에 네 칸 채우기",
   "url": "github-follow/#ready",
   "keys": "github git 깃 깃허브 따라하기 처음 설치 실습 준비 이름 이메일 아이디",
-  "text": "시작 전에 네 칸 채우기 채우면 아래 모든 명령어에 내 정보가 자동으로 들어감. 이 화면에만 쓰이고 저장되지 않음 이름기록에 남을 이름 이메일GitHub 가입 이메일 GitHub 아이디프로필 주소 끝의 영어 이름 저장소 이름그대로 두기 추천 쭉 내려 보기 한 장씩 넘겨 보기 그림 읽는 법 빨간 네모만 누르기. 번호가 있으면 번호 순서대로 화면의 journey-st 내 화면에서는 내 아이디 GitHub 계정이 없다면 가입하기 먼저 컴퓨터 Windows 기준"
+  "text": "시작 전에 네 칸 채우기 채우면 아래 모든 명령어에 내 정보가 자동으로 들어감. 이 화면에만 쓰이고 저장되지 않음 GitHub 아이디프로필 주소 끝의 영어 이름 GitHub 가입 이메일GitHub에 가입할 때 쓴 이메일 내 이름포트폴리오에 보일 이름 저장소 이름그대로 두기 추천 쭉 내려 보기 한 장씩 넘겨 보기 그림 읽는 법 빨간 네모만 누르기. 번호가 있으면 번호 순서대로 화면의 journey-st 내 화면에서는 내 아이디 GitHub 계정이 없다면 가입하기 먼저 컴퓨터 Windows 기준"
  },
  {
   "lesson": "GitHub 쭉 따라하기",
   "title": "전체 순서",
   "url": "github-follow/#list",
   "keys": "github git 깃 깃허브 따라하기 처음 설치 실습 순서 목차",
-  "text": "전체 순서 필요한 곳부터 시작해도 됨 1 Git 설치2 PowerShell에서 이름과 이메일 등록3 GitHub에 저장소 만들기4 저장소를 내 컴퓨터로 가져오기5 포트폴리오 파일 넣기6 GitHub에 올리기7 인터넷 사이트로 공개하기8 이름 바꾸고 다시 올리기9 GitHub 첫 화면 꾸미기"
+  "text": "전체 순서 필요한 곳부터 시작해도 됨 1 Git 설치2 PowerShell에서 GitHub 아이디와 이메일 등록3 GitHub에 저장소 만들기4 저장소를 내 컴퓨터로 가져오기5 포트폴리오 파일 넣기6 GitHub에 올리기7 인터넷 사이트로 공개하기8 이름 바꾸고 다시 올리기9 GitHub 첫 화면 꾸미기"
  },
  {
   "lesson": "GitHub 쭉 따라하기",
@@ -2782,10 +2782,10 @@ const PAGES=[
  },
  {
   "lesson": "GitHub 쭉 따라하기",
-  "title": "PowerShell에서 이름과 이메일 등록",
+  "title": "PowerShell에서 GitHub 아이디와 이메일 등록",
   "url": "github-follow/#ps",
-  "keys": "github git 깃 깃허브 따라하기 처음 설치 실습 powershell 파워셸 config user.name user.email 사용자 이름 이메일 설정",
-  "text": "2 PowerShell에서 이름과 이메일 등록 컴퓨터에 한 번만 하면 되는 등록 20 PowerShell 열기 1 키보드 윈도우 키를 누르고 powershell 입력 2 Windows PowerShell 누르기 이미 열려 있었다면 닫고 새로 열기. 설치 전에 연 창은 Git을 찾지 못함 21 깜빡이는 줄 확인 앞으로 모든 명령어를 쓰는 자리 이렇게 나오면 성공 PS C:\\Users\\… 줄 끝에서 커서가 깜빡임 쓰는 법 복사 버튼 → PowerShell에서 Ctrl+V → Enter 22 Git 설치 확인 git --version 복사 이렇게 나오면 성공 git version 숫자 23 내 이름 등록 git config --global user.name \"[이름] \" 복사 이렇게 나오면 성공 아무 말 없이 다음 줄이 나옴 24 내 이메일 등록 git config --global user.email \"[이메일] \" 복사 이렇게 나오면 성공 아무 말 없이 다음 줄이 나옴 이메일 공개 공개 저장소의 기록에는 이메일이 함께 보임. 숨기려면 GitHub Settings → Emails의 noreply 주소 쓰기 25 등록 확인 git config --global --list 복사 이렇게 나오면 성공 user.name과 user.email 옆에 내 이름과 이메일 틀렸다면 같은 명령어를 다시 쓰면 새 값으로 바뀜"
+  "keys": "github git 깃 깃허브 따라하기 처음 설치 실습 powershell 파워셸 config user.name user.email 사용자 이름 아이디 이메일 설정",
+  "text": "2 PowerShell에서 GitHub 아이디와 이메일 등록 컴퓨터에 한 번만 하면 되는 등록 20 PowerShell 열기 1 키보드 윈도우 키를 누르고 powershell 입력 2 Windows PowerShell 누르기 이미 열려 있었다면 닫고 새로 열기. 설치 전에 연 창은 Git을 찾지 못함 21 깜빡이는 줄 확인 앞으로 모든 명령어를 쓰는 자리 이렇게 나오면 성공 PS C:\\Users\\… 줄 끝에서 커서가 깜빡임 쓰는 법 복사 버튼 → PowerShell에서 Ctrl+V → Enter 22 Git 설치 확인 git --version 복사 이렇게 나오면 성공 git version 숫자 23 GitHub 아이디 등록 git config --global user.name \"[GitHub 아이디] \" 복사 이렇게 나오면 성공 아무 말 없이 다음 줄이 나옴 아이디 찾는 곳 GitHub 오른쪽 위 내 사진을 누르면 맨 위에 보이는 영어 이름 24 GitHub 가입 이메일 등록 GitHub에 가입할 때 쓴 이메일과 똑같이. 다르면 내 기록이 내 계정과 연결되지 않음 git config --global user.email \"[GitHub 가입 이메일] \" 복사 이렇게 나오면 성공 아무 말 없이 다음 줄이 나옴 이메일 공개 공개 저장소의 기록에는 이메일이 함께 보임. 숨기려면 GitHub Settings → Emails의 noreply 주소 쓰기 25 등록 확인 git config --global --list 복사 이렇게 나오면 성공 user.name과 user.email 옆에 내 GitHub 아이디와 가입 이메일 틀렸다면 같은 명령어를 다시 쓰면 새 값으로 바뀜"
  },
  {
   "lesson": "GitHub 쭉 따라하기",
@@ -2799,7 +2799,7 @@ const PAGES=[
   "title": "저장소를 내 컴퓨터로 가져오기",
   "url": "github-follow/#clone",
   "keys": "github git 깃 깃허브 따라하기 처음 설치 실습 clone 클론 mkdir cd explorer 폴더",
-  "text": "4 저장소를 내 컴퓨터로 가져오기 인터넷 폴더와 내 컴퓨터 폴더 연결 31 저장소 주소 복사 1 초록색 Code 누르기 2 네모 두 개 모양 복사 버튼 누르기 32 PowerShell에서 작업 폴더 만들기 mkdir C:\\workspace 복사 이렇게 나오면 성공 workspace 글자가 보임 이미 있다는 빨간 글씨 괜찮음. 그대로 다음 33 작업 폴더로 들어가기 cd C:\\workspace 복사 이렇게 나오면 성공 앞 글자가 PS C:\\workspace> 로 바뀜 34 저장소 가져오기 git clone https://github.com/[아이디] /my-portfolio .git 복사 이렇게 나오면 성공 마지막에 done 35 가져온 폴더로 들어가기 cd my-portfolio 복사 이렇게 나오면 성공 앞 글자 끝에 저장소 이름이 붙음 36 폴더 창 열기 explorer . 복사 점(.) 지금 있는 폴더라는 뜻. 띄어쓰기 한 칸 뒤에 점 37 폴더 창 확인 이렇게 나오면 성공 README.md가 보임. 이 창은 닫지 않기"
+  "text": "4 저장소를 내 컴퓨터로 가져오기 인터넷 폴더와 내 컴퓨터 폴더 연결 31 저장소 주소 복사 1 초록색 Code 누르기 2 네모 두 개 모양 복사 버튼 누르기 32 PowerShell에서 작업 폴더 만들기 mkdir C:\\workspace 복사 이렇게 나오면 성공 workspace 글자가 보임 이미 있다는 빨간 글씨 괜찮음. 그대로 다음 33 작업 폴더로 들어가기 cd C:\\workspace 복사 이렇게 나오면 성공 앞 글자가 PS C:\\workspace> 로 바뀜 34 저장소 가져오기 git clone https://github.com/[GitHub 아이디] /my-portfolio .git 복사 이렇게 나오면 성공 마지막에 done 35 가져온 폴더로 들어가기 cd my-portfolio 복사 이렇게 나오면 성공 앞 글자 끝에 저장소 이름이 붙음 36 폴더 창 열기 explorer . 복사 점(.) 지금 있는 폴더라는 뜻. 띄어쓰기 한 칸 뒤에 점 37 폴더 창 확인 이렇게 나오면 성공 README.md가 보임. 이 창은 닫지 않기"
  },
  {
   "lesson": "GitHub 쭉 따라하기",
@@ -2813,14 +2813,14 @@ const PAGES=[
   "title": "GitHub에 올리기",
   "url": "github-follow/#push",
   "keys": "github git 깃 깃허브 따라하기 처음 설치 실습 add commit push 올리기 로그인 authorize credential",
-  "text": "6 GitHub에 올리기 담기 → 저장 → 올리기, 명령어 세 줄 41 파일 담기 git add . 복사 이렇게 나오면 성공 다음 줄이 나옴 warning 글씨 줄바꿈 안내일 뿐. 그대로 진행 42 한 줄 설명과 함께 저장 git commit -m \"포트폴리오 파일 올리기\" 복사 이렇게 나오면 성공 files changed 글자가 보임 Please tell me who you are 이름과 이메일 등록이 빠진 상태. PowerShell 등록부터 다시 43 GitHub로 올리기 git push 복사 44 로그인 창이 뜨면 파란 버튼 누르기 처음 한 번만 나오는 창. 나오지 않으면 다음으로 45 초록색 Authorize 누르기 내 컴퓨터의 Git이 내 GitHub에 올리도록 허락 함께 쓰는 컴퓨터 수업 뒤 제어판 → 자격 증명 관리자 → Windows 자격 증명에서 git:https://github.com 제거 46 올리기 완료 확인 이렇게 나오면 성공 마지막에 main -> main 47 GitHub 새로고침 브라우저의 내 저장소에서 F5 이렇게 나오면 성공 index.html이 목록에 보임"
+  "text": "6 GitHub에 올리기 담기 → 저장 → 올리기, 명령어 세 줄 41 파일 담기 git add . 복사 이렇게 나오면 성공 다음 줄이 나옴 warning 글씨 줄바꿈 안내일 뿐. 그대로 진행 42 한 줄 설명과 함께 저장 git commit -m \"포트폴리오 파일 올리기\" 복사 이렇게 나오면 성공 files changed 글자가 보임 Please tell me who you are 아이디와 이메일 등록이 빠진 상태. PowerShell 등록부터 다시 43 GitHub로 올리기 git push 복사 44 로그인 창이 뜨면 파란 버튼 누르기 처음 한 번만 나오는 창. 나오지 않으면 다음으로 45 초록색 Authorize 누르기 내 컴퓨터의 Git이 내 GitHub에 올리도록 허락 함께 쓰는 컴퓨터 수업 뒤 제어판 → 자격 증명 관리자 → Windows 자격 증명에서 git:https://github.com 제거 46 올리기 완료 확인 이렇게 나오면 성공 마지막에 main -> main 47 GitHub 새로고침 브라우저의 내 저장소에서 F5 이렇게 나오면 성공 index.html이 목록에 보임"
  },
  {
   "lesson": "GitHub 쭉 따라하기",
   "title": "인터넷 사이트로 공개하기",
   "url": "github-follow/#pages",
   "keys": "github git 깃 깃허브 따라하기 처음 설치 실습 pages 배포 공개 사이트 주소",
-  "text": "7 인터넷 사이트로 공개하기 누구나 열 수 있는 내 주소 만들기 48 Settings에서 Pages 누르기 1 위쪽 메뉴의 Settings 2 왼쪽 메뉴 아래쪽의 Pages 49 None을 main으로 바꾸기 1 None 누르기 2 main 누르기 50 Save 누르기 51 1~2분 뒤 새로고침 1 내 사이트 주소 2 Visit site 누르기 아직 안 보이면 1분 더 기다리고 F5 52 내 사이트 확인 https://[아이디] .github.io/my-portfolio / 복사 이렇게 나오면 성공 홍길동 포트폴리오가 열림"
+  "text": "7 인터넷 사이트로 공개하기 누구나 열 수 있는 내 주소 만들기 48 Settings에서 Pages 누르기 1 위쪽 메뉴의 Settings 2 왼쪽 메뉴 아래쪽의 Pages 49 None을 main으로 바꾸기 1 None 누르기 2 main 누르기 50 Save 누르기 51 1~2분 뒤 새로고침 1 내 사이트 주소 2 Visit site 누르기 아직 안 보이면 1분 더 기다리고 F5 52 내 사이트 확인 https://[GitHub 아이디] .github.io/my-portfolio / 복사 이렇게 나오면 성공 홍길동 포트폴리오가 열림"
  },
  {
   "lesson": "GitHub 쭉 따라하기",
@@ -2834,7 +2834,7 @@ const PAGES=[
   "title": "GitHub 첫 화면 꾸미기",
   "url": "github-follow/#profile",
   "keys": "github git 깃 깃허브 따라하기 처음 설치 실습 프로필 readme edit profile pins 꾸미기 bio",
-  "text": "9 GitHub 첫 화면 꾸미기 내 아이디를 누르면 나오는 소개 화면 58 내 프로필 열기 1 오른쪽 위 내 사진 누르기 2 Profile 누르기 59 Edit profile 누르기 60 이름과 한 줄 소개 채우기 https://[아이디] .github.io/my-portfolio / 복사 1 이름 2 한 줄 소개. 예: 데이터로 묻고, 뉴스로 답하는 AI 데이터 저널리스트 3 고리 모양 칸에 내 사이트 주소 4 Save 누르기 61 내 아이디와 같은 이름으로 저장소 만들기 새 저장소 열기[아이디] 복사 1 + → New repository에서 이름 칸에 내 아이디 2 Public 3 Add README를 On으로 이렇게 나오면 성공 하늘색 상자에 special 글자 62 Create repository 누르기 63 연필 누르기 64 원래 글을 지우고 붙여넣기 # 안녕하세요, [이름] 입니다 **데이터로 묻고, 뉴스로 답하는 AI 데이터 저널리스트** ## 대표 프로젝트 | 프로젝트 | 만든 과정 | 보기 | |---|---|---| | 포트폴리오 사이트 | Git 설치 → 올리기 → 공개 | [코드](https://github.com/[아이디] /my-portfolio ) | ## 사용 도구 `Gemini` `ChatGPT` `CapCut` `Python` `GitHub` ## 연락처 [포트폴리오 보기](https://[아이디] .github.io/my-portfolio /) 복사 1 글 안에서 Ctrl+A로 모두 선택하고 Ctrl+V 2 Commit changes 누르기 65 한 번 더 Commit changes 누르기 66 프로필로 돌아가 Customize your pins 누르기 67 보여 줄 저장소 고르기 1 my-portfolio에 체크 2 Save pins 누르기 68 완성 이렇게 나오면 성공 소개 글과 고정한 저장소가 첫 화면에 보임"
+  "text": "9 GitHub 첫 화면 꾸미기 내 아이디를 누르면 나오는 소개 화면 58 내 프로필 열기 1 오른쪽 위 내 사진 누르기 2 Profile 누르기 59 Edit profile 누르기 60 이름과 한 줄 소개 채우기 https://[GitHub 아이디] .github.io/my-portfolio / 복사 1 이름 2 한 줄 소개. 예: 데이터로 묻고, 뉴스로 답하는 AI 데이터 저널리스트 3 고리 모양 칸에 내 사이트 주소 4 Save 누르기 61 내 아이디와 같은 이름으로 저장소 만들기 새 저장소 열기[GitHub 아이디] 복사 1 + → New repository에서 이름 칸에 내 아이디 2 Public 3 Add README를 On으로 이렇게 나오면 성공 하늘색 상자에 special 글자 62 Create repository 누르기 63 연필 누르기 64 원래 글을 지우고 붙여넣기 # 안녕하세요, [이름] 입니다 **데이터로 묻고, 뉴스로 답하는 AI 데이터 저널리스트** ## 대표 프로젝트 | 프로젝트 | 만든 과정 | 보기 | |---|---|---| | 포트폴리오 사이트 | Git 설치 → 올리기 → 공개 | [코드](https://github.com/[GitHub 아이디] /my-portfolio ) | ## 사용 도구 `Gemini` `ChatGPT` `CapCut` `Python` `GitHub` ## 연락처 [포트폴리오 보기](https://[GitHub 아이디] .github.io/my-portfolio /) 복사 1 글 안에서 Ctrl+A로 모두 선택하고 Ctrl+V 2 Commit changes 누르기 65 한 번 더 Commit changes 누르기 66 프로필로 돌아가 Customize your pins 누르기 67 보여 줄 저장소 고르기 1 my-portfolio에 체크 2 Save pins 누르기 68 완성 이렇게 나오면 성공 소개 글과 고정한 저장소가 첫 화면에 보임"
  },
  {
   "lesson": "GitHub 쭉 따라하기",
@@ -2897,7 +2897,7 @@ const PAGES=[
   "title": "저장소를 내 컴퓨터로 가져오기",
   "url": "github-start/#clone",
   "keys": "github 깃허브 git 깃 시작 기초 clone 클론 vscode 터미널 config",
-  "text": "5 저장소를 내 컴퓨터로 가져오기VS Code VS Code 메뉴 Terminal → New Terminal 1 Code 누르기, 2 주소 복사 done이 나오면 완료 처음 한 번만. Git 확인과 이름 등록 git --version git config --global user.name \"[이름]\" git config --global user.email \"[GitHub 가입 이메일]\" 복사 저장할 폴더로 가서 내려받기 cd C:\\workspace git clone https://github.com/[아이디]/[저장소].git 복사 다음 VS Code에서 File → Open Folder로 받은 폴더 열기"
+  "text": "5 저장소를 내 컴퓨터로 가져오기VS Code VS Code 메뉴 Terminal → New Terminal 1 Code 누르기, 2 주소 복사 done이 나오면 완료 처음 한 번만. Git 확인과 아이디, 이메일 등록 git --version git config --global user.name \"[GitHub 아이디]\" git config --global user.email \"[GitHub 가입 이메일]\" 복사 저장할 폴더로 가서 내려받기 cd C:\\workspace git clone https://github.com/[아이디]/[저장소].git 복사 다음 VS Code에서 File → Open Folder로 받은 폴더 열기"
  },
  {
   "lesson": "GitHub 시작하기",
